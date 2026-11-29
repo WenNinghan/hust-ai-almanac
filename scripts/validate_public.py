@@ -1,0 +1,131 @@
+# -*- coding: utf-8 -*-
+"""Strict schema and public-release privacy validator for Group Almanac `kb-data.json`.
+
+Usage:
+    python scripts/validate_public.py <path-to-kb-data.json>
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+REQUIRED_TOP_KEYS = {"meta", "groups", "daily_series", "categories", "tool_matrix", "entries", "resources"}
+REQUIRED_ENTRY_KEYS = {
+    "id", "code", "group", "category", "title", "summary", "details",
+    "source", "date", "status", "status_type", "tags", "links",
+}
+VALID_STATUS_TYPES = {"danger", "warning", "success", "info", "muted"}
+VALID_RESOURCE_TYPES = {"paper", "github", "model", "article", "tool", "file"}
+
+# Regex rules that must never appear in a public dataset
+STRICT_REGEX_PATTERNS = [
+    ("xsec_token/xsec_source tracking param", r"xsec_token=|xsec_source="),
+    ("tracking or referral URL param", r"(?:bbid=|utm_psn=|share_code=|sharecode=|inviteCode=|invite=|invite-share|/events/invite)"),
+    ("raw WeChat wxid/chatroom or local DB path", r"\bwxid_[a-zA-Z0-9_]+\b|@chatroom\b|message_1\.db"),
+    ("China mobile number", r"(?<![0-9a-fA-F])1[3-9]\d{9}(?![0-9a-fA-F])"),
+    ("personal or company email", r"\b[a-zA-Z0-9._%+-]+@(?!example\.com\b|example\.org\b)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b"),
+    ("unreplaced [M#] placeholder", r"\[M\d+\]"),
+    ("explicit WeChat or QQ contact handle", r"(?:微信号?|QQ号?|QQ\s*群)[:：\s]*[A-Za-z0-9_-]{5,}"),
+]
+
+BLOCKLIST_LITERALS = [
+    "Mascot_77chan",
+    "whz9831",
+    "ewancai@tencent.com",
+    "lixiuyu@stepfun.com",
+    "ZVR8T824",
+    "885719573",
+    "赵明帆",
+    "google-qr-sms-helper",
+    "sms-virtual",
+    "nnll277",
+    "喻家山",
+    "yujia",
+    "吃瓜群",
+    "Researcher Club",
+    "AI4Sci Group",
+    "AI4Sci Hub",
+    "Frontier Hub",
+    "CG·",
+    "RC·",
+    "SC·",
+]
+
+
+def validate(json_path: Path) -> None:
+    raw = json_path.read_text(encoding="utf-8")
+    data = json.loads(raw)
+
+    # 1. Top-level schema
+    missing_top = REQUIRED_TOP_KEYS - set(data.keys())
+    assert not missing_top, f"Missing top-level keys: {sorted(missing_top)}"
+    assert len(data["groups"]) >= 1, "At least 1 group is required"
+    assert len(data["daily_series"]) >= 1, "At least 1 daily_series point is required"
+    assert len(data["categories"]) >= 2, "Categories must include 'all' and >=1 dossier category"
+    assert len(data["tool_matrix"]) >= 1, "tool_matrix must not be empty"
+
+    valid_groups = {g["id"] for g in data["groups"]}
+    valid_cats = {c["id"] for c in data["categories"] if c["id"] != "all"}
+
+    # 2. Entries schema
+    seen_ids: set[str] = set()
+    seen_codes: set[str] = set()
+    for e in data["entries"]:
+        missing = REQUIRED_ENTRY_KEYS - set(e.keys())
+        assert not missing, f"Entry {e.get('id')} missing keys: {sorted(missing)}"
+        assert e["id"] not in seen_ids, f"Duplicate entry id: {e['id']}"
+        seen_ids.add(e["id"])
+        assert e["code"] not in seen_codes, f"Duplicate entry code: {e['code']}"
+        seen_codes.add(e["code"])
+        assert e["group"] in valid_groups, f"Invalid group {e['group']!r} in entry {e['id']}"
+        assert e["category"] in valid_cats, f"Invalid category {e['category']!r} in entry {e['id']}"
+        assert e["status_type"] in VALID_STATUS_TYPES, f"Invalid status_type {e['status_type']!r} in {e['id']}"
+        assert isinstance(e["details"], list) and len(e["details"]) > 0, f"Empty details in {e['id']}"
+        for lnk in e["links"]:
+            url = lnk.get("url") or ""
+            if url:
+                assert re.match(r"^https?://", url), f"Unsafe URL {url!r} in {e['id']}"
+
+    # 3. Spotlight linkage
+    for s in data.get("spotlight") or []:
+        eid = s.get("entry_id")
+        if eid:
+            assert eid in seen_ids, f"Spotlight references unknown entry_id: {eid}"
+
+    # 4. Resources schema
+    seen_res_ids: set[str] = set()
+    for r in data["resources"]:
+        assert r["id"] not in seen_res_ids, f"Duplicate resource id: {r['id']}"
+        seen_res_ids.add(r["id"])
+        assert r["group"] in valid_groups, f"Invalid group {r['group']!r} in resource {r['id']}"
+        assert r["type"] in VALID_RESOURCE_TYPES, f"Invalid resource type {r['type']!r} in {r['id']}"
+        if r.get("url"):
+            assert re.match(r"^https?://", r["url"]), f"Unsafe URL {r['url']!r} in {r['id']}"
+
+    # 5. Strict regex & literal PII audit
+    violations: list[tuple[str, str, str]] = []
+    for label, pat in STRICT_REGEX_PATTERNS:
+        for m in re.finditer(pat, raw):
+            snippet = raw[max(0, m.start() - 18):min(len(raw), m.end() + 18)].replace("\n", " ")
+            violations.append((label, m.group(0), snippet))
+
+    for lit in BLOCKLIST_LITERALS:
+        for m in re.finditer(re.escape(lit), raw, flags=re.IGNORECASE):
+            snippet = raw[max(0, m.start() - 18):min(len(raw), m.end() + 18)].replace("\n", " ")
+            violations.append(("redacted blocklist literal", m.group(0), snippet))
+
+    assert not violations, f"Public privacy check failed ({len(violations)} hits): {violations[:8]}"
+
+    print(
+        f"VALIDATE_PUBLIC_OK: groups={len(data['groups'])}, days={len(data['daily_series'])}, "
+        f"entries={len(data['entries'])}, resources={len(data['resources'])}, matrix={len(data['tool_matrix'])}"
+    )
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: python scripts/validate_public.py <path-to-kb-data.json>", file=sys.stderr)
+        sys.exit(2)
+    validate(Path(sys.argv[1]))

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>群智图鉴</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="#top" id="brand-home">
+          <svg class="brand-emblem" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="35" height="35" rx="9" stroke="currentColor" stroke-width="1.5" />
+            <rect x="4.5" y="4.5" width="29" height="29" rx="6" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.9" />
+            <path d="M8 25L14 14.5L19 21L23.5 13L30 25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="14.5" r="2.1" fill="var(--accent-seal)" />
+            <circle cx="23.5" cy="13" r="2.1" fill="var(--accent-amber)" />
+            <circle cx="19" cy="21" r="1.6" fill="var(--accent-emerald)" />
+          </svg>
+          <span class="brand-title" id="site-title">群智图鉴</span>
+        </a>
+
+        <nav class="topbar-nav" id="view-switcher" role="tablist" aria-label="主视图">
+          <button type="button" class="view-tab active" data-view="archive" role="tab" aria-selected="true" title="知识档案">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="6" height="6" rx="1.2" /><rect x="11" y="3" width="6" height="6" rx="1.2" />
+              <rect x="3" y="11" width="6" height="6" rx="1.2" /><rect x="11" y="11" width="6" height="6" rx="1.2" />
+            </svg>
+            <span>档案</span>
+          </button>
+          <button type="button" class="view-tab" data-view="vault" role="tab" aria-selected="false" title="资源库">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M4.5 4.2C4.5 3.5 5.1 3 5.8 3H15.5V16.8H5.8C5.1 16.8 4.5 16.2 4.5 15.5V4.2Z" />
+              <path d="M4.5 14.2H15.5" />
+            </svg>
+            <span>资源库</span>
+          </button>
+          <button type="button" class="view-tab secondary-inline-tab" data-view="pulse" role="tab" aria-selected="false" title="活跃趋势">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M2.8 12.2H6L8.4 6.2L11.6 14.5L14 9.5H17.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>活跃趋势</span>
+          </button>
+          <button type="button" class="view-tab secondary-inline-tab" data-view="matrix" role="tab" aria-selected="false" title="选型矩阵">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="4" width="14" height="12" rx="1.6" />
+              <path d="M3 8.5H17M8.5 8.5V16" />
+            </svg>
+            <span>选型矩阵</span>
+          </button>
+
+          <div class="more-menu-wrap" id="more-menu-wrap">
+            <button
+              type="button"
+              class="view-tab more-trigger"
+              id="more-views-btn"
+              aria-expanded="false"
+              aria-controls="more-views-menu"
+              title="更多视图"
+            >
+              <span id="more-views-label">更多</span>
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                <path d="M4.2 6.2L8 10L11.8 6.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="more-menu hidden" id="more-views-menu" role="menu" aria-label="二级视图">
+              <button type="button" class="more-menu-item" data-view="pulse" role="menuitem">
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M2.8 12.2H6L8.4 6.2L11.6 14.5L14 9.5H17.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>活跃趋势</span>
+              </button>
+              <button type="button" class="more-menu-item" data-view="matrix" role="menuitem">
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="4" width="14" height="12" rx="1.6" />
+                  <path d="M3 8.5H17M8.5 8.5V16" />
+                </svg>
+                <span>选型矩阵</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="topbar-actions">
+          <button id="cmd-trigger-btn" class="ghost-btn cmd-trigger-btn" type="button" title="搜索 (Ctrl+K / ⌘K)" aria-label="搜索">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+              <circle cx="8.8" cy="8.8" r="5.6" />
+              <path d="M13.2 13.2L16.8 16.8" stroke-linecap="round" />
+            </svg>
+            <kbd class="mono cmd-kbd">⌘K</kbd>
+          </button>
+
+          <button id="nav-saved-btn" class="ghost-btn" type="button" title="我的收藏" aria-label="查看收藏">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round" />
+            </svg>
+            <span class="count-num hidden" id="saved-count-badge">0</span>
+          </button>
+
+          <button id="theme-toggle-btn" class="icon-btn" type="button" title="切换浅色/深色主题" aria-label="切换主题">
+            <svg class="icon-md icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+              <circle cx="10" cy="10" r="3.6" />
+              <path d="M10 2.4V4.2M10 15.8V17.6M2.4 10H4.2M15.8 10H17.6M4.6 4.6L5.9 5.9M14.1 14.1L15.4 15.4M15.4 4.6L14.1 5.9M5.9 14.1L4.6 15.4" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-md icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.7 6.7 0 1 0 15.8 12.6Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="分类导航">
+      <section class="facet-group" id="cat-group">
+        <nav class="facet-list" id="category-bar" aria-label="分类"></nav>
+        <nav class="facet-list hidden" id="vault-type-bar" aria-label="资源类型"></nav>
+      </section>
+    </aside>
+
+    <main class="workspace" id="top">
+      <div class="workspace-bar" id="workspace-top">
+        <div class="mobile-cat-wrap" id="mobile-cat-wrap">
+          <button
+            type="button"
+            class="ghost-btn mobile-cat-btn"
+            id="mobile-cat-btn"
+            aria-expanded="false"
+            aria-controls="mobile-cat-menu"
+            title="切换分类"
+          >
+            <span class="mobile-cat-icon" id="mobile-cat-icon"></span>
+            <span id="mobile-cat-label">全部档案</span>
+            <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+              <path d="M4.2 6.2L8 10L11.8 6.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="mobile-cat-menu hidden" id="mobile-cat-menu" role="menu" aria-label="分类菜单"></div>
+        </div>
+
+        <div class="workspace-meta" id="workspace-meta">
+          <div class="layout-switch" id="layout-switcher" role="group" aria-label="切换视图形态">
+            <button type="button" class="layout-btn active" data-layout="gallery" title="画廊视图" aria-label="画廊视图" aria-pressed="true">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="6" height="6" rx="1.2" /><rect x="11" y="3" width="6" height="6" rx="1.2" />
+                <rect x="3" y="11" width="6" height="6" rx="1.2" /><rect x="11" y="11" width="6" height="6" rx="1.2" />
+              </svg>
+            </button>
+            <button type="button" class="layout-btn" data-layout="almanac" title="目录视图" aria-label="目录视图" aria-pressed="false">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button type="button" class="layout-btn" data-layout="chronicle" title="时间轴视图" aria-label="时间轴视图" aria-pressed="false">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="M10 6.2V10.2L12.8 11.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="filter-popover-wrap" id="filter-popover-wrap">
+            <div class="filter-trigger-group" id="filter-trigger-group">
+              <button
+                type="button"
+                class="ghost-btn"
+                id="filter-toggle-btn"
+                aria-expanded="false"
+                aria-controls="filter-popover"
+                title="来源、状态与标签筛选"
+              >
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                  <path d="M3.2 4.8H16.8L11.6 10.8V15.4L8.4 16.8V10.8L3.2 4.8Z" stroke-linejoin="round" />
+                </svg>
+                <span>筛选</span>
+                <span class="filter-badge hidden" id="filter-active-badge">0</span>
+              </button>
+              <button
+                type="button"
+                class="icon-btn filter-clear-btn hidden"
+                id="popover-reset-btn"
+                title="重置筛选"
+                aria-label="重置筛选"
+              >
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="filter-popover hidden" id="filter-popover" role="region" aria-label="筛选条件">
+              <div class="facet-group">
+                <div class="facet-label">来源</div>
+                <div class="facet-list" id="group-ribbon"></div>
+              </div>
+
+              <div class="facet-group" id="scope-group">
+                <div class="facet-label">状态</div>
+                <div class="scope-inline" id="scope-segmented" role="group" aria-label="条目状态">
+                  <button type="button" class="scope-btn active" data-scope="active">有效</button>
+                  <button type="button" class="scope-btn" data-scope="all">全部</button>
+                  <button type="button" class="scope-btn" data-scope="saved">收藏</button>
+                </div>
+              </div>
+
+              <div class="facet-group" id="tag-filter-bar">
+                <div class="facet-label">标签</div>
+                <div class="tags-wrap" id="tag-pills"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sort-menu-wrap" id="sort-menu-wrap">
+            <button
+              type="button"
+              class="ghost-btn"
+              id="sort-btn"
+              aria-expanded="false"
+              aria-controls="sort-menu"
+              title="排序方式"
+              aria-label="排序方式"
+            >
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 6H16M6 10H14M8 14H12" stroke-linecap="round" />
+              </svg>
+              <span id="sort-label">默认</span>
+              <svg class="icon-xs sort-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                <path d="M4.2 6.2L8 10L11.8 6.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="sort-menu hidden" id="sort-menu" role="menu" aria-label="排序方式">
+              <button type="button" class="more-menu-item active" data-sort="priority" role="menuitem"><span>默认</span></button>
+              <button type="button" class="more-menu-item" data-sort="newest" role="menuitem"><span>最新</span></button>
+              <button type="button" class="more-menu-item" data-sort="oldest" role="menuitem"><span>最早</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="archive-feed" id="archive-feed" aria-live="polite"></section>
+
+      <div class="load-more-wrap hidden" id="load-more-wrap">
+        <button type="button" class="ghost-btn load-more-btn" id="load-more-btn">加载更多</button>
+      </div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p>没有匹配的记录</p>
+        <button id="reset-filters" class="ghost-btn" type="button">重置筛选</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Fullscreen Search Overlay -->
+  <div class="palette-backdrop hidden" id="cmd-palette" role="dialog" aria-modal="true" aria-label="全局检索">
+    <div class="palette-box">
+      <div class="palette-input-row">
+        <svg class="icon-md palette-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="8.8" cy="8.8" r="5.6" />
+          <path d="M13.2 13.2L16.8 16.8" stroke-linecap="round" />
+        </svg>
+        <input
+          id="cmd-input"
+          type="text"
+          placeholder="搜索档案、资源、选型矩阵..."
+          autocomplete="off"
+        />
+        <button id="cmd-clear-btn" class="icon-btn hidden" type="button" title="清空" aria-label="清空搜索">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="cmd-close-btn" class="palette-esc-btn mono" type="button" title="关闭 (Esc)" aria-label="关闭搜索">ESC</button>
+      </div>
+      <div class="palette-results" id="cmd-results"></div>
+      <div class="palette-foot mono">
+        <span>↑↓ 选择</span>
+        <span class="pal-foot-lr">←→ 切栏</span>
+        <span>Enter 打开</span>
+        <span>Esc 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Reading Drawer -->
+  <div class="drawer-backdrop" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-topbar">
+        <div class="drawer-id-group">
+          <span class="group-inline" id="drawer-group"></span>
+          <span class="drawer-sep" aria-hidden="true">·</span>
+          <span class="drawer-cat" id="drawer-cat"></span>
+          <span class="drawer-sep" aria-hidden="true">·</span>
+          <span class="status-inline" id="drawer-status"></span>
+        </div>
+        <div class="drawer-top-actions">
+          <button type="button" class="icon-btn" id="drawer-bookmark-btn" title="收藏" aria-label="收藏">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-close-btn" title="关闭 (Esc)" aria-label="关闭">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 5L15 15M15 5L5 15" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-scroll">
+        <h2 class="drawer-title" id="drawer-title">标题</h2>
+        <p class="drawer-summary" id="drawer-summary"></p>
+
+        <div class="drawer-callout hidden" id="drawer-caveat">
+          <svg class="icon-sm callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M10 3.2L17.4 16.2H2.6L10 3.2Z" stroke-linejoin="round" />
+            <path d="M10 8V11.5M10 14H10.01" stroke-linecap="round" />
+          </svg>
+          <p id="drawer-caveat-text"></p>
+        </div>
+
+        <div class="drawer-section">
+          <ul class="drawer-details" id="drawer-details"></ul>
+        </div>
+
+        <div class="drawer-copy-box hidden" id="drawer-copy-box">
+          <div class="copy-box-head">
+            <span id="drawer-copy-label">快捷复制</span>
+            <button type="button" class="icon-btn" id="drawer-copy-btn" title="复制内容" aria-label="复制内容">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+                <rect x="7" y="7" width="9.5" height="9.5" rx="1.6" />
+                <path d="M13 7V5C13 4.2 12.3 3.5 11.5 3.5H5C4.2 3.5 3.5 4.2 3.5 5V11.5C3.5 12.3 4.2 13 5 13H7" />
+              </svg>
+            </button>
+          </div>
+          <pre class="mono copy-pre" id="drawer-copy-value"></pre>
+        </div>
+
+        <div class="drawer-section hidden" id="drawer-links-section">
+          <div class="drawer-links" id="drawer-links"></div>
+        </div>
+
+        <div class="drawer-tags" id="drawer-tags"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-nav-pair">
+          <button type="button" class="icon-btn" id="drawer-prev-btn" title="上一条 (←)" aria-label="上一条">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12.5 4.8L7.2 10L12.5 15.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-next-btn" title="下一条 (→)" aria-label="下一条">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M7.5 4.8L12.8 10L7.5 15.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <span class="mono drawer-date" id="drawer-date"></span>
+        <button type="button" class="ghost-btn" id="drawer-wechat-copy" title="复制为纯文本转发">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M4.5 10.5V15.5C4.5 16.1 4.9 16.5 5.5 16.5H14.5C15.1 16.5 15.5 16.1 15.5 15.5V10.5M10 3.5V12.5M6.8 6.7L10 3.5L13.2 6.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>转发文本</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">已复制</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
