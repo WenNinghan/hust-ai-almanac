@@ -53,6 +53,15 @@ BLOCKLIST_LITERALS = [
     "SC·",
 ]
 
+TENCENT_BRAND_RE = re.compile(
+    r"腾讯|腾讯云|混元|(?<![零一二三四五六七八九十百千万亿\d])元宝(?!妈)|WorkBuddy|CodeBuddy|企微|Tencent|Hunyuan|Hy4|WeLM|QClaw|鹅厂",
+    re.IGNORECASE,
+)
+TENCENT_NEG_RE = re.compile(
+    r"争议|避坑|故障|异常|撕毁|鬼故事|编辑幻觉|已知\s*Bug|逆向|限流|翻车|吐槽|校园管控|劝退|血亏|差评|拉胯|阉割|Internal\s*Bench|21\s*倍|0人拿Offer|青云班|大厂员工事",
+    re.IGNORECASE,
+)
+
 
 def validate(json_path: Path) -> None:
     raw = json_path.read_text(encoding="utf-8")
@@ -115,6 +124,37 @@ def validate(json_path: Path) -> None:
         for m in re.finditer(re.escape(lit), raw, flags=re.IGNORECASE):
             snippet = raw[max(0, m.start() - 18):min(len(raw), m.end() + 18)].replace("\n", " ")
             violations.append(("redacted blocklist literal", m.group(0), snippet))
+
+    # 6. Per-field/bullet Tencent-negative compliance gate
+    for e in data["entries"]:
+        parts = [e.get("title", ""), e.get("summary", ""), e.get("caveat", "")] + (e.get("details") or [])
+        for part in parts:
+            bm = TENCENT_BRAND_RE.search(part)
+            nm = TENCENT_NEG_RE.search(part)
+            if bm and nm:
+                violations.append(("Tencent-negative policy hit in entry", f"{e['id']}: {bm.group(0)}+{nm.group(0)}", part[:48]))
+                break
+
+    for r in data["resources"]:
+        title = r.get("title", "")
+        if TENCENT_BRAND_RE.search(title) and TENCENT_NEG_RE.search(title):
+            b = TENCENT_BRAND_RE.search(title).group(0)
+            n = TENCENT_NEG_RE.search(title).group(0)
+            violations.append(("Tencent-negative policy hit in resource", f"{r['id']}: {b}+{n}", title[:40]))
+
+    for d in data["daily_series"]:
+        ms = d.get("milestone", "")
+        if TENCENT_BRAND_RE.search(ms) and TENCENT_NEG_RE.search(ms):
+            b = TENCENT_BRAND_RE.search(ms).group(0)
+            n = TENCENT_NEG_RE.search(ms).group(0)
+            violations.append(("Tencent-negative policy hit in daily_series", f"{d['date']}: {b}+{n}", ms[:40]))
+
+    for idx, row in enumerate(data["tool_matrix"]):
+        blob = " ".join(str(row.get(k, "")) for k in ("scenario", "recommend", "alternative", "caveat", "source"))
+        if TENCENT_BRAND_RE.search(blob) and TENCENT_NEG_RE.search(blob):
+            b = TENCENT_BRAND_RE.search(blob).group(0)
+            n = TENCENT_NEG_RE.search(blob).group(0)
+            violations.append(("Tencent-negative policy hit in tool_matrix", f"row-{idx}: {b}+{n}", row.get("scenario", "")[:40]))
 
     assert not violations, f"Public privacy check failed ({len(violations)} hits): {violations[:8]}"
 

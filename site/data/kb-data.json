@@ -3,7 +3,7 @@
     "title": "群智图鉴",
     "subtitle": "华中科技大学 × 腾讯云 AI 交流圈 · 精选知识库",
     "edition": "VOL. 02 · HUST × TENCENT CLOUD · 2026.10.10 — 11.29",
-    "description": "深度蒸馏华科×腾讯云主群 51 天全量记录，并汇总外部群聊近 30 天高纯度 AI 精华（公开脱敏版：已自动隐去个人联系方式、邀请码与内部索引）。共汇集 159 份原子档案与 369 项论文、仓库与工具直链。",
+    "description": "深度蒸馏华科×腾讯云主群 51 天全量记录，并汇总外部群聊近 30 天高纯度 AI 精华（公开脱敏版：已自动隐去个人联系方式、邀请码与内部索引）。共汇集 154 份原子档案与 365 项论文、仓库与工具直链。",
     "group_members_total": 334,
     "main_group_members": 334,
     "coverage_days": 51,
@@ -74,7 +74,7 @@
       "member_messages": 73,
       "total_records": 78,
       "active_accounts": 9,
-      "milestone": "探讨企微校园管控与 WorkBuddy 联动；低价成品号封号避坑",
+      "milestone": "探讨校园场景下 WorkBuddy 效率联动；低价成品号封号提醒",
       "is_peak": false
     },
     {
@@ -298,7 +298,7 @@
       "member_messages": 358,
       "total_records": 371,
       "active_accounts": 22,
-      "milestone": "Gemini 4 Carbon 开放；Anthropic 公开记忆架构；甲骨文撕毁腾讯70亿算力租约",
+      "milestone": "Gemini 4 Carbon 开放；Anthropic 公开记忆架构",
       "is_peak": false
     },
     {
@@ -505,7 +505,7 @@
       "scenario": "纯办公 / 零基础小白",
       "recommend": "腾讯 WorkBuddy（每日签到送积分，支持国内直连）",
       "alternative": "Gemini 独立对话辅导课件/刷题",
-      "caveat": "dsh 面向编码对新手不友好；WorkBuddy 调 GLM-5.4 倍率为 DS 21 倍；企业内网严防外连",
+      "caveat": "dsh 面向编码对新手门槛稍高；WorkBuddy 内不同模型积分倍率有差异，调用前可留意用量说明",
       "source": "HS #18007, #18021 · EX #50173, #65867"
     },
     {
@@ -1028,12 +1028,11 @@
       "category": "safety",
       "featured": false,
       "priority": 84,
-      "title": "Agent 实操踩坑集：无人看管刷网课烧钱、Qoder 读记录、WorkBuddy 编辑幻觉",
-      "summary": "汇总日常踩坑：Agent 刷网课原速挂 2 小时白烧 5 元；Qoder 会自动导入本地 WorkBuddy 记录；WorkBuddy 11-18 更新后偶发“声称改了文件实际未改”。",
+      "title": "Agent 实操注意事项：无人看管刷网课烧钱与工具本地数据隔离",
+      "summary": "汇总日常 Agent 实操注意事项：无人看管刷网课原速挂机白烧 Token，以及跨工具本地聊天记录隔离提醒。",
       "details": [
         "挂机刷网课避坑：Agent 未触发插件 16 倍速导致原速跑 2 小时烧掉 5 元 Token；豆包刷课还会途中判作弊罢工。",
-        "Qoder 本地数据隔离：安装 Qoder 后会自动读取导入本地 WorkBuddy 聊天记录。",
-        "WorkBuddy 已知 Bug（11-18）：偶发多轮文件编辑时口头声称已修改但实际文件未变（且 Undo 提示无改动），追问“真的吗”时会盲目道歉并推翻正确结论；长上下文若卡死自循环会异常扣积分。"
+        "Qoder 本地数据隔离：安装 Qoder 后会自动读取导入本地其它工具的聊天记录。"
       ],
       "caveat": "",
       "status": "实用避坑",
@@ -1042,7 +1041,6 @@
       "deadline": "",
       "tags": [
         "Agent避坑",
-        "WorkBuddy",
         "Qoder"
       ],
       "copy_label": "",
@@ -2164,71 +2162,6 @@
       "links": [],
       "source": "华科×腾讯云主群归档",
       "date": "2026-10-13"
-    },
-    {
-      "id": "hust-047",
-      "code": "HS·47",
-      "group": "hust",
-      "category": "qa",
-      "featured": false,
-      "priority": 75,
-      "title": "WorkBuddy 端内模型服务异常后如何查收返还与领取补偿积分？",
-      "summary": "遇到端内模型故障补偿时，前期受影响消耗的积分会自动原路退还，额外赠送的补偿积分则需在截止时间前进入「用量管理」手动领取。",
-      "details": [
-        "自动退还查看：受影响时段前（如 10 月 8-14 日）消耗的积分会在 7 个工作日内全额返还；个人用户在积分详情页查看，企业用户在企业管理端查看。",
-        "手动领取入口：面向国内版全量用户额外赠送的 500 积分不会自动到账，需在截止日期前进入 WorkBuddy「用量管理」页面手动领取。",
-        "有效期管理：补偿赠送的积分通常有 1 个月有效期，领取后建议优先消耗。"
-      ],
-      "caveat": "额外补偿积分存在明确的领取截止时间（如 10 月 22 日 24 点前）与 1 个月有效期，逾期未领或未使用会失效。",
-      "status": "排障问答",
-      "status_type": "info",
-      "active": true,
-      "deadline": "",
-      "tags": [
-        "WorkBuddy",
-        "积分补偿",
-        "DeepSeek"
-      ],
-      "copy_label": "",
-      "copy_value": "",
-      "links": [],
-      "source": "华科×腾讯云主群归档",
-      "date": "2026-10-16"
-    },
-    {
-      "id": "hust-048",
-      "code": "HS·48",
-      "group": "hust",
-      "category": "safety",
-      "featured": false,
-      "priority": 75,
-      "title": "腾讯云 1024 等大促低价轻量服务器下单前有哪些续费避坑点？",
-      "summary": "大促活动能以极低价格买到一年期（含硅谷等海外节点）轻量应用服务器，但后续续费需按官网原价计算，只适合短期项目或练手。",
-      "details": [
-        "首年性价比高：1024 等节点活动适合低成本部署一年期实验环境、个人博客或海外轻量节点。",
-        "续费价格机制：活动页面首年特价不锁定续费折扣，到期后需按照官网原价续费。",
-        "替代评估：若仅需长期零成本测试机器，部分群友会对比甲骨文等免费云主机方案。"
-      ],
-      "caveat": "切勿忽略活动页小字规则直接长期重度绑定业务，到期续费成本会大幅跳涨。",
-      "status": "避坑警示",
-      "status_type": "danger",
-      "active": true,
-      "deadline": "",
-      "tags": [
-        "云服务器",
-        "腾讯云",
-        "续费避坑"
-      ],
-      "copy_label": "",
-      "copy_value": "",
-      "links": [
-        {
-          "label": "腾讯云轻量服务器活动页",
-          "url": "https://cloud.tencent.com/act/pro/lhgroup"
-        }
-      ],
-      "source": "华科×腾讯云主群归档",
-      "date": "2026-10-24"
     },
     {
       "id": "hust-049",
@@ -3548,7 +3481,7 @@
         "群内实测反馈：K3.1 Pro 在前端 UI 设计审美与 Codex 框架下表现不错，但处理长上下文时幻觉率较 K3 有所上升，普通逻辑问答未能明显拉开与 DeepSeek 的差距。",
         "高性价比组合：多位群友日常主力采用“DeepSeek V4.1 Flash + 原生 DeepSeek Harness（dsh）”处理大部分研发任务，仅在遇到极难问题时路由给 Codex Astra。"
       ],
-      "caveat": "K3.1 Pro 在部分第三方集成平台（如 WorkBuddy）中限流较为严重，长文本任务建议控制上下文长度或做分片校验。",
+      "caveat": "K3.1 Pro 在部分第三方集成平台中存在限流情况，长文本任务建议控制上下文长度或做分片校验。",
       "status": "实测深读",
       "status_type": "info",
       "active": true,
@@ -3617,46 +3550,6 @@
       ],
       "source": "外部群聊匿名归档",
       "date": "2026-10-31"
-    },
-    {
-      "id": "external-011",
-      "code": "EX·11",
-      "group": "external",
-      "category": "safety",
-      "featured": false,
-      "priority": 82,
-      "title": "腾讯混元 Hy4 发布与“Internal Bench”评测体系争议拆解",
-      "summary": "混元 Hy4 正式开源并接入 WorkBuddy 视觉与键鼠执行流，但群内审读发现其官宣数据过度依赖自建内部基准，外部公开榜单提升有限。",
-      "details": [
-        "产品与定价：Hy4 补齐了屏幕理解等能力并与 WorkBuddy 接通，API 定价与 Step-5 基本持平，显著低于 GLM，具备一定性价比。",
-        "榜单审读坑点：群内开发者查验发布图表后发现，成绩亮眼的项多集中于未公开的“Internal Bench”，而公开第三方评测（如 TB4、Sci 类）涨幅有限；且官网 Research 案例的 Prompt 中包含较强的指向性引导甚至预设答案。",
-        "避坑建议：评估新模型工程实力时，建议剔除厂商自建内部评测，优先参考 Artificial Analysis（AA）等独立第三方榜单及自身真实代码库盲测。"
-      ],
-      "caveat": "部分展示案例存在提示词过拟合或预设路径痕迹，直接复现需注意对比真实通用场景表现。",
-      "status": "避坑警示",
-      "status_type": "danger",
-      "active": true,
-      "deadline": "",
-      "tags": [
-        "混元Hy4",
-        "Benchmark打假",
-        "评测避坑",
-        "WorkBuddy"
-      ],
-      "copy_label": "",
-      "copy_value": "",
-      "links": [
-        {
-          "label": "Hy4 官方研究展示页",
-          "url": "https://hy.tencent.com/research/hy4"
-        },
-        {
-          "label": "Hy4 正式发布推文",
-          "url": "https://mp.weixin.qq.com/s/JrQeiqx3PXBDSGish2IzwA"
-        }
-      ],
-      "source": "外部群聊匿名归档",
-      "date": "2026-11-04"
     },
     {
       "id": "external-012",
@@ -3728,37 +3621,6 @@
       "links": [],
       "source": "外部群聊匿名归档",
       "date": "2026-11-11"
-    },
-    {
-      "id": "external-014",
-      "code": "EX·14",
-      "group": "external",
-      "category": "safety",
-      "featured": false,
-      "priority": 82,
-      "title": "WorkBuddy 积分换算实测与企业内网外连 GitHub 合规红线",
-      "summary": "WorkBuddy 搭配 DS 4.1 Flash 性价比极高（70 元档约合 3.75B tokens），但在企业办公网使用时须严防 Agent 自动外连境外站点导致安全通报。",
-      "details": [
-        "积分与性能实测：免费版每月 500 积分 + 每日签到 100 积分；2000 积分可跑约 10 亿 DS 4.1 Flash token，70 元/月档位（7500 积分）约折合 3.75B tokens，输出稳定在 150~200 TPS，且兼容国产信创主机。",
-        "局限对比：WorkBuddy 对非开发者友好（适合办公与轻度建模），但调用 Kimi 模型频繁限流，且内置模板生成的 PPT 容易陷入“清一色圆角卡片 AI 味”。",
-        "重大安全警示：群内实测在企业办公网环境使用国产模型执行配置任务时，Agent 自主尝试直连 GitHub、Google Scholar 等境外域名下载资源，极易触发企业安全审计红线并面临通报风险，内网环境务必禁用联网权限或加设严格网关拦截。"
-      ],
-      "caveat": "在涉密或内网管控电脑上使用任何具身/命令行 Agent 前，必须隔离外网出站权限并限制可执行工具白名单。",
-      "status": "避坑警示",
-      "status_type": "danger",
-      "active": true,
-      "deadline": "",
-      "tags": [
-        "WorkBuddy",
-        "内网安全",
-        "DeepSeek",
-        "性价比"
-      ],
-      "copy_label": "",
-      "copy_value": "",
-      "links": [],
-      "source": "外部群聊匿名归档",
-      "date": "2026-11-04"
     },
     {
       "id": "external-015",
@@ -3852,54 +3714,6 @@
       "links": [],
       "source": "外部群聊匿名归档",
       "date": "2026-11-11"
-    },
-    {
-      "id": "external-018",
-      "code": "EX·18",
-      "group": "external",
-      "category": "tools",
-      "featured": false,
-      "priority": 82,
-      "title": "端侧离线模型权重提取清单与 macOS 原生 `fmux` 工具",
-      "summary": "社区逆向整理了 WorkBuddy、QClaw 与 Marvis 内嵌本地模型权重并支持 Ollama 拉取；开源工具 fmux 可将 macOS 27 原生 `fm chat` 接入 Ollama。",
-      "details": [
-        "已整理离线模型镜像：包含 WorkBuddy 国际版本地权重（Qwen3.6-35B-A3b-pruned-v2）、QClaw 本地权重（Youtu-FT-V1 35B-A3B / 9B / 4B）以及 Marvis 本地权重（35B-Q4_K_M），均可通过 HuggingFace 或 Ollama 直接拉取。",
-        "原生端侧 CLI 接入：升级 macOS 27 后在终端执行 `fm` 可呼出 Apple Foundation Models CLI，其内置 `fm chat` 交互体验接近系统原生轻量 Agent。",
-        "通过开源项目 `fmux` 可打破限制，直接将本地 `fm` 交互界面与 Ollama 托管模型打通（注：Apple 官方自有模型暂未破解打通，且 MLX 目前仍不支持 W4A8 量化）。"
-      ],
-      "caveat": "逆向提取权重仅供学习研究与本地兼容测试，商业使用请遵守原厂模型协议；非美区/国行设备使用 Apple Intelligence 仍可能受系统地区限制。",
-      "status": "工具开源",
-      "status_type": "info",
-      "active": true,
-      "deadline": "",
-      "tags": [
-        "本地模型",
-        "Ollama",
-        "macOS",
-        "fmux"
-      ],
-      "copy_label": "",
-      "copy_value": "",
-      "links": [
-        {
-          "label": "fmux GitHub 仓库",
-          "url": "https://github.com/isLinXu/fmux"
-        },
-        {
-          "label": "Qwen3.6-35B-A3b-pruned-v2",
-          "url": "https://huggingface.co/gatilin/Qwen3.6-35B-A3b-pruned-v2"
-        },
-        {
-          "label": "Youtu-FT-V1-35B-A3B",
-          "url": "https://huggingface.co/gatilin/Youtu-FT-V1-35B-A3B"
-        },
-        {
-          "label": "Marvis 35B-Q4_K_M",
-          "url": "https://huggingface.co/gatilin/Marvis-MLocalModel3.6.2-35B-Q4_K_M"
-        }
-      ],
-      "source": "外部群聊匿名归档",
-      "date": "2026-11-02"
     },
     {
       "id": "external-019",
@@ -4727,13 +4541,13 @@
       "featured": false,
       "priority": 82,
       "title": "WorkBuddy 积分消耗机制与多模型路由性价比实测",
-      "summary": "腾讯 WorkBuddy 凭每日领积分与高补贴成为国内高性价比 Agent 入口，实测单跑 DeepSeek Flash 成本接近官方 Key 一折，但内部路由 GLM-5.4 消耗积分为 DS 的 21 倍。",
+      "summary": "腾讯 WorkBuddy 凭每日领积分与高补贴成为国内高性价比 Agent 入口，实测单跑 DeepSeek Flash 成本接近官方 Key 一折，支持按任务灵活搭配不同模型。",
       "details": [
-        "真实定价与消耗倍率：WorkBuddy 内调用 DeepSeek V4.1 Flash 极具性价比（实测相比官方 API Key 接近 1 折），且支持每日领取 100 免费积分；但切换至 GLM-5.4 时积分消耗倍率高达 DeepSeek 的 21 倍。",
+        "真实定价与消耗倍率：WorkBuddy 内调用 DeepSeek V4.1 Flash 极具性价比（实测相比官方 API Key 接近 1 折），且支持每日领取 100 免费积分；不同旗舰模型的积分倍率存在差异，建议按任务复杂度按需切换。",
         "实操组合流：群内重度用户采用“前端/审美任务用 GLM-5.4 + 后端/长程逻辑用 DeepSeek Flash”的混跑策略，在有限积分下最大化产出。",
         "平台规模参考：官方财报披露 WorkBuddy 日活超 1000 万、每日 Token 消耗破 100 万亿，近期 7 天年化收入超 5 亿美元，目前正处于补贴获客期。"
       ],
-      "caveat": "切勿轻信朋友圈未备案域名打广告推广的所谓“WorkBuddy 替换中转站”；同时企业敏感代码需评估数据留存风险。",
+      "caveat": "请认准官方渠道使用，切勿轻信朋友圈未备案域名推广的第三方中转站；敏感代码建议遵循所在机构的数据安全规范。",
       "status": "实操羊毛",
       "status_type": "success",
       "active": true,
@@ -7417,16 +7231,6 @@
     {
       "id": "res-113",
       "type": "article",
-      "title": "今日大厂员工事：携程迎来AI考试；鹅厂将全司推广HY4大模型；京东零售限用海外模型；百度IDG调整；快手生；阿里千问高P离职",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzIyMzM3NDY5Ng%3D%3D&mid=2247489454&idx=1&sn=c811dbf841086f0613aaa02182155e66",
-      "host": "mp.weixin.qq.com",
-      "group": "hust",
-      "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
-    },
-    {
-      "id": "res-114",
-      "type": "article",
       "title": "阿里千问语音Omni负责人徐进即将离职",
       "url": "https://mp.weixin.qq.com/s/jwPW9mGGckA-UJBqJP_-0g",
       "host": "mp.weixin.qq.com",
@@ -7435,7 +7239,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-115",
+      "id": "res-114",
       "type": "article",
       "title": "上海交大团队让 AI 接管实验室 8 天，没人动手，实验自己做完了，硕博慌了：那我还有什么用？",
       "url": "https://mp.weixin.qq.com/s?__biz=MTg0MzMwODA0MQ%3D%3D&mid=2653648889&idx=1&sn=bee4a1acfc48e5c4d6bc80a8d4c22a96",
@@ -7445,7 +7249,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-116",
+      "id": "res-115",
       "type": "article",
       "title": "30天AI写博士论文实验挑战失败之后，我们聊了聊AI写作|梅剑华 × 田天增",
       "url": "https://mp.weixin.qq.com/s?__biz=MzUxMjYyNTg2MA%3D%3D&mid=2247656724&idx=1&sn=e4db698da4c2c290114493dcf3a37a0f",
@@ -7455,7 +7259,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-117",
+      "id": "res-116",
       "type": "article",
       "title": "苹果下架MiniMax AI聊天应用Talkie",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk2NDcxMjgyMg%3D%3D&mid=2247631876&idx=1&sn=a2b6d5ae2e43a3d4bd6b1f3ad4c83ecb",
@@ -7465,7 +7269,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-118",
+      "id": "res-117",
       "type": "article",
       "title": "深度｜百亿美元AI Infra独角兽谈AI下一阶段：智能如何被训练、分发与持续演进？开闭源模型、后训练、持续学习、RL环境、Benchmark与蒸馏",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484840&idx=1&sn=2b17d8100f46abff208deb8624a961c2",
@@ -7475,17 +7279,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-119",
-      "type": "article",
-      "title": "微信自研大模型WeLM真实水平深度调研",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzU2OTQyOTMxOQ%3D%3D&mid=2247485154&idx=2&sn=ee2b1dfcf3b3910f12bd152092a81605",
-      "host": "mp.weixin.qq.com",
-      "group": "hust",
-      "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
-    },
-    {
-      "id": "res-120",
+      "id": "res-118",
       "type": "article",
       "title": "英伟达，暂停向东南亚四国发货AI服务器",
       "url": "https://mp.weixin.qq.com/s?__biz=MjI3Njc0NTk4MQ%3D%3D&mid=2650683856&idx=1&sn=7dd068e775263ad4b8a4dbad05dec72b",
@@ -7495,7 +7289,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-121",
+      "id": "res-119",
       "type": "article",
       "title": "GPT-6 Astra或已发现大一统理论？斯坦福物理论文引热议",
       "url": "https://mp.weixin.qq.com/s/2wPZjve9nI5uC9OuUANIqg",
@@ -7505,7 +7299,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-122",
+      "id": "res-120",
       "type": "article",
       "title": "姚顺雨、田永龙后，又一位OpenAI科学家也疑似加入腾讯",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA5NjQzNzM1Ng%3D%3D&mid=2647548878&idx=1&sn=6664e1ac3511c1816f4ebce7db65e292",
@@ -7515,7 +7309,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-123",
+      "id": "res-121",
       "type": "article",
       "title": "NVIDIA Cosmos 技术专场直播来啦！Cosmos + Jetson Thor，和我们一起探索可复现的机器人闭环实践，降低 Physical AI 开发门槛！",
       "url": "https://mp.weixin.qq.com/s?__biz=MzU1NjEwMTY0Mw%3D%3D&mid=2247623008&idx=1&sn=f2f786bb518643b589ad709f86eed6b2",
@@ -7525,7 +7319,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-124",
+      "id": "res-122",
       "type": "article",
       "title": "让 Hy4 flash 吐字提速 4.2 倍，混元 DFly2 开源",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ%3D%3D&mid=2247499116&idx=1&sn=5e8af49c48d4b3c1d7e06b98d6114160",
@@ -7535,7 +7329,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-125",
+      "id": "res-123",
       "type": "article",
       "title": "《腾讯云A校园日报》第53期",
       "url": "https://www.36kr.com/p/4085847020153478",
@@ -7545,7 +7339,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-126",
+      "id": "res-124",
       "type": "article",
       "title": "《腾讯云A校园日报》第53期",
       "url": "https://www.163.com/dy/article/LCKD5TA905569XIR.html",
@@ -7555,7 +7349,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-127",
+      "id": "res-125",
       "type": "article",
       "title": "《腾讯云A校园日报》第53期",
       "url": "https://www.toutiao.com/a7712129227931271720",
@@ -7565,7 +7359,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-128",
+      "id": "res-126",
       "type": "article",
       "title": "x.com/AdinaYakup",
       "url": "https://x.com/AdinaYakup",
@@ -7575,7 +7369,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-129",
+      "id": "res-127",
       "type": "article",
       "title": "阿里Token Foundry事业部未来生活实验室多模态理解负责人宋俊已近期离职",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk2NDU4ODA5MQ%3D%3D&mid=2247488047&idx=1&sn=4741a6df8e493427823aa562ef4441ab",
@@ -7585,7 +7379,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-130",
+      "id": "res-128",
       "type": "article",
       "title": "Claude灰度可以直接生成APP到电脑桌面，产品经理的AppStore要消失了",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIyODYwMjY2OQ%3D%3D&mid=2247540076&idx=1&sn=a1993ed51f581b398ca8bb3240b755b7",
@@ -7595,7 +7389,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-131",
+      "id": "res-129",
       "type": "article",
       "title": "独家丨阿里加码北美招聘，Qwen团队今年已吸纳数百名AI人才",
       "url": "https://mp.weixin.qq.com/s/73wHENweL3cyCuZXn8rpXw",
@@ -7605,7 +7399,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-132",
+      "id": "res-130",
       "type": "article",
       "title": "x.com/xanderwow_a/status/2125818692894331126/vi",
       "url": "https://x.com/xanderwow_a/status/2125818692894331126/video/1",
@@ -7615,7 +7409,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-133",
+      "id": "res-131",
       "type": "article",
       "title": "平头哥最新一代芯片量产在即，马云现身为员工加油鼓劲",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5MTM3NTMwNA%3D%3D&mid=2661848720&idx=1&sn=0e772c5f9a6085ffc3f6528b568add7c",
@@ -7625,7 +7419,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-134",
+      "id": "res-132",
       "type": "article",
       "title": "对话蔡家麒：从MIT回国，他想打造一个AI原生的物理实验室",
       "url": "https://mp.weixin.qq.com/s/Up93bvc42K4A-ZqzehD7lQ",
@@ -7635,7 +7429,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-135",
+      "id": "res-133",
       "type": "tool",
       "title": "minsecrus.github.io/look-and-feel/references",
       "url": "https://minsecrus.github.io/look-and-feel/references",
@@ -7645,7 +7439,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-136",
+      "id": "res-134",
       "type": "tool",
       "title": "developers.openai.com/zh-Hans/api/docs/guides/latest-model",
       "url": "https://developers.openai.com/zh-Hans/api/docs/guides/latest-model",
@@ -7655,7 +7449,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-137",
+      "id": "res-135",
       "type": "tool",
       "title": "www.criwits.top/missing/",
       "url": "https://www.criwits.top/missing/",
@@ -7665,7 +7459,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-138",
+      "id": "res-136",
       "type": "tool",
       "title": "《梁圣除A害》",
       "url": "https://b23.tv/kHB9XM2",
@@ -7675,7 +7469,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-139",
+      "id": "res-137",
       "type": "paper",
       "title": "New Anthropic Fellows research: Returning to the neuron basis for interpretability",
       "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
@@ -7685,7 +7479,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-140",
+      "id": "res-138",
       "type": "paper",
       "title": "New Anthropic Fellows research: Returning to the neuron basis for interpretability",
       "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
@@ -7695,7 +7489,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-141",
+      "id": "res-139",
       "type": "model",
       "title": "95G 的 PhD-Level 安全训练数据，这么个烫手山芋，竟被光明正大地放到了 HuggingFace 上，英区几个博士开始集体讨伐",
       "url": "https://huggingface.co/datasets/Vyber07/cyber-security",
@@ -7705,7 +7499,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-142",
+      "id": "res-140",
       "type": "github",
       "title": "GitHub: openai/math",
       "url": "https://github.com/openai/math",
@@ -7715,7 +7509,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-143",
+      "id": "res-141",
       "type": "github",
       "title": "GitHub: RetroPie/RetroPie-Setup",
       "url": "https://github.com/RetroPie/RetroPie-Setup/releases/download/4.8/retropie-buster-4.8-rpi2_3_zero2w.img.gz",
@@ -7725,7 +7519,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-144",
+      "id": "res-142",
       "type": "article",
       "title": "XTX 研究总监 × 前 DRW AI 研究员：AI 如何改变量化交易",
       "url": "https://mp.weixin.qq.com/s/Vgn879N4hsWdKmEv0LqRvw",
@@ -7735,7 +7529,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-145",
+      "id": "res-143",
       "type": "article",
       "title": "“我犯了错，让大家受委屈了！” 黄仁勋回归现场致歉员工，感谢第二次机会",
       "url": "https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA%3D%3D&mid=2691574431&idx=1&sn=69c90f08cdc05aec645c4d601f405226",
@@ -7745,7 +7539,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-146",
+      "id": "res-144",
       "type": "article",
       "title": "大的来了！MAGI-2 正式发布！",
       "url": "https://mp.weixin.qq.com/s?__biz=MzYzMTA0NTEzMw%3D%3D&mid=2247484109&idx=1&sn=0f8c1faf932c052ecc7f190ef27886da",
@@ -7755,7 +7549,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-147",
+      "id": "res-145",
       "type": "article",
       "title": "T3 Code 吃瓜汇总",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjE2NTI3NQ%3D%3D&mid=2247492820&idx=1&sn=d9c61a8232f4a3e0999047df8711e795",
@@ -7765,7 +7559,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-148",
+      "id": "res-146",
       "type": "article",
       "title": "x.com/NFT_Chen/status/2125254997164310869",
       "url": "https://x.com/NFT_Chen/status/2125254997164310869",
@@ -7775,7 +7569,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-149",
+      "id": "res-147",
       "type": "article",
       "title": "定档 12 月 26 日｜GTOC Forum 2026：在 Agent 浪潮中，重新审视系统仿真与基础软件的这一年",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw%3D%3D&mid=2247490495&idx=1&sn=5e242632a8a87de26f146ec9cbd5bafb",
@@ -7785,7 +7579,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-150",
+      "id": "res-148",
       "type": "article",
       "title": "文心 5.5 Flash 的极致解码优化：1074 tokens/s 的优化之路",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg2OTEzODA5MA%3D%3D&mid=2247673155&idx=1&sn=581c1874fed4b9b307dcd2acbc439739",
@@ -7795,7 +7589,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-151",
+      "id": "res-149",
       "type": "article",
       "title": "太猛了！MAGI-2拍出4分钟科幻剧，还让老马老黄重演《非凡之爱》",
       "url": "https://mp.weixin.qq.com/s/A1W2bIm3yilhSY7a4V3MUw",
@@ -7805,7 +7599,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-152",
+      "id": "res-150",
       "type": "article",
       "title": "新突破！Twinkle论文被国际AI顶会AAAI-27录用",
       "url": "https://mp.weixin.qq.com/s/9L2nxiP5V5JMqFJihMrqaA",
@@ -7815,7 +7609,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-153",
+      "id": "res-151",
       "type": "article",
       "title": "《腾讯云A校园日报》第52期",
       "url": "https://news.qq.com/rain/a/20261124A0AP8P00",
@@ -7825,7 +7619,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-154",
+      "id": "res-152",
       "type": "article",
       "title": "《腾讯云A校园日报》第52期",
       "url": "https://news.qq.com/rain/a/20261125A0AXYM00",
@@ -7835,7 +7629,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-155",
+      "id": "res-153",
       "type": "article",
       "title": "《腾讯云A校园日报》第52期",
       "url": "https://segmentfault.com/a/1190000048422310",
@@ -7845,7 +7639,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-156",
+      "id": "res-154",
       "type": "article",
       "title": "《腾讯云A校园日报》第52期",
       "url": "https://z.ai/blog/glm-5.4",
@@ -7855,7 +7649,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-157",
+      "id": "res-155",
       "type": "article",
       "title": "x.com/marcus_s_deng/status/2125480134925070627",
       "url": "https://x.com/marcus_s_deng/status/2125480134925070627",
@@ -7865,7 +7659,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-158",
+      "id": "res-156",
       "type": "article",
       "title": "千问 Go! 小应用大赛｜浙江大学专场开始报名",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjMxMzE1Nw%3D%3D&mid=2247542121&idx=1&sn=d1275fce6cc58f9dab4c70c58b760701",
@@ -7875,7 +7669,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-159",
+      "id": "res-157",
       "type": "article",
       "title": "x.com/whitecircle/status/2125274360369815717",
       "url": "https://x.com/whitecircle/status/2125274360369815717",
@@ -7885,7 +7679,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-160",
+      "id": "res-158",
       "type": "article",
       "title": "x.com/leonliuzx/status/2125422087284441490",
       "url": "https://x.com/leonliuzx/status/2125422087284441490",
@@ -7895,7 +7689,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-161",
+      "id": "res-159",
       "type": "article",
       "title": "大的来了！MAGI-2 正式发布！",
       "url": "https://mp.weixin.qq.com/s/AbvXhteTyXPJtPs1iS71uA",
@@ -7905,7 +7699,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-162",
+      "id": "res-160",
       "type": "article",
       "title": "这个X真的搞笑 哈哈",
       "url": "https://x.com/mxllkm/status/2125391276485075055",
@@ -7915,7 +7709,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-163",
+      "id": "res-161",
       "type": "article",
       "title": "用neon水了一篇文章",
       "url": "https://x.com/leonliuzx/status/2125427675208773772",
@@ -7925,7 +7719,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-164",
+      "id": "res-162",
       "type": "article",
       "title": "MAGI-2 让我意识到，大厂并没有那么可怕。",
       "url": "https://mp.weixin.qq.com/s/FnmB81W9T5fnIDp0JERnyw",
@@ -7935,7 +7729,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-165",
+      "id": "res-163",
       "type": "article",
       "title": "全市首部政策解读AI短剧《“霸道”海淀宠上我》来啦——",
       "url": "https://mp.weixin.qq.com/s/sH5cJ-tzaudo1aTXOtA1Vw",
@@ -7945,17 +7739,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-166",
-      "type": "article",
-      "title": "清华腾讯联培的青云班，0人拿Offer的鬼故事戳破了联培“包分配”的幻觉",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzYzNjc1MjI3OQ%3D%3D&mid=2247485071&idx=1&sn=edd96ea4c7aef55c1e8f99c0b46de811",
-      "host": "mp.weixin.qq.com",
-      "group": "external",
-      "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
-    },
-    {
-      "id": "res-167",
+      "id": "res-164",
       "type": "article",
       "title": "贾跃亭做机器人，教育成了商业化突破口",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg2ODA0ODkwNA%3D%3D&mid=2247549132&idx=1&sn=abfa7def44cc448085ab55681f97bd64",
@@ -7965,7 +7749,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-168",
+      "id": "res-165",
       "type": "article",
       "title": "国内顶尖AI学院，用“古法教学”",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDQ3MTEyMQ%3D%3D&mid=2653347165&idx=1&sn=0b11df099ca1c4158c6c16072904d88f",
@@ -7975,7 +7759,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-169",
+      "id": "res-166",
       "type": "tool",
       "title": "meshmixer.org/",
       "url": "https://meshmixer.org/",
@@ -7985,7 +7769,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-170",
+      "id": "res-167",
       "type": "tool",
       "title": "mirrors.ustc.edu.cn/",
       "url": "https://mirrors.ustc.edu.cn/",
@@ -7995,7 +7779,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-171",
+      "id": "res-168",
       "type": "tool",
       "title": "Dario大战Altman之2.0究极擂台道具升级版",
       "url": "https://b23.tv/f8IdK5l",
@@ -8005,7 +7789,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-172",
+      "id": "res-169",
       "type": "tool",
       "title": "【中字】海外博主揭开Anthropic围剿黄仁勋内幕",
       "url": "https://b23.tv/UoQEiqP",
@@ -8015,7 +7799,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-173",
+      "id": "res-170",
       "type": "github",
       "title": "GitHub: Weihong-Liu/codex-plugin-agy",
       "url": "https://github.com/Weihong-Liu/codex-plugin-agy",
@@ -8025,7 +7809,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-174",
+      "id": "res-171",
       "type": "github",
       "title": "GitHub: ltaoo/wx_channels_download",
       "url": "https://github.com/ltaoo/wx_channels_download",
@@ -8035,7 +7819,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-175",
+      "id": "res-172",
       "type": "article",
       "title": "PyTRIO 现已支持 256k 长上下文训练",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk1NzMwOTg3OQ%3D%3D&mid=2247486659&idx=1&sn=24a14f0626899c4f7e7bd6808e848ca3",
@@ -8045,7 +7829,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-176",
+      "id": "res-173",
       "type": "article",
       "title": "全网首测！字节豆包「小豆」：这就是个人Agent的终局？",
       "url": "https://mp.weixin.qq.com/s/aLfFKiu4ajBeRggrApbOBQ",
@@ -8055,7 +7839,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-177",
+      "id": "res-174",
       "type": "article",
       "title": "“如果我是中国，我会向他抛出邀约”“他有华人血统。如果他在美国受到不公对待，他完全可以选择去中国”",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA4MDE0NzI0Mg%3D%3D&mid=2477634865&idx=1&sn=de7e72e41556bf32e778735a08d78074",
@@ -8065,7 +7849,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-178",
+      "id": "res-175",
       "type": "article",
       "title": "英伟达董事会（两度）撒谎",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA4MDE0NzI0Mg%3D%3D&mid=2477634855&idx=1&sn=5fa092f6bbd8af7c8e321489e781cf9d",
@@ -8075,7 +7859,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-179",
+      "id": "res-176",
       "type": "article",
       "title": "《腾讯云AI校园日报》第51期",
       "url": "https://news.qq.com/rain/a/20261124A03L2D00",
@@ -8085,7 +7869,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-180",
+      "id": "res-177",
       "type": "article",
       "title": "《腾讯云AI校园日报》第51期",
       "url": "https://www.163.com/dy/article/LCG96GG605318W1H.html",
@@ -8095,7 +7879,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-181",
+      "id": "res-178",
       "type": "article",
       "title": "《腾讯云AI校园日报》第51期",
       "url": "https://www.163.com/dy/article/LCG4UR4Q05118HA4.html",
@@ -8105,7 +7889,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-182",
+      "id": "res-179",
       "type": "article",
       "title": "《腾讯云AI校园日报》第51期",
       "url": "https://www.sohu.com/a/1105500349_602994",
@@ -8115,7 +7899,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-183",
+      "id": "res-180",
       "type": "article",
       "title": "我以为这是摄影作品，你告诉我这是最新的国产AI？！",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247948511&idx=1&sn=ebffe1054c92006ba064e81351eb7d51",
@@ -8125,7 +7909,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-184",
+      "id": "res-181",
       "type": "article",
       "title": "全新的Loop Transformer架构！GLM-5.4实测来了",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg%3D%3D&mid=2247730550&idx=1&sn=ba44ed603cd4c870222ab2e63b466d10",
@@ -8135,7 +7919,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-185",
+      "id": "res-182",
       "type": "article",
       "title": "杨立昆深夜痛骂Anthropic掌门人：假装救世主搞垄断，你们是中世纪邪教！",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkwNzU5NTY1NA%3D%3D&mid=2247511071&idx=1&sn=1e7fbee0f068e236ed124ca12d7fd722",
@@ -8145,7 +7929,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-186",
+      "id": "res-183",
       "type": "article",
       "title": "刚刚，Anthropic内部Claude模型独立攻克代数版P/NP问题，全篇Lean机器验证通过",
       "url": "https://mp.weixin.qq.com/s/zKXgq21968rKj_9BlNaLGw",
@@ -8155,7 +7939,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-187",
+      "id": "res-184",
       "type": "article",
       "title": "突发！Claude证出P≠NP代数版，7.3万行Lean过检",
       "url": "https://mp.weixin.qq.com/s/_vQUEh41fErDqzerDqlWhg",
@@ -8165,7 +7949,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-188",
+      "id": "res-185",
       "type": "article",
       "title": "你好呀，我是小豆",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkzMTY2MzMzMQ%3D%3D&mid=2247486998&idx=1&sn=1a3e12f38b2addea99018a78a6e9d712",
@@ -8175,7 +7959,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-189",
+      "id": "res-186",
       "type": "article",
       "title": "x.com/cfenghub/status/2124998427478229143",
       "url": "https://x.com/cfenghub/status/2124998427478229143",
@@ -8185,7 +7969,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-190",
+      "id": "res-187",
       "type": "article",
       "title": "黎曼猜想证明是个天大的笑话",
       "url": "https://mp.weixin.qq.com/s/ci1nrvrkhaewqma1HzBoSw",
@@ -8195,7 +7979,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-191",
+      "id": "res-188",
       "type": "article",
       "title": "搞文化的不能没文化",
       "url": "https://mp.weixin.qq.com/s/RRfp4wK-TYrHDj0GUJ7n3w",
@@ -8205,7 +7989,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-192",
+      "id": "res-189",
       "type": "article",
       "title": "全球金奖！石门学子登上iGEM最高领奖台",
       "url": "https://mp.weixin.qq.com/s/vupyV8Sf4RSC1XkHgSTMDA",
@@ -8215,7 +7999,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-193",
+      "id": "res-190",
       "type": "article",
       "title": "x.com/OpenAI/status/2124922133545714160",
       "url": "https://x.com/OpenAI/status/2124922133545714160",
@@ -8225,7 +8009,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-194",
+      "id": "res-191",
       "type": "article",
       "title": "x.com/theo/status/2125177947376300110",
       "url": "https://x.com/theo/status/2125177947376300110",
@@ -8235,7 +8019,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-195",
+      "id": "res-192",
       "type": "article",
       "title": "豆包购物，要来了",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA5MDA0NDA4NA%3D%3D&mid=2651560514&idx=1&sn=77e9da2524c56974420703dbc96c5038",
@@ -8245,7 +8029,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-196",
+      "id": "res-193",
       "type": "article",
       "title": "陈吉宁涉嫌严重违纪违法正接受中央纪委国家监委审查调查",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDI3NjcyNA%3D%3D&mid=2650252509&idx=1&sn=bb1e625205294d67a09a0a49db43b4df",
@@ -8255,7 +8039,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-197",
+      "id": "res-194",
       "type": "article",
       "title": "独家｜OpenAI发布会上的华人研究员王若宸已回国，曾参与多款核心产品研发",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA3NTIyODUzNA%3D%3D&mid=2649809110&idx=1&sn=3e7c1f280e2f5a7acf39c294326488a9",
@@ -8265,7 +8049,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-198",
+      "id": "res-195",
       "type": "tool",
       "title": "www.dontlookup.app/",
       "url": "https://www.dontlookup.app/?utm_source=chatgpt.com",
@@ -8275,7 +8059,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-199",
+      "id": "res-196",
       "type": "tool",
       "title": "fgdesigners.com/",
       "url": "https://fgdesigners.com/",
@@ -8285,7 +8069,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-200",
+      "id": "res-197",
       "type": "tool",
       "title": "Puppet: [图片]",
       "url": "https://www.superlogical.com/rex/docs",
@@ -8295,7 +8079,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-201",
+      "id": "res-198",
       "type": "paper",
       "title": "打扰大家～借贵群分享一项近期在 Agent Post-Training 方向的新工作[嘿哈]",
       "url": "https://arxiv.org/pdf/2611.26510",
@@ -8305,7 +8089,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-202",
+      "id": "res-199",
       "type": "github",
       "title": "打扰大家～借贵群分享一项近期在 Agent Post-Training 方向的新工作[嘿哈]",
       "url": "https://github.com/RUCAIBox/AutoMaster",
@@ -8315,7 +8099,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-203",
+      "id": "res-200",
       "type": "file",
       "title": "pelican-bicycle.html",
       "url": "",
@@ -8325,7 +8109,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-204",
+      "id": "res-201",
       "type": "file",
       "title": "index(4).html",
       "url": "",
@@ -8335,7 +8119,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-205",
+      "id": "res-202",
       "type": "file",
       "title": "index(5).html",
       "url": "",
@@ -8345,7 +8129,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-206",
+      "id": "res-203",
       "type": "file",
       "title": "151 Estrategias de Trading.pdf",
       "url": "",
@@ -8355,7 +8139,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-207",
+      "id": "res-204",
       "type": "file",
       "title": "index.html",
       "url": "",
@@ -8365,7 +8149,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-208",
+      "id": "res-205",
       "type": "file",
       "title": "google更换地址.pdf",
       "url": "",
@@ -8375,7 +8159,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-209",
+      "id": "res-206",
       "type": "article",
       "title": "刚刚！Claude黎曼猜想证明迎来反转",
       "url": "https://mp.weixin.qq.com/s/p3hGXHEgsZpIcqohjlJeUQ",
@@ -8385,7 +8169,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-210",
+      "id": "res-207",
       "type": "article",
       "title": "中国AI刷爆全球纪录！比Claude快四万倍，多个密码学难题被破解",
       "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&mid=2652744575&idx=1&sn=9c64fe2395b7111545ac8b42cd6dbca8",
@@ -8395,7 +8179,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-211",
+      "id": "res-208",
       "type": "article",
       "title": "高校向学生发Token：有大学每人每周送1亿",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5MTM3NTMwNA%3D%3D&mid=2661846414&idx=1&sn=00ddb2b6ef028a9a5dc149716f8d82ee",
@@ -8405,7 +8189,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-212",
+      "id": "res-209",
       "type": "article",
       "title": "Multi-Agent系统一定比单智能体系统好吗？斯坦福一堂课讲透多智能体的架构与协作",
       "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTU5MjcwNw%3D%3D&mid=2247484293&idx=1&sn=7d332b8414f45829b7ba85353811c758",
@@ -8415,7 +8199,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-213",
+      "id": "res-210",
       "type": "article",
       "title": "GLM-5.4杀疯了！266个零件拼出醒狮，52张贴图全靠代码生成，整个游戏不到1MB",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk3NTE3Njg4OA%3D%3D&mid=2247494150&idx=1&sn=d9e2d3cbb25a58e82ea7bb61ffabaecd",
@@ -8425,7 +8209,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-214",
+      "id": "res-211",
       "type": "article",
       "title": "刚刚，GLM-5.4上线！全新的Loop Transformer架构亮相",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651075782&idx=1&sn=f4c3b3dd98b87895ff160ce2dc18c0cc",
@@ -8435,7 +8219,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-215",
+      "id": "res-212",
       "type": "article",
       "title": "《腾讯云AI校园日报》第50期",
       "url": "https://www.sohu.com/a/1104947600_455313",
@@ -8445,7 +8229,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-216",
+      "id": "res-213",
       "type": "article",
       "title": "《腾讯云AI校园日报》第50期",
       "url": "https://openai.com/index/perplexity-and-intelligence/",
@@ -8455,7 +8239,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-217",
+      "id": "res-214",
       "type": "article",
       "title": "《腾讯云AI校园日报》第50期",
       "url": "https://www.qbitai.com/2026/11/511757.html",
@@ -8465,7 +8249,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-218",
+      "id": "res-215",
       "type": "article",
       "title": "《腾讯云AI校园日报》第50期",
       "url": "https://finance.sina.com.cn/roll/2026-11-23/doc-inizszeh8360416.shtml",
@@ -8475,7 +8259,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-219",
+      "id": "res-216",
       "type": "article",
       "title": "《腾讯云AI校园日报》第50期",
       "url": "http://finance.sina.com.cn/jjxw/2026-11-23/doc-inizsuwe5497745.shtml",
@@ -8485,7 +8269,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-220",
+      "id": "res-217",
       "type": "article",
       "title": "《腾讯云AI校园日报》第50期",
       "url": "https://juejin.cn/post/7710779529657417747",
@@ -8495,7 +8279,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-221",
+      "id": "res-218",
       "type": "article",
       "title": "LingSante：从医学推理到真实工作流，推动开放医学智能前沿",
       "url": "https://mp.weixin.qq.com/s/UF7xL0pR842Jo-c7TZUWAw",
@@ -8505,7 +8289,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-222",
+      "id": "res-219",
       "type": "article",
       "title": "刚刚！Claude黎曼猜想证明迎来反转",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg%3D%3D&mid=2247730431&idx=1&sn=85cde3e91a394e395d164f169a1092f6",
@@ -8515,7 +8299,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-223",
+      "id": "res-220",
       "type": "article",
       "title": "Agent大评测指南：一门纯粹的实践学科",
       "url": "https://mp.weixin.qq.com/s/u7hRTnh3OZd_UWHy13WHZg",
@@ -8525,7 +8309,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-224",
+      "id": "res-221",
       "type": "article",
       "title": "一文带你看懂P=NP猜想，一旦证明，全人类密码瞬间归零？",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDgzMA%3D%3D&mid=2247568739&idx=1&sn=48a2cf49f7f28321d1440d393837618d",
@@ -8535,7 +8319,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-225",
+      "id": "res-222",
       "type": "article",
       "title": "微信偷偷内测的新功能，正在让 90% 的工具类 App 失去活路",
       "url": "https://mp.weixin.qq.com/s/hcVjCBem237TFoD4okhwMQ",
@@ -8545,7 +8329,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-226",
+      "id": "res-223",
       "type": "article",
       "title": "x.com/yihong0618/status/2124798736723505507",
       "url": "https://x.com/yihong0618/status/2124798736723505507",
@@ -8555,7 +8339,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-227",
+      "id": "res-224",
       "type": "article",
       "title": "GLM-5.4：瞄向泛Coding，首个Loop Transformer带来的惊喜",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkyMzI3NzQ0Mg%3D%3D&mid=2247494345&idx=1&sn=0ea26a769f134fefec42e33d59558c73",
@@ -8565,7 +8349,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-228",
+      "id": "res-225",
       "type": "article",
       "title": "GLM-5.4：瞄向泛Coding，首个Loop Transformer带来的惊喜",
       "url": "https://mp.weixin.qq.com/s/D-IZr-QaT1or_chminK8IQ",
@@ -8575,7 +8359,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-229",
+      "id": "res-226",
       "type": "article",
       "title": "英伟达：恢复黄仁勋CEO职务",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MzEyNzEwNQ%3D%3D&mid=2247878502&idx=1&sn=ae01e8e7a3fbe04db5f4714dce2d6c75",
@@ -8585,7 +8369,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-230",
+      "id": "res-227",
       "type": "tool",
       "title": "三体IF线：假如地球与三体放弃隐藏，在全宇宙公频对骂了两百年",
       "url": "https://b23.tv/R3lSGXD",
@@ -8595,7 +8379,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-231",
+      "id": "res-228",
       "type": "tool",
       "title": "【文艺复兴！经典ai名歌《梁文锋带带我 》听完美股直接爆炸【AI MV大赛】】",
       "url": "https://www.bilibili.com/video/BV1CVsP6jE4r/",
@@ -8605,7 +8389,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-232",
+      "id": "res-229",
       "type": "paper",
       "title": "具身智能评测新工作 Mind2Act World！清华 mmlab@SIGS 联合远行光年，与剑桥、牛津、斯坦福、CMU 等 16 家机构共同完成，已获机器之心报道🎉",
       "url": "https://arxiv.org/abs/2611.26444",
@@ -8615,7 +8399,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-233",
+      "id": "res-230",
       "type": "paper",
       "title": "具身智能评测新工作 Mind2Act World！清华 mmlab@SIGS 联合远行光年，与剑桥、牛津、斯坦福、CMU 等 16 家机构共同完成，已获机器之心报道🎉",
       "url": "https://huggingface.co/papers/2611.26444",
@@ -8625,7 +8409,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-234",
+      "id": "res-231",
       "type": "github",
       "title": "具身智能评测新工作 Mind2Act World！清华 mmlab@SIGS 联合远行光年，与剑桥、牛津、斯坦福、CMU 等 16 家机构共同完成，已获机器之心报道🎉",
       "url": "https://github.com/Mind2Act/Mind2Act_World",
@@ -8635,7 +8419,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-235",
+      "id": "res-232",
       "type": "file",
       "title": "Alpöge–Claude 黎曼猜想证明：黎曼 ζ 函数情形的数学解读.pdf",
       "url": "",
@@ -8645,7 +8429,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-236",
+      "id": "res-233",
       "type": "article",
       "title": "具身智能评测新工作 Mind2Act World！清华 mmlab@SIGS 联合远行光年，与剑桥、牛津、斯坦福、CMU 等 16 家机构共同完成，已获机器之心报道🎉",
       "url": "https://mp.weixin.qq.com/s/seFOHQrSafNw3E9tKPEOpQ",
@@ -8655,7 +8439,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-237",
+      "id": "res-234",
       "type": "article",
       "title": "具身智能评测新工作 Mind2Act World！清华 mmlab@SIGS 联合远行光年，与剑桥、牛津、斯坦福、CMU 等 16 家机构共同完成，已获机器之心报道🎉",
       "url": "https://mind2act-world.com",
@@ -8665,7 +8449,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-238",
+      "id": "res-235",
       "type": "article",
       "title": "我让Nex扮演八只猫，在骑楼里比赛摸鱼",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk3NTE3Njg4OA%3D%3D&mid=2247494118&idx=1&sn=a901e8f37d11a14a927ed5e3c2b76907",
@@ -8675,7 +8459,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-239",
+      "id": "res-236",
       "type": "article",
       "title": "联播 | 我国启动具身智能数据国家标准研制",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkzMTU5MDA3OQ%3D%3D&mid=2247508954&idx=1&sn=bdcd17fff1d7f151981034d5a31dbef4",
@@ -8685,7 +8469,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-240",
+      "id": "res-237",
       "type": "article",
       "title": "03年小天才投身RSI创业：Qwen后训练实习生，刚刚本科毕业",
       "url": "https://mp.weixin.qq.com/s/mJi0E4oG_l0K3wYHazjeiw",
@@ -8695,7 +8479,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-241",
+      "id": "res-238",
       "type": "article",
       "title": "特斯拉，在美推出FSDv 15",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg4MTEyNzc4Mg%3D%3D&mid=2247654425&idx=1&sn=d862a65497f0f01c0db7f58c30f45053",
@@ -8705,7 +8489,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-242",
+      "id": "res-239",
       "type": "article",
       "title": "大模型竞赛进入AI4S深水区，MiniMax在密码学领域取得重要突破",
       "url": "https://mp.weixin.qq.com/s/gTvfjpE1rgeIyAy9EPnv3w",
@@ -8715,7 +8499,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-243",
+      "id": "res-240",
       "type": "tool",
       "title": "developer.amd.com.cn/register",
       "url": "https://developer.amd.com.cn/register",
@@ -8725,7 +8509,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-244",
+      "id": "res-241",
       "type": "tool",
       "title": "Creator: AI科普站",
       "url": "https://b23.tv/i3VG4Fl",
@@ -8735,7 +8519,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-245",
+      "id": "res-242",
       "type": "paper",
       "title": "黎曼猜想 Lean 形式化证明独立验证",
       "url": "https://math.mit.edu/~drew/grh/",
@@ -8745,7 +8529,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-246",
+      "id": "res-243",
       "type": "file",
       "title": "big-theories-survey-zh.pdf",
       "url": "",
@@ -8755,7 +8539,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-247",
+      "id": "res-244",
       "type": "file",
       "title": "big-theories-survey.pdf",
       "url": "",
@@ -8765,7 +8549,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-248",
+      "id": "res-245",
       "type": "file",
       "title": "大水、大睡与其他大理论——中文生活方式迷因综述.pdf",
       "url": "",
@@ -8775,7 +8559,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-249",
+      "id": "res-246",
       "type": "article",
       "title": "黎曼猜想被用 Claude 证明了",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkzNDQxOTU2MQ%3D%3D&mid=2247523120&idx=1&sn=2e046f178e7f9ddaf9f61e6b3deb2a36",
@@ -8785,7 +8569,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-250",
+      "id": "res-247",
       "type": "article",
       "title": "明日开幕！黎曼诞辰200周年学术研讨会",
       "url": "https://mp.weixin.qq.com/s/jli24uxEQae1b5gF6TF20w",
@@ -8795,7 +8579,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-251",
+      "id": "res-248",
       "type": "article",
       "title": "AI冲击数学，信誉系统崩盘，数学界何去何从？",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIyNDA2NTI4Mg%3D%3D&mid=2655555898&idx=1&sn=29061cc2e08b9bd435bb1a735ab50bfb",
@@ -8805,7 +8589,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-252",
+      "id": "res-249",
       "type": "article",
       "title": "math216.wordpress.com/2026/11/20/hurried-announcement-alessandr",
       "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
@@ -8815,7 +8599,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-253",
+      "id": "res-250",
       "type": "article",
       "title": "林俊旸，三个月涨了200亿",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5OTAzMjc4MA%3D%3D&mid=2650897790&idx=1&sn=b0cc4bb6807e248cb2d470c2bf752279",
@@ -8825,7 +8609,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-254",
+      "id": "res-251",
       "type": "article",
       "title": "120分钟，姚顺雨携团队回答关于混元的“任何问题”",
       "url": "https://mp.weixin.qq.com/s/sWxXLBgvpu73r4D_aOD8KA",
@@ -8835,7 +8619,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-255",
+      "id": "res-252",
       "type": "github",
       "title": "GitHub: INK-Q/agy-fast",
       "url": "https://github.com/INK-Q/agy-fast",
@@ -8845,7 +8629,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-256",
+      "id": "res-253",
       "type": "github",
       "title": "以及和Buckmaster证明无外力NS方程的有限时间爆破",
       "url": "https://github.com/tristanbuckmaster/navier-stokes",
@@ -8855,7 +8639,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-257",
+      "id": "res-254",
       "type": "file",
       "title": "ManusCPO张涛：技术与人的边界.pdf",
       "url": "",
@@ -8865,7 +8649,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-258",
+      "id": "res-255",
       "type": "file",
       "title": "finite-time-blow-up-navier-stokes.pdf",
       "url": "",
@@ -8875,7 +8659,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-259",
+      "id": "res-256",
       "type": "file",
       "title": "remark.pdf",
       "url": "",
@@ -8885,7 +8669,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-260",
+      "id": "res-257",
       "type": "tool",
       "title": "Claude小姐献唱《请叫我的名字》昭和渣男之歌【AI MV大赛】",
       "url": "https://b23.tv/4tECg7w",
@@ -8895,7 +8679,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-261",
+      "id": "res-258",
       "type": "paper",
       "title": "google 技术文章，这是真的rsi开始量产了",
       "url": "https://arxiv.org/abs/2611.18856",
@@ -8905,7 +8689,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-262",
+      "id": "res-259",
       "type": "github",
       "title": "GitHub: Prism-Shadow/penguin-harness",
       "url": "https://github.com/Prism-Shadow/penguin-harness",
@@ -8915,7 +8699,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-263",
+      "id": "res-260",
       "type": "github",
       "title": "GitHub: kms9/ai-tutor-awesome",
       "url": "https://github.com/kms9/ai-tutor-awesome",
@@ -8925,7 +8709,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-264",
+      "id": "res-261",
       "type": "file",
       "title": "2611.18856v1.pdf",
       "url": "",
@@ -8935,7 +8719,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-265",
+      "id": "res-262",
       "type": "tool",
       "title": "进入梵高的世界，用Fable 5.2制作",
       "url": "https://b23.tv/ffPtBCt",
@@ -8945,7 +8729,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-266",
+      "id": "res-263",
       "type": "tool",
       "title": "世界逆转了？！AI需要订阅人类！",
       "url": "https://b23.tv/su45CuA",
@@ -8955,7 +8739,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-267",
+      "id": "res-264",
       "type": "tool",
       "title": "live.bilibili.com/79060",
       "url": "https://live.bilibili.com/79060?live_from=84004&spm_id_from=333.337.search-card.all.click",
@@ -8965,7 +8749,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-268",
+      "id": "res-265",
       "type": "github",
       "title": "借贵群分享我们面向数学探索与证明的自进化智能体系统 MathRSI 🎉",
       "url": "https://github.com/lisresearchgroup/math-rsi",
@@ -8975,7 +8759,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-269",
+      "id": "res-266",
       "type": "github",
       "title": "有无大佬支持一下我的阅读器",
       "url": "https://github.com/Minsecrus/turn-reader",
@@ -8985,7 +8769,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-270",
+      "id": "res-267",
       "type": "github",
       "title": "GitHub: LofiSu/deepseek-super-agent",
       "url": "https://github.com/LofiSu/deepseek-super-agent",
@@ -8995,7 +8779,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-271",
+      "id": "res-268",
       "type": "file",
       "title": "字节跳动2015年BP.pdf",
       "url": "",
@@ -9005,7 +8789,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-272",
+      "id": "res-269",
       "type": "tool",
       "title": "随机 Vibecoding 挑战",
       "url": "https://www.bilibili.com/video/BV13Rp16kEzQ/",
@@ -9015,7 +8799,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-273",
+      "id": "res-270",
       "type": "file",
       "title": "我的精神世界-优化版.html",
       "url": "",
@@ -9025,7 +8809,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-274",
+      "id": "res-271",
       "type": "file",
       "title": "软件分析工具_notes.pdf",
       "url": "",
@@ -9035,7 +8819,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-275",
+      "id": "res-272",
       "type": "tool",
       "title": "【【十字路口】【年终复盘③】用 Kimi 加速 Kimi：RSI 前夜，一个 AI  infra 人的 10 个 Aha Moments｜对话赵晨阳【视频播客】】",
       "url": "https://www.bilibili.com/video/BV1fTsE62Ex6/",
@@ -9045,7 +8829,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-276",
+      "id": "res-273",
       "type": "tool",
       "title": "【华科A院@破防（牌佬版本）】",
       "url": "https://www.bilibili.com/video/BV1PirLYfExq",
@@ -9055,7 +8839,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-277",
+      "id": "res-274",
       "type": "tool",
       "title": "华科A院@破防（牌佬版本）",
       "url": "https://b23.tv/RHz3aOO",
@@ -9065,7 +8849,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-278",
+      "id": "res-275",
       "type": "tool",
       "title": "minsecrus.github.io/look-and-feel/",
       "url": "https://minsecrus.github.io/look-and-feel/",
@@ -9075,7 +8859,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-279",
+      "id": "res-276",
       "type": "tool",
       "title": "育碧联合创始人克劳德坠机离世 飞行员巴兰尼科夫身亡",
       "url": "https://b23.tv/mjkO9iq",
@@ -9085,7 +8869,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-280",
+      "id": "res-277",
       "type": "paper",
       "title": "metr.org/zh-hans/blog/2026-11-05-anthropic-ai-rd-a",
       "url": "https://metr.org/zh-hans/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
@@ -9095,7 +8879,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-281",
+      "id": "res-278",
       "type": "github",
       "title": "GitHub: WenNinghan/local-chat-insights",
       "url": "https://github.com/WenNinghan/local-chat-insights",
@@ -9105,7 +8889,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-282",
+      "id": "res-279",
       "type": "tool",
       "title": "机械臂成功捕获S42，祝贺SpaceX完成星舰第15次飞行！",
       "url": "https://b23.tv/9f1NsQ7",
@@ -9115,7 +8899,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-283",
+      "id": "res-280",
       "type": "tool",
       "title": "天龙八部还是太经典了，谁让你不是宋人",
       "url": "https://b23.tv/7vxGdNg",
@@ -9125,7 +8909,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-284",
+      "id": "res-281",
       "type": "tool",
       "title": "鲸鲸性格测试",
       "url": "https://b23.tv/pxCzXqO",
@@ -9135,7 +8919,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-285",
+      "id": "res-282",
       "type": "github",
       "title": "GitHub: MasterGodzilla/Effective-Altruism",
       "url": "https://github.com/MasterGodzilla/Effective-Altruism/tree/main",
@@ -9145,7 +8929,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-286",
+      "id": "res-283",
       "type": "file",
       "title": "state-of-subscription-apps-2026-sosa.pdf",
       "url": "",
@@ -9155,7 +8939,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-287",
+      "id": "res-284",
       "type": "tool",
       "title": "我要被GPT逼疯了！！",
       "url": "https://b23.tv/XU2SSs5",
@@ -9165,7 +8949,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-288",
+      "id": "res-285",
       "type": "tool",
       "title": "⚡EXO《咆哮》中美AI全明星版⚡ 【AI MV大赛】",
       "url": "https://b23.tv/088WtiB",
@@ -9175,7 +8959,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-289",
+      "id": "res-286",
       "type": "tool",
       "title": "把 SGLang 的 22,195 次提交渲染成一座城：一个开源项目的年轮（中英字幕）",
       "url": "https://b23.tv/IyFXUva",
@@ -9185,7 +8969,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-290",
+      "id": "res-287",
       "type": "model",
       "title": "这个不是之前就有多模态了嘛，怎么到了 5.5 反而变成纯文本了",
       "url": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-Thinking",
@@ -9195,7 +8979,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-291",
+      "id": "res-288",
       "type": "file",
       "title": "Anthropic-Roadshow-57.pdf",
       "url": "",
@@ -9205,7 +8989,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-292",
+      "id": "res-289",
       "type": "file",
       "title": "anthropic-roadshow-slides-57-仅译文.pdf",
       "url": "",
@@ -9215,7 +8999,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-293",
+      "id": "res-290",
       "type": "file",
       "title": "Anthroptic-Roadshow-15.pdf",
       "url": "",
@@ -9225,7 +9009,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-294",
+      "id": "res-291",
       "type": "tool",
       "title": "Fable5.2 无外部素材手搓FPS游戏",
       "url": "https://b23.tv/F2ZpD0w",
@@ -9235,7 +9019,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-295",
+      "id": "res-292",
       "type": "model",
       "title": "HuggingFace: spaces/fat-pig/moe-blogpost-zh",
       "url": "https://huggingface.co/spaces/fat-pig/moe-blogpost-zh#s-1",
@@ -9245,7 +9029,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-296",
+      "id": "res-293",
       "type": "github",
       "title": "再斗胆做一个分享 😂 感谢大家！",
       "url": "https://github.com/sgl-project/sglang-omni/releases/download/voxt-v2.0.3/Voxt-2.0.3-arm64.dmg",
@@ -9255,7 +9039,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-297",
+      "id": "res-294",
       "type": "github",
       "title": "再斗胆做一个分享 😂 感谢大家！",
       "url": "https://github.com/sgl-project/sglang-omni/blob/main/Voxt/README.md",
@@ -9265,7 +9049,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-298",
+      "id": "res-295",
       "type": "file",
       "title": "几猫国产3A大作_V1(4).html",
       "url": "",
@@ -9275,7 +9059,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-299",
+      "id": "res-296",
       "type": "file",
       "title": "几猫国产3A大作_V1.html",
       "url": "",
@@ -9285,7 +9069,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-300",
+      "id": "res-297",
       "type": "github",
       "title": "GitHub: OpenMOSS/MOSS-Live",
       "url": "https://github.com/OpenMOSS/MOSS-Live",
@@ -9295,7 +9079,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-301",
+      "id": "res-298",
       "type": "file",
       "title": "从原子传球到纠缠纯化——当量子物理计算遇上大模型.pdf",
       "url": "",
@@ -9305,7 +9089,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-302",
+      "id": "res-299",
       "type": "tool",
       "title": "【梁文峰载人航天】",
       "url": "https://www.bilibili.com/video/BV1h6xd6CEP3/",
@@ -9315,7 +9099,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-303",
+      "id": "res-300",
       "type": "model",
       "title": "HuggingFace: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
       "url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
@@ -9325,7 +9109,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-304",
+      "id": "res-301",
       "type": "model",
       "title": "HuggingFace: datasets/codepawl/simready-glb",
       "url": "https://huggingface.co/datasets/codepawl/simready-glb",
@@ -9335,7 +9119,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-305",
+      "id": "res-302",
       "type": "github",
       "title": "GitHub: KMnO4-zx/rednote-image-upload",
       "url": "https://github.com/KMnO4-zx/rednote-image-upload",
@@ -9345,7 +9129,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-306",
+      "id": "res-303",
       "type": "file",
       "title": "杭州市人民政府办公厅关于印发杭州市打造全国“AI+OPC”创业新高地若干政策措施的通知.pdf",
       "url": "",
@@ -9355,7 +9139,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-307",
+      "id": "res-304",
       "type": "tool",
       "title": "《腾讯云AI校园日报》第39期",
       "url": "https://aihot.news/items/t5j6ucy3ao84zrwoz2yf2ovra",
@@ -9365,7 +9149,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-308",
+      "id": "res-305",
       "type": "tool",
       "title": "《腾讯云AI校园日报》第39期",
       "url": "https://aihot.news/items/giyl2h74lq7ygv5c7vpxu887m",
@@ -9375,7 +9159,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-309",
+      "id": "res-306",
       "type": "tool",
       "title": "一个人用 Claude Opus 5.5 搓了个网页版战斗机模拟器，直接被 Three.js 官网挂在了首页最顶上。",
       "url": "http://viperoneone.com",
@@ -9385,7 +9169,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-310",
+      "id": "res-307",
       "type": "tool",
       "title": "（扫描上方二维码 进入腾讯会议）",
       "url": "https://live.bilibili.com/h5/1746146937",
@@ -9395,7 +9179,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-311",
+      "id": "res-308",
       "type": "tool",
       "title": "6959篇顶会论文大样本实测：你改论文的所有努力，AI审稿人真的能看见吗？【学术科研】【AI审稿研究】",
       "url": "https://b23.tv/nyAgRoM",
@@ -9405,7 +9189,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-312",
+      "id": "res-309",
       "type": "tool",
       "title": "认真走个神的个人空间",
       "url": "https://b23.tv/1xCjWzT",
@@ -9415,7 +9199,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-313",
+      "id": "res-310",
       "type": "github",
       "title": "GitHub: 0xCodez/leviathan",
       "url": "https://github.com/0xCodez/leviathan",
@@ -9425,7 +9209,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-314",
+      "id": "res-311",
       "type": "tool",
       "title": "《腾讯云A校园日报》第38期",
       "url": "https://aihot.news/items/n18ioc30q9zj3ciika9oag9x1",
@@ -9435,7 +9219,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-315",
+      "id": "res-312",
       "type": "tool",
       "title": "《腾讯云A校园日报》第38期",
       "url": "https://aihot.news/items/ewubpx7n7eojfvgdx6bbrd7vl",
@@ -9445,7 +9229,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-316",
+      "id": "res-313",
       "type": "tool",
       "title": "《腾讯云A校园日报》第38期",
       "url": "https://aihot.news/items/se9yjzn1asv817vcahsxd5zpw",
@@ -9455,7 +9239,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-317",
+      "id": "res-314",
       "type": "tool",
       "title": "《腾讯云A校园日报》第38期",
       "url": "https://aihot.news/items/dh8lnoo1i3xiq7a12azrnmmwf",
@@ -9465,7 +9249,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-318",
+      "id": "res-315",
       "type": "paper",
       "title": "arXiv 论文 2611.01560",
       "url": "https://arxiv.org/abs/2611.01560",
@@ -9475,7 +9259,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-319",
+      "id": "res-316",
       "type": "model",
       "title": "HuggingFace: moonshotai/Kimi-K3.1-Pro",
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
@@ -9485,7 +9269,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-320",
+      "id": "res-317",
       "type": "model",
       "title": "HuggingFace: baidu/ERNIE-5.5-Flash-Base",
       "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
@@ -9495,7 +9279,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-321",
+      "id": "res-318",
       "type": "tool",
       "title": "我在用 LongCat AI 开放平台，体验LongCat最新模型，编程、推理、Agent 工具调用能力持续进化！通过我的链接完成实名认证，你我各得 1000 万 Tokens",
       "url": "https://longcat.chat/platform/product",
@@ -9505,7 +9289,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-322",
+      "id": "res-319",
       "type": "paper",
       "title": "“RobotBench 交流群”有人要进不",
       "url": "https://arxiv.org/abs/2610.34649",
@@ -9515,7 +9299,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-323",
+      "id": "res-320",
       "type": "github",
       "title": "“RobotBench 交流群”有人要进不",
       "url": "https://github.com/AetherLabsAI/RobotAgentBench",
@@ -9525,7 +9309,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-324",
+      "id": "res-321",
       "type": "tool",
       "title": "www.scnet.cn",
       "url": "https://www.scnet.cn",
@@ -9535,7 +9319,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-325",
+      "id": "res-322",
       "type": "tool",
       "title": "SGLang 0.1｜编码伦理与开源精神",
       "url": "https://b23.tv/s0DdlXC",
@@ -9545,7 +9329,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-326",
+      "id": "res-323",
       "type": "paper",
       "title": "借风水宝地 宣传下我们的新工作CaPtain: A Pipeline for Post-TrainingCode-as-Policy Robot Agents（呜呜今天才挂出来",
       "url": "https://arxiv.org/abs/2610.40799",
@@ -9555,7 +9339,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-327",
+      "id": "res-324",
       "type": "paper",
       "title": "借风水宝地 宣传下我们的新工作CaPtain: A Pipeline for Post-TrainingCode-as-Policy Robot Agents（呜呜今天才挂出来",
       "url": "https://huggingface.co/papers/2610.40799",
@@ -9565,7 +9349,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-328",
+      "id": "res-325",
       "type": "github",
       "title": "这是这几天我基于一个朋友的小应用开发的Windows版本",
       "url": "https://github.com/WenNinghan/Toccata-Windows",
@@ -9575,7 +9359,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-329",
+      "id": "res-326",
       "type": "github",
       "title": "苹果端的可以去",
       "url": "https://github.com/KMnO4-zx/Toccata",
@@ -9585,7 +9369,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-330",
+      "id": "res-327",
       "type": "github",
       "title": "借风水宝地 宣传下我们的新工作CaPtain: A Pipeline for Post-TrainingCode-as-Policy Robot Agents（呜呜今天才挂出来",
       "url": "https://github.com/waltstephen/CaPtain",
@@ -9595,7 +9379,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-331",
+      "id": "res-328",
       "type": "github",
       "title": "GitHub: isLinXu/fmux",
       "url": "https://github.com/isLinXu/fmux",
@@ -9605,7 +9389,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-332",
+      "id": "res-329",
       "type": "tool",
       "title": "当各个AI帮你干活时belike",
       "url": "https://b23.tv/N4NpaV0",
@@ -9615,7 +9399,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-333",
+      "id": "res-330",
       "type": "github",
       "title": "GitHub: LQH-A-A-O/cad-ppt-skills",
       "url": "https://github.com/LQH-A-A-O/cad-ppt-skills",
@@ -9625,7 +9409,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-334",
+      "id": "res-331",
       "type": "model",
       "title": "分享一波最近逆向了一批模型",
       "url": "https://huggingface.co/gatilin/Qwen3.6-35B-A3b-pruned-v2",
@@ -9635,7 +9419,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-335",
+      "id": "res-332",
       "type": "model",
       "title": "分享一波最近逆向了一批模型",
       "url": "https://huggingface.co/gatilin/Youtu-FT-V1-35B-A3B",
@@ -9645,7 +9429,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-336",
+      "id": "res-333",
       "type": "model",
       "title": "分享一波最近逆向了一批模型",
       "url": "https://huggingface.co/gatilin/Youtu-FT-V1-9B",
@@ -9655,7 +9439,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-337",
+      "id": "res-334",
       "type": "model",
       "title": "分享一波最近逆向了一批模型",
       "url": "https://huggingface.co/gatilin/Youtu-FT-V1-4B",
@@ -9665,7 +9449,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-338",
+      "id": "res-335",
       "type": "model",
       "title": "分享一波最近逆向了一批模型",
       "url": "https://huggingface.co/gatilin/Marvis-MLocalModel3.6.2-35B-Q4_K_M",
@@ -9675,7 +9459,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-339",
+      "id": "res-336",
       "type": "github",
       "title": "GitHub: deepseek-ai/dsh-superagent-prototype",
       "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
@@ -9685,7 +9469,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-340",
+      "id": "res-337",
       "type": "github",
       "title": "借群分享一下我们LobeHub团队近期发布并开源的一项Agent评测工作：Interaction Bench。",
       "url": "https://github.com/eval-sys/ibench",
@@ -9695,7 +9479,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-341",
+      "id": "res-338",
       "type": "tool",
       "title": "www.workbuddy.cn/buddyone/",
       "url": "https://www.workbuddy.cn/buddyone/",
@@ -9705,7 +9489,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-342",
+      "id": "res-339",
       "type": "tool",
       "title": "【苹果的触屏MacBook Pro来了，你会买么？】",
       "url": "https://www.bilibili.com/video/BV1VqsQ6KEoy/",
@@ -9715,7 +9499,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-343",
+      "id": "res-340",
       "type": "github",
       "title": "GitHub: KMnO4-zx/Toccata",
       "url": "https://github.com/KMnO4-zx/Toccata/releases/tag/v0.1.2",
@@ -9725,7 +9509,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-344",
+      "id": "res-341",
       "type": "file",
       "title": "最后一位候选人_完整漫画.pdf",
       "url": "",
@@ -9735,7 +9519,7 @@
       "source": "外部群聊匿名归档"
     },
     {
-      "id": "res-345",
+      "id": "res-342",
       "type": "model",
       "title": "《腾讯云AI校园日报》第31期 · 2026年10月27日 周二",
       "url": "https://huggingface.co/mistralai",
@@ -9745,7 +9529,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-346",
+      "id": "res-343",
       "type": "github",
       "title": "《腾讯云AI校园日报》第31期 · 2026年10月27日 周二",
       "url": "https://github.com/Tencent-Hunyuan/Hy-SimulMT",
@@ -9755,7 +9539,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-347",
+      "id": "res-344",
       "type": "file",
       "title": "Employment at Anthropic.pdf",
       "url": "",
@@ -9765,7 +9549,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-348",
+      "id": "res-345",
       "type": "tool",
       "title": "《腾讯云AI校园日报》第30期 · 2026年10月26日 周一",
       "url": "https://hy-nomas.hy.tencent.com/",
@@ -9775,7 +9559,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-349",
+      "id": "res-346",
       "type": "tool",
       "title": "《腾讯云AI校园日报》第30期 · 2026年10月26日 周一",
       "url": "https://intl.cloud.tencent.com/zh/document/product/1300/78942",
@@ -9785,7 +9569,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-350",
+      "id": "res-347",
       "type": "tool",
       "title": "《腾讯云AI校园日报》第30期 · 2026年10月26日 周一",
       "url": "https://cloud.tencent.com/document/product/1092/97880",
@@ -9795,7 +9579,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-351",
+      "id": "res-348",
       "type": "github",
       "title": "GitHub: ccch1mneyyy/dsh-TUI",
       "url": "https://github.com/ccch1mneyyy/dsh-TUI",
@@ -9805,7 +9589,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-352",
+      "id": "res-349",
       "type": "github",
       "title": "GitHub: ccch1mneyyy/dsh-go",
       "url": "https://github.com/ccch1mneyyy/dsh-go",
@@ -9815,7 +9599,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-353",
+      "id": "res-350",
       "type": "github",
       "title": "Soraya.和Winnie.Honey的聊天记录",
       "url": "https://github.com/huzhengcai471-crypto/cyber-red-ui",
@@ -9825,7 +9609,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-354",
+      "id": "res-351",
       "type": "tool",
       "title": "【Opus5.5】震惊！人类已经画了6000多年的鹈鹕骑车？！",
       "url": "https://b23.tv/yF6C4zI",
@@ -9835,7 +9619,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-355",
+      "id": "res-352",
       "type": "tool",
       "title": "frontier-cs.org/",
       "url": "https://frontier-cs.org/",
@@ -9845,7 +9629,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-356",
+      "id": "res-353",
       "type": "tool",
       "title": "榜单在线查询",
       "url": "https://llm2014.github.io/llm_benchmark/",
@@ -9855,7 +9639,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-357",
+      "id": "res-354",
       "type": "tool",
       "title": "cloud.tencent.com/act/pro/lhgroup",
       "url": "https://cloud.tencent.com/act/pro/lhgroup?fromSource=gwzcw.1293314.1293314.1293314&cps_key=753cf4dc6111889b14b413d8795ce475&s_refer=https%3A%2F%2Ft.co%2F",
@@ -9865,7 +9649,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-358",
+      "id": "res-355",
       "type": "model",
       "title": "《腾讯云AI校园日报》第29期 · 2026年10月23日 周五",
       "url": "https://modelscope.cn/posts/437508",
@@ -9875,7 +9659,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-359",
+      "id": "res-356",
       "type": "tool",
       "title": "一个很棒的 vibe coding 游戏，模拟人生，自由度和节奏做的很好，自带分享传播属性.",
       "url": "https://1in8b.life/zh-hans/",
@@ -9885,7 +9669,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-360",
+      "id": "res-357",
       "type": "paper",
       "title": "我们发布了 verifier-suite：一套针对 agent 自己写的 verifier 的评测基准和生成 harness。",
       "url": "https://arxiv.org/abs/2610.28679",
@@ -9895,7 +9679,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-361",
+      "id": "res-358",
       "type": "model",
       "title": "我们发布了 verifier-suite：一套针对 agent 自己写的 verifier 的评测基准和生成 harness。",
       "url": "https://huggingface.co/datasets/Catherine1213/VerifierBench",
@@ -9905,7 +9689,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-362",
+      "id": "res-359",
       "type": "model",
       "title": "《腾讯云AI校园日报》第028期 · 2026年10月22日 周四",
       "url": "https://huggingface.co/RecursiveSI/flint",
@@ -9915,7 +9699,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-363",
+      "id": "res-360",
       "type": "github",
       "title": "我们发布了 verifier-suite：一套针对 agent 自己写的 verifier 的评测基准和生成 harness。",
       "url": "https://github.com/DwanZhang-AI/verifier-suite",
@@ -9925,7 +9709,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-364",
+      "id": "res-361",
       "type": "model",
       "title": "HuggingFace: deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -9935,7 +9719,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-365",
+      "id": "res-362",
       "type": "tool",
       "title": "免费领取500积分，",
       "url": "https://www.workbuddy.cn/profile/account-settings",
@@ -9945,17 +9729,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-366",
-      "type": "tool",
-      "title": "关于DeepSeek模型服务异常说明及补偿公告",
-      "url": "https://www.workbuddy.cn/profile/plans-usage",
-      "host": "www.workbuddy.cn",
-      "group": "hust",
-      "date": "2026-10-16",
-      "source": "华科×腾讯云主群归档"
-    },
-    {
-      "id": "res-367",
+      "id": "res-363",
       "type": "tool",
       "title": "tokon.tech/pricing",
       "url": "https://tokon.tech/pricing",
@@ -9965,7 +9739,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-368",
+      "id": "res-364",
       "type": "tool",
       "title": "opc.aliyun.com/binjiang",
       "url": "https://opc.aliyun.com/binjiang",
@@ -9975,7 +9749,7 @@
       "source": "华科×腾讯云主群归档"
     },
     {
-      "id": "res-369",
+      "id": "res-365",
       "type": "tool",
       "title": "📋 1. 关于第一波（10月10日）抽奖信息填写",
       "url": "https://ws.cloud.tencent.com/pe20ui",
