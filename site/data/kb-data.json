@@ -3,11 +3,11 @@
     "title": "群智图鉴",
     "subtitle": "华中科技大学 × 腾讯云 AI 交流圈 · 精选知识库",
     "edition": "VOL. 02 · HUST × TENCENT CLOUD · 2026.10.10 — 12.01",
-    "description": "深度蒸馏华科×腾讯云主群 53 天全量记录，并汇总外部群聊近 30 天高纯度 AI 精华（公开脱敏版：已自动隐去个人联系方式、邀请码与内部索引）。共汇集 167 份原子档案与 385 项论文、仓库与工具直链。",
+    "description": "深度沉淀华中科技大学 × 腾讯云 AI 交流圈 53 天精选知识档案（公开脱敏版：已自动隐去个人联系方式、邀请码与内部索引），共汇集 167 份原子档案与 385 项论文、仓库与工具直链。",
     "group_members_total": 341,
     "main_group_members": 341,
     "coverage_days": 53,
-    "total_records_all": 95206,
+    "total_records_all": 24147,
     "main_records": 24147,
     "main_member_messages": 23137,
     "last_updated": "2026-12-01 20:45 (+08:00)",
@@ -18,22 +18,12 @@
     {
       "id": "hust",
       "name": "华中科技大学 × 腾讯云 AI 交流圈",
-      "short": "华科×腾讯云主群",
+      "short": "华科×腾讯云",
       "members": 341,
       "window": "53天全量 (10.10–12.01)",
       "records": 24147,
       "accent": "pine",
-      "desc": "主群全量精读蒸馏，覆盖新手入门、校园算力/3D打印、Codex/Google 排障、群友开源项目与每周编年史。"
-    },
-    {
-      "id": "external",
-      "name": "外部群聊（匿名精选）",
-      "short": "外部群聊",
-      "members": null,
-      "window": "近30天精选 (10.29–12.01)",
-      "records": 21936,
-      "accent": "amber",
-      "desc": "外部 AI 群聊近 30 天高纯度精华（已全面隐去群名与发言人昵称）：前沿模型实测、风控排障、学术论文、具身智能与后训练工程。"
+      "desc": "华中科技大学 × 腾讯云 AI 交流圈精选知识库：覆盖新手入门、校园算力与工具排障、前沿模型实测、学术论文、开源造物与每周编年史。"
     }
   ],
   "daily_series": [
@@ -515,21 +505,21 @@
       "recommend": "DeepSeek V4.1 Flash + dsh / Codex / CodeBuddy",
       "alternative": "强模型（Opus/Astra）出架构 + Hy4 Flash 执行写码",
       "caveat": "dsh 缓存命中常达 95%+ 最省钱；单任务新开会话防 272K 长上下文降智",
-      "source": "HS #7076, #14392 · EX #50478"
+      "source": "HS #7076, #14392"
     },
     {
       "scenario": "纯办公 / 零基础小白",
       "recommend": "腾讯 WorkBuddy（每日签到送积分，支持国内直连）",
       "alternative": "Gemini 独立对话辅导课件/刷题",
       "caveat": "dsh 面向编码对新手门槛稍高；WorkBuddy 内不同模型积分倍率有差异，调用前可留意用量说明",
-      "source": "HS #18007, #18021 · EX #50173, #65867"
+      "source": "HS #18007, #18021"
     },
     {
       "scenario": "AI 视频与生图",
       "recommend": "中文/人脸首选 Seedance 2.5；低成本 MAGI-2；连环漫画 Kling 4.0",
       "alternative": "GPT Image 2.6（原生 24fps GIF）/ Gemini Banana 2.1",
       "caveat": "MAGI-2 仅 0.5元/秒但当前生成 30 秒需 1 小时+；切勿拿文本模型 Opus 接 dsh 画海报",
-      "source": "HS #13626, #17871, #20403 · EX #63548"
+      "source": "HS #13626, #17871, #20403"
     },
     {
       "scenario": "手写潦草实验报告 OCR",
@@ -543,28 +533,28 @@
       "recommend": "单一主力高频买官方订阅；多模型低频用 OpenRouter / 正规中转",
       "alternative": "Google AI 含 App/AGY/AI Studio 三套独立额度池；黑五可用 Plus 刷半价 Pro",
       "caveat": "Claude 订阅约合 API 59 倍但 CN 封号不退；香港区 Ultra 会掉成 Starter 限额",
-      "source": "HS #19805 · EX #60631, #61156"
+      "source": "HS #19805 · 华科×腾讯云归档"
     },
     {
       "scenario": "代理网络与跨 Agent 协作",
       "recommend": "TUN + 规则分流；跨 Agent 用“传承文档”或共用目录 / codex-plugin-agy",
       "alternative": "Codex 写 ~/.codex/.env；AGY 显式注入 HTTP_PROXY 环境变量",
       "caveat": "切勿开 TUN + 全局模式；AGY language_server 默认不读 macOS 系统代理",
-      "source": "HS #5258, #9782, #10599 · EX #58785, #62921"
+      "source": "HS #5258, #9782, #10599"
     },
     {
       "scenario": "AI4Science / 科研工作流",
       "recommend": "Deep Principle Hydrogen-1.0（科学推理）/ MathRSI / SIDERIUS",
       "alternative": "Claude/GPT 6.2 Astra 做数学推演与论文审校 + Mind2Act / RobotBench 评测",
       "caveat": "Lean 编译通过不等于数学证明无误，防公理偷换与隐式假设逃逸；警惕 96% 测试集泄漏",
-      "source": "EX #15, #2404, #2406, #63140"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "scenario": "后训练 / RL / 端侧部署",
       "recommend": "Framework 用 NVIDIA Polar（优于 Slime）；本地跑 InternVL3.5 20B / 无审查 9B",
       "alternative": "推理加速用 MIT Evolving Infra / SGLang；DGX Spark 双机跑 DS V4.1 2.9-bit",
       "caveat": "盲目提高 MoE 稀疏度会削弱智力；国产卡部署新模型前务必核对芯片代际适配",
-      "source": "HS #3671, #16637 · EX #53950, #61621, #62498, #64039"
+      "source": "HS #3671, #16637"
     }
   ],
   "entries": [
@@ -608,7 +598,7 @@
           "url": "https://petway.lightnest.me/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -652,7 +642,7 @@
           "url": "https://mp.weixin.qq.com/s/EDOPeycZ5e6SWcl06ETCPA"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-30"
     },
     {
@@ -681,7 +671,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -715,7 +705,7 @@
           "url": "https://www.scnet.cn"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-10"
     },
     {
@@ -759,7 +749,7 @@
           "url": "https://so.html5.qq.com/page/real/search_news?docid=70000021_2846b09418275852"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -797,7 +787,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzY0MDg3NzI0Mg%3D%3D&mid=2247486958&idx=1&sn=d1760eda1de4b54d5b378ecc23792c3d"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-21"
     },
     {
@@ -831,7 +821,7 @@
           "url": "https://meshmixer.org/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-24"
     },
     {
@@ -870,7 +860,7 @@
           "url": "https://www.toutiao.com/article/7699139644943761983"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-15"
     },
     {
@@ -899,7 +889,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
@@ -935,7 +925,7 @@
           "url": "https://tieba.baidu.com/p/11207419584"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -964,7 +954,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-24"
     },
     {
@@ -1007,7 +997,7 @@
           "url": "https://roadmap.sh"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1039,7 +1029,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-22"
     },
     {
@@ -1067,7 +1057,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
@@ -1097,7 +1087,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -1127,7 +1117,7 @@
       "copy_label": "复制 ~/.codex/.env 代理配置模板",
       "copy_value": "HTTP_PROXY=\"http://127.0.0.1:7890\"\nHTTPS_PROXY=\"http://127.0.0.1:7890\"",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
@@ -1162,7 +1152,7 @@
           "url": "https://e-flowcode.cc/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -1192,7 +1182,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1223,7 +1213,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1253,7 +1243,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-23"
     },
     {
@@ -1283,7 +1273,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
@@ -1327,7 +1317,7 @@
           "url": "https://x.com/Nozelcode/status/2125936104603779517"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -1375,7 +1365,7 @@
           "url": "https://github.com/huzhengcai471-crypto/cyber-red-ui"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-15"
     },
     {
@@ -1418,7 +1408,7 @@
           "url": "https://github.com/Prism-Shadow/penguin-harness"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -1471,7 +1461,7 @@
           "url": "https://github.com/lsernau/grh-lean"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1522,7 +1512,7 @@
           "url": "https://frontier-cs.org/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1535,7 +1525,7 @@
       "title": "local-chat-insights & Toccata-Windows（群主 Winnie.Honey 开源）",
       "summary": "本知识库的数据底座！建群满月当晚用 Vibe Coding 开源的本地微信分析工具，以及跨端移植的 Toccata Windows 版与多 Agent Harness。",
       "details": [
-        "local-chat-insights：支持本地只读副本、SQLite/WAL 校验、多维统计与可回查证据分块（也是今日提取主群与外部群聊近 9 万条记录的引擎）。",
+        "local-chat-insights：支持本地只读副本、SQLite/WAL 校验、多维统计与可回查证据分块，也是本知识库底层的数据整理引擎。",
         "Toccata-Windows：基于 Apple 端应用 Toccata 移植开发的 Windows 版本。",
         "多 Agent 协作 Harness Demo：11-08 做出 UI 优化 Demo 并在小红书走红，主打 AI 自主按阶段路由不同模型。"
       ],
@@ -1561,7 +1551,7 @@
           "url": "https://github.com/WenNinghan/Toccata-Windows"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-16"
     },
     {
@@ -1604,7 +1594,7 @@
           "url": "https://github.com/Minsecrus/turn-reader"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
@@ -1643,7 +1633,7 @@
           "url": "https://mcn9cpkfr09k.feishuapp.com/app/app_17hwemymhhv"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1690,7 +1680,7 @@
           "url": "https://wwh5441.github.io/pelican-6000-pure-code/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1725,7 +1715,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg%3D%3D&mid=2247730088&idx=1&sn=79de49328253a9c46d4302241451ddf6"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-21"
     },
     {
@@ -1768,7 +1758,7 @@
           "url": "https://starai.cs.ucla.edu/slides/BNAIC26.pdf"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -1807,7 +1797,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzY5MzUwMDU2OA%3D%3D&mid=2247483709&idx=1&sn=4c44f49c39dde77f3441b9f239f9d50b"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-23"
     },
     {
@@ -1841,7 +1831,7 @@
           "url": "https://octopus-os.si/experiments/octopus-first-earnings/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -1871,7 +1861,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
@@ -1901,7 +1891,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-22"
     },
     {
@@ -1931,7 +1921,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-15"
     },
     {
@@ -1960,7 +1950,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
@@ -1989,7 +1979,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-05"
     },
     {
@@ -2018,7 +2008,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-24"
     },
     {
@@ -2052,7 +2042,7 @@
           "url": "https://www.zhipuai.cn/zh/joinus"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-13"
     },
     {
@@ -2081,7 +2071,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -2123,7 +2113,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzY5MDMzNzMzNA%3D%3D&mid=2247483663&idx=1&sn=f6d851334b8549e2c01a033b3e68701a"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
@@ -2151,7 +2141,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-28"
     },
     {
@@ -2181,7 +2171,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-13"
     },
     {
@@ -2216,7 +2206,7 @@
           "url": "https://alpme.com/signup"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-26"
     },
     {
@@ -2251,7 +2241,7 @@
           "url": "https://longcat.chat/platform/product"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-03"
     },
     {
@@ -2286,7 +2276,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651071670&idx=1&sn=0789144627c6d1152e07d5b76822105c"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-03"
     },
     {
@@ -2316,7 +2306,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-06"
     },
     {
@@ -2346,7 +2336,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-06"
     },
     {
@@ -2380,7 +2370,7 @@
           "url": "https://infron.ai/models/qwen/qwen4-max-preview:free?utm_source=x"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-07"
     },
     {
@@ -2409,7 +2399,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-08"
     },
     {
@@ -2438,7 +2428,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-12"
     },
     {
@@ -2468,7 +2458,7 @@
       "copy_label": "重启 Windows 显卡驱动快捷键",
       "copy_value": "Win + Ctrl + Shift + B",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-14"
     },
     {
@@ -2498,7 +2488,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-16"
     },
     {
@@ -2527,7 +2517,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-16"
     },
     {
@@ -2557,7 +2547,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-18"
     },
     {
@@ -2587,7 +2577,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-19"
     },
     {
@@ -2616,7 +2606,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-21"
     },
     {
@@ -2645,7 +2635,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-22"
     },
     {
@@ -2675,7 +2665,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
@@ -2705,7 +2695,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
@@ -2734,7 +2724,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -2763,7 +2753,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -2792,7 +2782,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -2822,7 +2812,7 @@
       "copy_label": "零基础小白拆解系统提示词模板",
       "copy_value": "请把我当成完全不懂技术的零基础初学者来讲解。禁止堆砌专业黑话或跳过前置条件，所有操作必须拆解成最直白、可一步步照做的具体指令。",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
@@ -2852,7 +2842,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -2882,7 +2872,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -2911,7 +2901,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
@@ -2941,7 +2931,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
@@ -2971,7 +2961,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-29"
     },
     {
@@ -3002,7 +2992,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
@@ -3046,7 +3036,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651076952&idx=1&sn=eec293a524b2dff3442b90ce19b821a4"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-29"
     },
     {
@@ -3086,7 +3076,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDgzMA%3D%3D&mid=2247569407&idx=1&sn=eb6fe590e59967f1c415a7ed46fb67e6"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
@@ -3133,7 +3123,7 @@
           "url": "https://github.com/forguse/ref-to-pptx-skill"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-29"
     },
     {
@@ -3177,7 +3167,7 @@
           "url": "https://github.com/WenNinghan/group-almanac"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-29"
     },
     {
@@ -3225,7 +3215,7 @@
           "url": "https://www.awwwards.com/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-30"
     },
     {
@@ -3273,7 +3263,7 @@
           "url": "https://github.com/FrontierVideo/FrontierVideo"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-30"
     },
     {
@@ -3310,7 +3300,7 @@
           "url": "https://myactivity.google.com/product/gemini"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-30"
     },
     {
@@ -3359,7 +3349,7 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&mid=2652746280&idx=1&sn=fc0863d9c8e506fff3acfcdbcebe6397"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-12-01"
     },
     {
@@ -3388,7 +3378,7 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-12-01"
     },
     {
@@ -3425,7 +3415,7 @@
           "url": "https://antigravity.google/terms/"
         }
       ],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-12-01"
     },
     {
@@ -3455,13 +3445,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "华科×腾讯云主群归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-12-01"
     },
     {
-      "id": "external-001",
-      "code": "EX·01",
-      "group": "external",
+      "id": "hust-089",
+      "code": "HS·89",
+      "group": "hust",
       "category": "perks",
       "featured": false,
       "priority": 82,
@@ -3491,13 +3481,13 @@
           "url": "http://chatgpt.com/settings/bill"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-29"
     },
     {
-      "id": "external-002",
-      "code": "EX·02",
-      "group": "external",
+      "id": "hust-090",
+      "code": "HS·90",
+      "group": "hust",
       "category": "perks",
       "featured": false,
       "priority": 82,
@@ -3527,13 +3517,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&mid=2652739064&idx=1&sn=8982b37be357b68731757541a4af3235"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-30"
     },
     {
-      "id": "external-003",
-      "code": "EX·03",
-      "group": "external",
+      "id": "hust-091",
+      "code": "HS·91",
+      "group": "hust",
       "category": "perks",
       "featured": false,
       "priority": 82,
@@ -3563,13 +3553,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&mid=2652739361&idx=1&sn=7f127692144e8fa7e173a1128ff4da3d"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-31"
     },
     {
-      "id": "external-004",
-      "code": "EX·04",
-      "group": "external",
+      "id": "hust-092",
+      "code": "HS·92",
+      "group": "hust",
       "category": "perks",
       "featured": false,
       "priority": 82,
@@ -3603,13 +3593,13 @@
           "url": "https://events.mlh.com/events/14729-global-hack-week-builders-week"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
-      "id": "external-005",
-      "code": "EX·05",
-      "group": "external",
+      "id": "hust-093",
+      "code": "HS·93",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -3639,13 +3629,13 @@
           "url": "https://mp.weixin.qq.com/s/f5BfGY_Jw5c4QlOd_DLUZQ"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-30"
     },
     {
-      "id": "external-006",
-      "code": "EX·06",
-      "group": "external",
+      "id": "hust-094",
+      "code": "HS·94",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -3679,13 +3669,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzk3NTE3Njg4OA%3D%3D&mid=2247494079&idx=1&sn=257011cff8b3b8d6fcf9e5048d010317"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
-      "id": "external-007",
-      "code": "EX·07",
-      "group": "external",
+      "id": "hust-095",
+      "code": "HS·95",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -3719,13 +3709,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA%3D%3D&mid=2651115835&idx=1&sn=7114821869a486b7b2f3fbf298406182"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-13"
     },
     {
-      "id": "external-008",
-      "code": "EX·08",
-      "group": "external",
+      "id": "hust-096",
+      "code": "HS·96",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -3763,13 +3753,13 @@
           "url": "https://x.com/Kmno4Z62942/status/2120536836770787486"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-13"
     },
     {
-      "id": "external-009",
-      "code": "EX·09",
-      "group": "external",
+      "id": "hust-097",
+      "code": "HS·97",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -3807,13 +3797,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA%3D%3D&mid=2247487927&idx=1&sn=6a811d29568ba749ef866f908d1b8d1c"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-05"
     },
     {
-      "id": "external-010",
-      "code": "EX·10",
-      "group": "external",
+      "id": "hust-098",
+      "code": "HS·98",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -3847,13 +3837,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzY4NzM3MTkxOQ%3D%3D&mid=2247483844&idx=1&sn=1e93a1f1dc5ae0996f9c45794b896495"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-31"
     },
     {
-      "id": "external-012",
-      "code": "EX·12",
-      "group": "external",
+      "id": "hust-100",
+      "code": "HS·100",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -3887,13 +3877,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247939786&idx=1&sn=7fe90c3efaca7182199f06250c82a339"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-03"
     },
     {
-      "id": "external-013",
-      "code": "EX·13",
-      "group": "external",
+      "id": "hust-101",
+      "code": "HS·101",
+      "group": "hust",
       "category": "safety",
       "featured": false,
       "priority": 82,
@@ -3918,13 +3908,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
-      "id": "external-015",
-      "code": "EX·15",
-      "group": "external",
+      "id": "hust-103",
+      "code": "HS·103",
+      "group": "hust",
       "category": "qa",
       "featured": false,
       "priority": 78,
@@ -3949,13 +3939,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-09"
     },
     {
-      "id": "external-016",
-      "code": "EX·16",
-      "group": "external",
+      "id": "hust-104",
+      "code": "HS·104",
+      "group": "hust",
       "category": "qa",
       "featured": false,
       "priority": 78,
@@ -3980,13 +3970,13 @@
       "copy_label": "rg检索Codex历史指令",
       "copy_value": "rg <关键词> ~/.codex",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-04"
     },
     {
-      "id": "external-017",
-      "code": "EX·17",
-      "group": "external",
+      "id": "hust-105",
+      "code": "HS·105",
+      "group": "hust",
       "category": "qa",
       "featured": false,
       "priority": 78,
@@ -4011,13 +4001,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
-      "id": "external-019",
-      "code": "EX·19",
-      "group": "external",
+      "id": "hust-107",
+      "code": "HS·107",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -4059,13 +4049,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzk3NTE3Njg4OA%3D%3D&mid=2247494047&idx=1&sn=20a284f81333402b8edc6ed3bc814c7a"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-10"
     },
     {
-      "id": "external-020",
-      "code": "EX·20",
-      "group": "external",
+      "id": "hust-108",
+      "code": "HS·108",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -4099,13 +4089,13 @@
           "url": "https://github.com/KMnO4-zx/rednote-image-upload"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-29"
     },
     {
-      "id": "external-021",
-      "code": "EX·21",
-      "group": "external",
+      "id": "hust-109",
+      "code": "HS·109",
+      "group": "hust",
       "category": "builders",
       "featured": false,
       "priority": 78,
@@ -4130,13 +4120,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-30"
     },
     {
-      "id": "external-022",
-      "code": "EX·22",
-      "group": "external",
+      "id": "hust-110",
+      "code": "HS·110",
+      "group": "hust",
       "category": "builders",
       "featured": false,
       "priority": 78,
@@ -4161,13 +4151,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-02"
     },
     {
-      "id": "external-023",
-      "code": "EX·23",
-      "group": "external",
+      "id": "hust-111",
+      "code": "HS·111",
+      "group": "hust",
       "category": "builders",
       "featured": false,
       "priority": 78,
@@ -4192,13 +4182,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
-      "id": "external-024",
-      "code": "EX·24",
-      "group": "external",
+      "id": "hust-112",
+      "code": "HS·112",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -4236,13 +4226,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ%3D%3D&mid=2247489228&idx=1&sn=7611a433102ca91044ef5e71f19ee291"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-13"
     },
     {
-      "id": "external-025",
-      "code": "EX·25",
-      "group": "external",
+      "id": "hust-113",
+      "code": "HS·113",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -4288,13 +4278,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzY5ODM5MTIwMw%3D%3D&mid=2247484084&idx=1&sn=8fff10c5c2042386a69682ce5bfe9e07"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
-      "id": "external-026",
-      "code": "EX·26",
-      "group": "external",
+      "id": "hust-114",
+      "code": "HS·114",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -4324,13 +4314,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651075209&idx=1&sn=7b2e1988d7d96905e6e9b18b097f61c7"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-22"
     },
     {
-      "id": "external-027",
-      "code": "EX·27",
-      "group": "external",
+      "id": "hust-115",
+      "code": "HS·115",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -4364,13 +4354,13 @@
           "url": "https://mp.weixin.qq.com/s/ca5gLG2Jdm_jR7Wae8IpQg"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-18"
     },
     {
-      "id": "external-028",
-      "code": "EX·28",
-      "group": "external",
+      "id": "hust-116",
+      "code": "HS·116",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -4408,13 +4398,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDgzMA%3D%3D&mid=2247569304&idx=1&sn=201628c77d98ed791557488f4244ef94"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
-      "id": "external-029",
-      "code": "EX·29",
-      "group": "external",
+      "id": "hust-117",
+      "code": "HS·117",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -4448,13 +4438,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzk3NTE3Njg4OA%3D%3D&mid=2247494150&idx=1&sn=d9e2d3cbb25a58e82ea7bb61ffabaecd"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-23"
     },
     {
-      "id": "external-030",
-      "code": "EX·30",
-      "group": "external",
+      "id": "hust-118",
+      "code": "HS·118",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -4488,13 +4478,13 @@
           "url": "https://mp.weixin.qq.com/s/sWxXLBgvpu73r4D_aOD8KA"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-21"
     },
     {
-      "id": "external-031",
-      "code": "EX·31",
-      "group": "external",
+      "id": "hust-119",
+      "code": "HS·119",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -4528,13 +4518,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzk0ODg4NDI5NA%3D%3D&mid=2247490838&idx=1&sn=9d6c29ced46a08f6994883749382678f"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-16"
     },
     {
-      "id": "external-032",
-      "code": "EX·32",
-      "group": "external",
+      "id": "hust-120",
+      "code": "HS·120",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -4564,13 +4554,13 @@
           "url": "https://github.com/Weihong-Liu/codex-plugin-agy"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-24"
     },
     {
-      "id": "external-033",
-      "code": "EX·33",
-      "group": "external",
+      "id": "hust-121",
+      "code": "HS·121",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -4612,13 +4602,13 @@
           "url": "https://github.com/mattheliu/cyber-dafeiyu"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
-      "id": "external-034",
-      "code": "EX·34",
-      "group": "external",
+      "id": "hust-122",
+      "code": "HS·122",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -4660,13 +4650,13 @@
           "url": "https://akella.github.io/codevember-2026/20/"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
-      "id": "external-035",
-      "code": "EX·35",
-      "group": "external",
+      "id": "hust-123",
+      "code": "HS·123",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -4700,13 +4690,13 @@
           "url": "https://mp.weixin.qq.com/s/3PQ0QesPAit9Km-Rvj6etA"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-24"
     },
     {
-      "id": "external-036",
-      "code": "EX·36",
-      "group": "external",
+      "id": "hust-124",
+      "code": "HS·124",
+      "group": "hust",
       "category": "qa",
       "featured": false,
       "priority": 78,
@@ -4737,13 +4727,13 @@
           "url": "https://policies.google.com/country-association-form"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-18"
     },
     {
-      "id": "external-037",
-      "code": "EX·37",
-      "group": "external",
+      "id": "hust-125",
+      "code": "HS·125",
+      "group": "hust",
       "category": "qa",
       "featured": false,
       "priority": 78,
@@ -4768,13 +4758,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
-      "id": "external-038",
-      "code": "EX·38",
-      "group": "external",
+      "id": "hust-126",
+      "code": "HS·126",
+      "group": "hust",
       "category": "qa",
       "featured": false,
       "priority": 78,
@@ -4798,13 +4788,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
-      "id": "external-039",
-      "code": "EX·39",
-      "group": "external",
+      "id": "hust-127",
+      "code": "HS·127",
+      "group": "hust",
       "category": "perks",
       "featured": false,
       "priority": 82,
@@ -4829,13 +4819,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-20"
     },
     {
-      "id": "external-040",
-      "code": "EX·40",
-      "group": "external",
+      "id": "hust-128",
+      "code": "HS·128",
+      "group": "hust",
       "category": "perks",
       "featured": false,
       "priority": 82,
@@ -4865,13 +4855,13 @@
           "url": "https://mp.weixin.qq.com/s/W26s_bAuaUhg6FuQ6IZL4A"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
-      "id": "external-041",
-      "code": "EX·41",
-      "group": "external",
+      "id": "hust-129",
+      "code": "HS·129",
+      "group": "hust",
       "category": "safety",
       "featured": false,
       "priority": 82,
@@ -4901,13 +4891,13 @@
           "url": "https://discuss.ai.google.dev/t/paid-google-ai-ultra-billed-in-hkd-recognized-as-antigravity-starter-quota-ineligible-for-higher-rate-limits/190477"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-20"
     },
     {
-      "id": "external-042",
-      "code": "EX·42",
-      "group": "external",
+      "id": "hust-130",
+      "code": "HS·130",
+      "group": "hust",
       "category": "safety",
       "featured": false,
       "priority": 82,
@@ -4949,13 +4939,13 @@
           "url": "https://github.com/tristanbuckmaster/navier-stokes"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-24"
     },
     {
-      "id": "external-043",
-      "code": "EX·43",
-      "group": "external",
+      "id": "hust-131",
+      "code": "HS·131",
+      "group": "hust",
       "category": "safety",
       "featured": false,
       "priority": 82,
@@ -4980,13 +4970,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-25"
     },
     {
-      "id": "external-044",
-      "code": "EX·44",
-      "group": "external",
+      "id": "hust-132",
+      "code": "HS·132",
+      "group": "hust",
       "category": "safety",
       "featured": false,
       "priority": 82,
@@ -5020,13 +5010,13 @@
           "url": "https://mp.weixin.qq.com/s/u7hRTnh3OZd_UWHy13WHZg"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-16"
     },
     {
-      "id": "external-045",
-      "code": "EX·45",
-      "group": "external",
+      "id": "hust-133",
+      "code": "HS·133",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5064,13 +5054,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODExNDA2MA%3D%3D&mid=2450023091&idx=1&sn=90fa881434c397a9ed708cf8eb05a5d6"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-16"
     },
     {
-      "id": "external-046",
-      "code": "EX·46",
-      "group": "external",
+      "id": "hust-134",
+      "code": "HS·134",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5099,13 +5089,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDczOTA4NQ%3D%3D&mid=2447908238&idx=1&sn=815788f7da0840577a9d65eb214f2918"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-18"
     },
     {
-      "id": "external-047",
-      "code": "EX·47",
-      "group": "external",
+      "id": "hust-135",
+      "code": "HS·135",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5135,13 +5125,13 @@
           "url": "https://lastprismer.github.io/blog/compute-storage-communication/"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
-      "id": "external-048",
-      "code": "EX·48",
-      "group": "external",
+      "id": "hust-136",
+      "code": "HS·136",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5179,13 +5169,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzg2OTEzODA5MA%3D%3D&mid=2247673155&idx=1&sn=581c1874fed4b9b307dcd2acbc439739"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-20"
     },
     {
-      "id": "external-049",
-      "code": "EX·49",
-      "group": "external",
+      "id": "hust-137",
+      "code": "HS·137",
+      "group": "hust",
       "category": "builders",
       "featured": false,
       "priority": 78,
@@ -5210,13 +5200,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-23"
     },
     {
-      "id": "external-050",
-      "code": "EX·50",
-      "group": "external",
+      "id": "hust-138",
+      "code": "HS·138",
+      "group": "hust",
       "category": "builders",
       "featured": false,
       "priority": 78,
@@ -5250,13 +5240,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw%3D%3D&mid=2247723330&idx=2&sn=de6ca9a27340dc8d10d18ac3c69f913c"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-18"
     },
     {
-      "id": "external-051",
-      "code": "EX·51",
-      "group": "external",
+      "id": "hust-139",
+      "code": "HS·139",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -5294,13 +5284,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzAwNTAyMDAyNQ%3D%3D&mid=2652313368&idx=1&sn=23fde811faeec88e0026e8cac624ba54"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
-      "id": "external-052",
-      "code": "EX·52",
-      "group": "external",
+      "id": "hust-140",
+      "code": "HS·140",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5330,13 +5320,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484666&idx=1&sn=d6db050420c96c1fdadc4cffda64685c"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-30"
     },
     {
-      "id": "external-053",
-      "code": "EX·53",
-      "group": "external",
+      "id": "hust-141",
+      "code": "HS·141",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5366,13 +5356,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTU5MjcwNw%3D%3D&mid=2247484276&idx=1&sn=e0c6080f1dc4999f4978da79"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-10-31"
     },
     {
-      "id": "external-054",
-      "code": "EX·54",
-      "group": "external",
+      "id": "hust-142",
+      "code": "HS·142",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -5410,13 +5400,13 @@
           "url": "https://x2-robot.feishu.cn/share/base/form/shrcnVaXYJaRFdTHUJUA9azfkOe"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-01"
     },
     {
-      "id": "external-055",
-      "code": "EX·55",
-      "group": "external",
+      "id": "hust-143",
+      "code": "HS·143",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -5446,13 +5436,13 @@
           "url": "https://siderius.scitra.org/hackathon"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-02"
     },
     {
-      "id": "external-056",
-      "code": "EX·56",
-      "group": "external",
+      "id": "hust-144",
+      "code": "HS·144",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -5489,13 +5479,13 @@
           "url": "https://arxiv.org/abs/2610.34649"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-03"
     },
     {
-      "id": "external-057",
-      "code": "EX·57",
-      "group": "external",
+      "id": "hust-145",
+      "code": "HS·145",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5525,13 +5515,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484692&idx=1&sn=8510cade127da04a6a93848213bd83c0"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-04"
     },
     {
-      "id": "external-058",
-      "code": "EX·58",
-      "group": "external",
+      "id": "hust-146",
+      "code": "HS·146",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5566,13 +5556,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTU5MjcwNw%3D%3D&mid=2247484281&idx=1&sn=067fef0cff676dfa881865bc72298d38"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-11"
     },
     {
-      "id": "external-059",
-      "code": "EX·59",
-      "group": "external",
+      "id": "hust-147",
+      "code": "HS·147",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -5605,13 +5595,13 @@
           "url": "https://meeting.tencent.com/dm/mb9hxgcarF3x?meeting_open_type=1&source=1"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-06"
     },
     {
-      "id": "external-060",
-      "code": "EX·60",
-      "group": "external",
+      "id": "hust-148",
+      "code": "HS·148",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5641,13 +5631,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484710&idx=1&sn=b538696de90c172d7f8681d199f4c9c9"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-09"
     },
     {
-      "id": "external-061",
-      "code": "EX·61",
-      "group": "external",
+      "id": "hust-149",
+      "code": "HS·149",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5677,13 +5667,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwMDI2ODE0OQ%3D%3D&mid=2247504509&idx=1&sn=b4a0b3e8e0366970f4a1aa8b6f028249"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-09"
     },
     {
-      "id": "external-062",
-      "code": "EX·62",
-      "group": "external",
+      "id": "hust-150",
+      "code": "HS·150",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5712,13 +5702,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484747&idx=1&sn=30066a8b7524e2cab79526eeb9c933a6"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-13"
     },
     {
-      "id": "external-063",
-      "code": "EX·63",
-      "group": "external",
+      "id": "hust-151",
+      "code": "HS·151",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -5746,13 +5736,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkzMDY5MzYxNg%3D%3D&mid=2247494806&idx=1&sn=9b57db3402f949df03267776d153f1ef"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-16"
     },
     {
-      "id": "external-064",
-      "code": "EX·64",
-      "group": "external",
+      "id": "hust-152",
+      "code": "HS·152",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5782,13 +5772,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTU5MjcwNw%3D%3D&mid=2247484288&idx=1&sn=fcab7efb075d1db11b9c9d65cb267b3a"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-17"
     },
     {
-      "id": "external-065",
-      "code": "EX·65",
-      "group": "external",
+      "id": "hust-153",
+      "code": "HS·153",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5818,13 +5808,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484765&idx=1&sn=3280be1500f6566d0f54caf924c2c78e"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-17"
     },
     {
-      "id": "external-066",
-      "code": "EX·66",
-      "group": "external",
+      "id": "hust-154",
+      "code": "HS·154",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5853,13 +5843,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484781&idx=1&sn=74595f3c055c43db1ba3e7eb5e464b63"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-18"
     },
     {
-      "id": "external-067",
-      "code": "EX·67",
-      "group": "external",
+      "id": "hust-155",
+      "code": "HS·155",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5889,13 +5879,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484794&idx=1&sn=b11ae8395025881e6f41e1732c4744d4"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-19"
     },
     {
-      "id": "external-068",
-      "code": "EX·68",
-      "group": "external",
+      "id": "hust-156",
+      "code": "HS·156",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5925,13 +5915,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484827&idx=1&sn=e8c119a890953faf9ed3dfde495920bc"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-20"
     },
     {
-      "id": "external-069",
-      "code": "EX·69",
-      "group": "external",
+      "id": "hust-157",
+      "code": "HS·157",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5960,13 +5950,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTU5MjcwNw%3D%3D&mid=2247484293&idx=1&sn=7d332b8414f45829b7ba85353811c758"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-23"
     },
     {
-      "id": "external-070",
-      "code": "EX·70",
-      "group": "external",
+      "id": "hust-158",
+      "code": "HS·158",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -5995,13 +5985,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484840&idx=1&sn=2b17d8100f46abff208deb8624a961c2"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
-      "id": "external-071",
-      "code": "EX·71",
-      "group": "external",
+      "id": "hust-159",
+      "code": "HS·159",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -6030,13 +6020,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzU1NjEwMTY0Mw%3D%3D&mid=2247623008&idx=1&sn=f2f786bb518643b589ad709f86eed6b2"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-26"
     },
     {
-      "id": "external-072",
-      "code": "EX·72",
-      "group": "external",
+      "id": "hust-160",
+      "code": "HS·160",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6065,13 +6055,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzkwOTUyMTg2Mw%3D%3D&mid=2247484907&idx=1&sn=2d01eb3f56730f7ad440d842c4895af9"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
-      "id": "external-073",
-      "code": "EX·73",
-      "group": "external",
+      "id": "hust-161",
+      "code": "HS·161",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -6095,13 +6085,13 @@
       "copy_label": "",
       "copy_value": "",
       "links": [],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-27"
     },
     {
-      "id": "external-074",
-      "code": "EX·74",
-      "group": "external",
+      "id": "hust-162",
+      "code": "HS·162",
+      "group": "hust",
       "category": "events",
       "featured": false,
       "priority": 78,
@@ -6131,13 +6121,13 @@
           "url": "https://www.xiaohongshu.com/discovery/item/6ae7290a000000000e00e7ba?app_platform=ios&app_version=9.52&share_from_user_hidden=true&type=normal&author_share=1&xhsshare=WeixinSession"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-01"
     },
     {
-      "id": "external-075",
-      "code": "EX·75",
-      "group": "external",
+      "id": "hust-163",
+      "code": "HS·163",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6170,13 +6160,13 @@
           "url": "https://x.com/chenru_duan/status/2117249292469665838"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-03"
     },
     {
-      "id": "external-076",
-      "code": "EX·76",
-      "group": "external",
+      "id": "hust-164",
+      "code": "HS·164",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6205,13 +6195,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzI4NTgxMDk1NA%3D%3D&mid=2247519193&idx=1&sn=4c3eedb02d5969f688c988d162681e90"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-04"
     },
     {
-      "id": "external-077",
-      "code": "EX·77",
-      "group": "external",
+      "id": "hust-165",
+      "code": "HS·165",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -6241,13 +6231,13 @@
           "url": "https://www.zhipuai.cn/zh/joinus"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-13"
     },
     {
-      "id": "external-078",
-      "code": "EX·78",
-      "group": "external",
+      "id": "hust-166",
+      "code": "HS·166",
+      "group": "hust",
       "category": "perks",
       "featured": false,
       "priority": 82,
@@ -6281,13 +6271,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA%3D%3D&mid=2247488000&idx=1&sn=c626cafef68322872fcdd5eb0b71cbba"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
-      "id": "external-079",
-      "code": "EX·79",
-      "group": "external",
+      "id": "hust-167",
+      "code": "HS·167",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6322,13 +6312,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=MzA5ODUxOTA5Mg%3D%3D&mid=2652612186&idx=1&sn=c146118c89fe07286d2abc3e763f1633"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-28"
     },
     {
-      "id": "external-080",
-      "code": "EX·80",
-      "group": "external",
+      "id": "hust-168",
+      "code": "HS·168",
+      "group": "hust",
       "category": "tools",
       "featured": false,
       "priority": 82,
@@ -6358,13 +6348,13 @@
           "url": "https://openai.com/zh-Hans-CN/api/"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-29"
     },
     {
-      "id": "external-081",
-      "code": "EX·81",
-      "group": "external",
+      "id": "hust-169",
+      "code": "HS·169",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6402,13 +6392,13 @@
           "url": "https://mp.weixin.qq.com/s/bqNN01YZN38-olab0Du7cA"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-29"
     },
     {
-      "id": "external-082",
-      "code": "EX·82",
-      "group": "external",
+      "id": "hust-170",
+      "code": "HS·170",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6450,13 +6440,13 @@
           "url": "https://huggingface.co/datasets/mediatech-tech/MediaStormBench"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-30"
     },
     {
-      "id": "external-083",
-      "code": "EX·83",
-      "group": "external",
+      "id": "hust-171",
+      "code": "HS·171",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6490,13 +6480,13 @@
           "url": "https://mp.weixin.qq.com/s?__biz=Mzk0ODg4NDI5NA%3D%3D&mid=2247490934&idx=1&sn=e6208b99814438008521aa763f002881"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-30"
     },
     {
-      "id": "external-084",
-      "code": "EX·84",
-      "group": "external",
+      "id": "hust-172",
+      "code": "HS·172",
+      "group": "hust",
       "category": "safety",
       "featured": false,
       "priority": 82,
@@ -6538,13 +6528,13 @@
           "url": "https://mp.weixin.qq.com/s/d_bRgbYiBw20wuezZEYAxA"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-11-30"
     },
     {
-      "id": "external-085",
-      "code": "EX·85",
-      "group": "external",
+      "id": "hust-173",
+      "code": "HS·173",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6586,13 +6576,13 @@
           "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-12-01"
     },
     {
-      "id": "external-086",
-      "code": "EX·86",
-      "group": "external",
+      "id": "hust-174",
+      "code": "HS·174",
+      "group": "hust",
       "category": "deep",
       "featured": false,
       "priority": 78,
@@ -6639,18 +6629,18 @@
           "url": "https://unlimited-svg.github.io/demo/"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-12-01"
     },
     {
-      "id": "external-087",
-      "code": "EX·87",
-      "group": "external",
+      "id": "hust-175",
+      "code": "HS·175",
+      "group": "hust",
       "category": "qa",
       "featured": false,
       "priority": 78,
       "title": "Google Antigravity 舵手路线拆解、招行全币种 Visa 支付实测 & 趣味网页档案",
-      "summary": "汇总外部社群实务与工具线索：Varun Mohan（从 Windsurf 到 Google Antigravity）人物特写、招行全币种 Visa 卡绑 Google Pay 多人实测可用，以及《人生重开模拟器》原作者抽卡新作 100bcards。",
+      "summary": "汇总实用开发与订阅工具线索：Varun Mohan（从 Windsurf 到 Google Antigravity）人物特写、招行全币种 Visa 卡绑 Google Pay 多人实测可用，以及《人生重开模拟器》原作者抽卡新作 100bcards。",
       "details": [
         "Agent 平台人物脉络（#68464 / #23924）：深度人物志梳理从 MIT、Nuro、Codeium / Windsurf 到执掌 Google Antigravity 背后的产品演化与工程节奏判断。",
         "支付卡实测（#68379-#68382）：多名群友确认招商银行全币种 Visa 卡可顺利绑定 Google Pay 用于合规正版订阅结算。",
@@ -6683,7 +6673,7 @@
           "url": "https://100bcards.com/"
         }
       ],
-      "source": "外部群聊匿名归档",
+      "source": "华科×腾讯云群聊归档",
       "date": "2026-12-01"
     }
   ],
@@ -6696,7 +6686,7 @@
       "host": "antigravity.google",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-002",
@@ -6704,9 +6694,9 @@
       "title": "分享一下我们的新工作 LiveCue 👋",
       "url": "https://huggingface.co/papers/2611.40933",
       "host": "huggingface.co",
-      "group": "external",
+      "group": "hust",
       "date": "2026-12-01",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-003",
@@ -6714,9 +6704,9 @@
       "title": "分享一下我们的新工作 LiveCue 👋",
       "url": "https://arxiv.org/pdf/2611.40933",
       "host": "arxiv.org",
-      "group": "external",
+      "group": "hust",
       "date": "2026-12-01",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-004",
@@ -6726,7 +6716,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-005",
@@ -6736,7 +6726,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-006",
@@ -6746,7 +6736,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-007",
@@ -6756,7 +6746,7 @@
       "host": "www.qbitai.com",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-008",
@@ -6766,7 +6756,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-009",
@@ -6776,7 +6766,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-010",
@@ -6786,7 +6776,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-12-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-011",
@@ -6796,7 +6786,7 @@
       "host": "minsecrus.github.io",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-012",
@@ -6804,9 +6794,9 @@
       "title": "对数学家邓煜的3小时访谈：你会是最后的“纯人类”菲尔兹奖得主吗？我想恐怕是的",
       "url": "https://b23.tv/63hKXb1",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-013",
@@ -6814,9 +6804,9 @@
       "title": "影之刃九大顶级势力盘点",
       "url": "https://b23.tv/3aFI5VA",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-014",
@@ -6826,7 +6816,7 @@
       "host": "arxiv.org",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-015",
@@ -6836,7 +6826,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-016",
@@ -6846,7 +6836,7 @@
       "host": "arxiv.org",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-017",
@@ -6856,7 +6846,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-018",
@@ -6866,7 +6856,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-019",
@@ -6876,7 +6866,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-020",
@@ -6886,7 +6876,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-021",
@@ -6896,7 +6886,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-022",
@@ -6904,9 +6894,9 @@
       "title": "2026年APEC领导人非正式会议的欢迎晚宴菜单.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-023",
@@ -6914,9 +6904,9 @@
       "title": "G%E8%AF%AD%E8%AF%95%E9%A2%98_%E4%BD%9C%E7%AD%94.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-024",
@@ -6926,7 +6916,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-025",
@@ -6936,7 +6926,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-026",
@@ -6946,7 +6936,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-027",
@@ -6956,7 +6946,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-028",
@@ -6966,7 +6956,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-029",
@@ -6976,7 +6966,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-30",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-030",
@@ -6984,9 +6974,9 @@
       "title": "当 Agent 替你工作时，如何保持独立思考",
       "url": "https://mp.weixin.qq.com/s/oYwRqAqQIyBhKEaW-_dx2w",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-031",
@@ -6994,9 +6984,9 @@
       "title": "AI 交上来的东西，你还看吗？",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk3NTE3Njg4OA%3D%3D&mid=2247494216&idx=1&sn=7a9169a50e6bb3b342e85012c55dfdc2",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-032",
@@ -7004,9 +6994,9 @@
       "title": "汇聚开源力量：AAIF 12月12&13日在京、深、沪举办社区活动",
       "url": "https://mp.weixin.qq.com/s/d_bRgbYiBw20wuezZEYAxA",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-033",
@@ -7014,9 +7004,9 @@
       "title": "大模型已经证明黎曼猜想了，杨立坤还天天念叨大模型没有真正的智能",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA3NDc4Nzc2Mw%3D%3D&mid=2247487713&idx=1&sn=0656f10581faf5a9f0eff6ff04faba0e",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-034",
@@ -7024,9 +7014,9 @@
       "title": "Qwen-Audio-3.1-Live：边听、边说、边办事",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk0ODg4NDI5NA%3D%3D&mid=2247490934&idx=1&sn=e6208b99814438008521aa763f002881",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-035",
@@ -7034,9 +7024,9 @@
       "title": "马斯克也听说了：AI疑似攻破RSA，21位密码学大牛紧急集结",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651077215&idx=1&sn=d01f7ec4ddfa46bbe4ca3e37061c3936",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-036",
@@ -7046,7 +7036,7 @@
       "host": "b23.tv",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-037",
@@ -7056,7 +7046,7 @@
       "host": "b23.tv",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-038",
@@ -7066,7 +7056,7 @@
       "host": "b23.tv",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-039",
@@ -7076,7 +7066,7 @@
       "host": "www.doubao.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-040",
@@ -7086,7 +7076,7 @@
       "host": "activity.doubao.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-041",
@@ -7094,9 +7084,9 @@
       "title": "Evals-for-AI-Engineers-_Shreya-Shankar_-Hamel-Husain_(1).pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-042",
@@ -7106,7 +7096,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-043",
@@ -7116,7 +7106,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-044",
@@ -7126,7 +7116,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-045",
@@ -7136,7 +7126,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-046",
@@ -7146,7 +7136,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-047",
@@ -7156,7 +7146,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-048",
@@ -7166,7 +7156,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-049",
@@ -7176,7 +7166,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-050",
@@ -7186,7 +7176,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-051",
@@ -7196,7 +7186,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-052",
@@ -7204,9 +7194,9 @@
       "title": "x.com/xinya16/status/2126578126570537453",
       "url": "https://x.com/xinya16/status/2126578126570537453",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-053",
@@ -7214,9 +7204,9 @@
       "title": "MiniMax披露内部模型逆向评估结果：用Rust重写复杂闭源软件主要功能",
       "url": "https://mp.weixin.qq.com/s/bqNN01YZN38-olab0Du7cA",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-054",
@@ -7224,9 +7214,9 @@
       "title": "马斯克下场炮轰！Claude被曝投毒AI科研，官方辟谣大翻车",
       "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&mid=2652745767&idx=1&sn=aea4f8b5d42afc33e1ed17b2b18204d5",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-055",
@@ -7234,9 +7224,9 @@
       "title": "openai.com/zh-Hans-CN/api/",
       "url": "https://openai.com/zh-Hans-CN/api/",
       "host": "openai.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-056",
@@ -7246,7 +7236,7 @@
       "host": "console.cloud.tencent.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-057",
@@ -7256,7 +7246,7 @@
       "host": "roadmap.sh",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-058",
@@ -7264,9 +7254,9 @@
       "title": "Claude fable5.2做的小游戏，新增雷霆大斩",
       "url": "https://b23.tv/1lIC9yH",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-059",
@@ -7274,9 +7264,9 @@
       "title": "同人游戏《赛尔号：传说》出发舱实机进度",
       "url": "https://b23.tv/eElMD2Q",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-060",
@@ -7284,9 +7274,9 @@
       "title": "Fable 5.2 用 4 小时做出纯代码 3D 农场游戏，没用一个外部模型（带试玩地址）",
       "url": "https://b23.tv/76jqbrD",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-061",
@@ -7296,7 +7286,7 @@
       "host": "alignment.anthropic.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-062",
@@ -7306,7 +7296,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-063",
@@ -7316,7 +7306,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-064",
@@ -7326,7 +7316,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-065",
@@ -7336,7 +7326,7 @@
       "host": "lastprismer.github.io",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-066",
@@ -7346,7 +7336,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-067",
@@ -7356,7 +7346,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-068",
@@ -7366,7 +7356,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-069",
@@ -7376,7 +7366,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-070",
@@ -7386,7 +7376,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-071",
@@ -7396,7 +7386,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-072",
@@ -7406,7 +7396,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-073",
@@ -7416,7 +7406,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-074",
@@ -7426,7 +7416,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-075",
@@ -7436,7 +7426,7 @@
       "host": "www.anthropic.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-076",
@@ -7446,7 +7436,7 @@
       "host": "www.anthropic.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-077",
@@ -7456,7 +7446,7 @@
       "host": "www.anthropic.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-078",
@@ -7466,7 +7456,7 @@
       "host": "www.anthropic.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-079",
@@ -7476,7 +7466,7 @@
       "host": "www.anthropic.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-080",
@@ -7486,7 +7476,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-081",
@@ -7496,7 +7486,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-082",
@@ -7506,7 +7496,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-28",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-083",
@@ -7514,9 +7504,9 @@
       "title": "2027国考｜公文申论标题、分论点常用字词比喻",
       "url": "https://mp.weixin.qq.com/s/0hijv2NOq2tSCp9mo9GhSA",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-084",
@@ -7524,9 +7514,9 @@
       "title": "歸藏的AI工具箱的文字分享",
       "url": "https://mp.weixin.qq.com/s?__biz=MzU0MDk3NTUxMA%3D%3D&mid=2247498566&idx=1&sn=089dd4bef265ad465258ab37368e304a",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-085",
@@ -7534,9 +7524,9 @@
       "title": "顶尖名校，暂停数学博士招生",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5NTE0ODc2Nw%3D%3D&mid=2651003441&idx=1&sn=9ba2b4777724a182e197466f46a4e0ea",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-086",
@@ -7544,9 +7534,9 @@
       "title": "Kimi 科研支持计划开放申请",
       "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA%3D%3D&mid=2247488000&idx=1&sn=c626cafef68322872fcdd5eb0b71cbba",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-087",
@@ -7554,9 +7544,9 @@
       "title": "练薄肌改命，先进了医院",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg2Nzc0MDM3Nw%3D%3D&mid=2248535484&idx=1&sn=fe53410854a27aec0858fcf66c14715d",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-088",
@@ -7564,9 +7554,9 @@
       "title": "MiniMax Research：重新思考软件保护的新范式",
       "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ%3D%3D&mid=2247489332&idx=1&sn=e12ee76871439190e92ae2a7232ba809",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-089",
@@ -7574,9 +7564,9 @@
       "title": "王兴：预计明年AI相关的资本支出，将低于今年",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA5OTk4MjcyNQ%3D%3D&mid=2247681486&idx=1&sn=95d25f38f929af387aa7761e74dcd3cb",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-090",
@@ -7584,9 +7574,9 @@
       "title": "翻唱歌曲「我不得不把才华埋葬在昨天」",
       "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjI0Mjc0OQ%3D%3D&mid=2247483712&idx=1&sn=cc7edd338c10dd50d3c00cfaf61cf0d8",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-28",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-091",
@@ -7596,7 +7586,7 @@
       "host": "e-flowcode.cc",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-092",
@@ -7606,7 +7596,7 @@
       "host": "petway.lightnest.me",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-093",
@@ -7616,7 +7606,7 @@
       "host": "docs.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-094",
@@ -7626,7 +7616,7 @@
       "host": "www.doubao.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-095",
@@ -7636,7 +7626,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-096",
@@ -7644,9 +7634,9 @@
       "title": "酥神的这个有点拉了，不真诚",
       "url": "https://github.com/LofiSu/OfferHunter",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-097",
@@ -7654,9 +7644,9 @@
       "title": "【实习+博士应届校招】-上海某上市公司AI-Infra方向.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-098",
@@ -7666,7 +7656,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-099",
@@ -7676,7 +7666,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-100",
@@ -7686,7 +7676,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-101",
@@ -7696,7 +7686,7 @@
       "host": "akella.github.io",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-102",
@@ -7706,7 +7696,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-103",
@@ -7716,7 +7706,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-104",
@@ -7726,7 +7716,7 @@
       "host": "zhuanlan.zhihu.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-105",
@@ -7736,7 +7726,7 @@
       "host": "octopus-os.si",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-106",
@@ -7746,7 +7736,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-107",
@@ -7756,7 +7746,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-108",
@@ -7766,7 +7756,7 @@
       "host": "news.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-109",
@@ -7776,7 +7766,7 @@
       "host": "news.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-110",
@@ -7786,7 +7776,7 @@
       "host": "news.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-111",
@@ -7796,7 +7786,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-112",
@@ -7806,7 +7796,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-113",
@@ -7816,7 +7806,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-114",
@@ -7824,9 +7814,9 @@
       "title": "拿Claude给模型提能力，直接原地降智！官方文档实锤",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDgzMA%3D%3D&mid=2247569304&idx=1&sn=201628c77d98ed791557488f4244ef94",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-115",
@@ -7834,9 +7824,9 @@
       "title": "今天起，电视不得播放开机广告",
       "url": "https://mp.weixin.qq.com/s/_pETHujMNZT68bAqFJfy0A",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-116",
@@ -7844,9 +7834,9 @@
       "title": "对话 Geodesic 顾全全：AI 制药是一片有着巨量数据的 scaling 洼地",
       "url": "https://mp.weixin.qq.com/s/3LXlN6CWtOuEXaXRVKW4Cg",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-117",
@@ -7854,9 +7844,9 @@
       "title": "Anthropic做烂AI行业",
       "url": "https://mp.weixin.qq.com/s/FfGuoWEjoLmjNKzr7rCRrQ",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-118",
@@ -7864,9 +7854,9 @@
       "title": "Kimi 科研支持计划开放申请",
       "url": "https://mp.weixin.qq.com/s/HAKgFJnX1ezcMpWkAMfgYw",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-119",
@@ -7874,9 +7864,9 @@
       "title": "自媒体“Top华人科创社”今天发布的文章《Qwen 后训练负责人周浩离职》纯属造谣。",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk0ODg4NDI5NA%3D%3D&mid=2247490838&idx=1&sn=9d6c29ced46a08f6994883749382678f",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-120",
@@ -7884,9 +7874,9 @@
       "title": "监管将严防“伪科技”借机上市",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg4MTEyNzc4Mg%3D%3D&mid=2247655279&idx=1&sn=f7e5677ba0eac1e962bef5b4ff162812",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-121",
@@ -7894,9 +7884,9 @@
       "title": "x.com/sanbuphy",
       "url": "https://x.com/sanbuphy",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-122",
@@ -7904,9 +7894,9 @@
       "title": "2025 年终总结特别篇：我为什么不读博",
       "url": "https://mp.weixin.qq.com/s/hAgKRA3fG4ZsRT83GjDCGw",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-123",
@@ -7914,9 +7904,9 @@
       "title": "快讯丨刚刚，腾讯 Personal Agent 小元开启内测",
       "url": "https://mp.weixin.qq.com/s/3PQ0QesPAit9Km-Rvj6etA",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-124",
@@ -7924,9 +7914,9 @@
       "title": "有人被“吓懵”！医院仿真机器人太吓人被投诉：正对扶梯，身穿白色医护服但头部低垂！院方：原准备用于解答患者咨询，现已撤下",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg3NTA5MjkyNQ%3D%3D&mid=2248618250&idx=1&sn=6a269c9710313d45f1b4633c0927c191",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-125",
@@ -7934,9 +7924,9 @@
       "title": "后 AI 时代最重要的问题",
       "url": "https://mp.weixin.qq.com/s?__biz=MzY4MjUyNDUzOA%3D%3D&mid=2247483682&idx=1&sn=43f7fec0c876ef263c318214d917572d",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-126",
@@ -7944,9 +7934,9 @@
       "title": "x.com/thevxst/status/2126295128532771021",
       "url": "https://x.com/thevxst/status/2126295128532771021",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-27",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-127",
@@ -7956,7 +7946,7 @@
       "host": "antigravity.google",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-128",
@@ -7966,7 +7956,7 @@
       "host": "aihot.news",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-129",
@@ -7976,7 +7966,7 @@
       "host": "b23.tv",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-130",
@@ -7986,7 +7976,7 @@
       "host": "www.bilibili.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-131",
@@ -7996,7 +7986,7 @@
       "host": "www.bilibili.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-132",
@@ -8006,7 +7996,7 @@
       "host": "starai.cs.ucla.edu",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-133",
@@ -8016,7 +8006,7 @@
       "host": "arxiv.org",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-134",
@@ -8026,7 +8016,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-135",
@@ -8034,9 +8024,9 @@
       "title": "arXiv 论文 2611.34924",
       "url": "https://arxiv.org/pdf/2611.34924",
       "host": "arxiv.org",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-136",
@@ -8046,7 +8036,7 @@
       "host": "www.modelscope.cn",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-137",
@@ -8056,7 +8046,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-138",
@@ -8066,7 +8056,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-139",
@@ -8074,9 +8064,9 @@
       "title": "可以审计一下  我没审计",
       "url": "https://github.com/Blueemi/opus-5.6-paintings",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-140",
@@ -8084,9 +8074,9 @@
       "title": "GitHub: mattheliu/cyber-dafeiyu",
       "url": "https://github.com/mattheliu/cyber-dafeiyu",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-141",
@@ -8096,7 +8086,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-142",
@@ -8106,7 +8096,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-143",
@@ -8114,9 +8104,9 @@
       "title": "china.html",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-144",
@@ -8124,9 +8114,9 @@
       "title": "the-last-boring-slide (1).html",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-145",
@@ -8134,9 +8124,9 @@
       "title": "After_Human_Speed.html",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-146",
@@ -8146,7 +8136,7 @@
       "host": "ai.meta.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-147",
@@ -8156,7 +8146,7 @@
       "host": "openai.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-148",
@@ -8166,7 +8156,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-149",
@@ -8176,7 +8166,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-150",
@@ -8186,7 +8176,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-151",
@@ -8196,7 +8186,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-152",
@@ -8206,7 +8196,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-153",
@@ -8216,7 +8206,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-154",
@@ -8226,7 +8216,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-155",
@@ -8236,7 +8226,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-156",
@@ -8246,7 +8236,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-157",
@@ -8256,7 +8246,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-158",
@@ -8266,7 +8256,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-159",
@@ -8276,7 +8266,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-160",
@@ -8286,7 +8276,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-161",
@@ -8296,7 +8286,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-162",
@@ -8306,7 +8296,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-163",
@@ -8316,7 +8306,7 @@
       "host": "www.36kr.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-164",
@@ -8326,7 +8316,7 @@
       "host": "www.163.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-165",
@@ -8336,7 +8326,7 @@
       "host": "www.toutiao.com",
       "group": "hust",
       "date": "2026-11-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-166",
@@ -8344,9 +8334,9 @@
       "title": "x.com/AdinaYakup",
       "url": "https://x.com/AdinaYakup",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-167",
@@ -8354,9 +8344,9 @@
       "title": "阿里Token Foundry事业部未来生活实验室多模态理解负责人宋俊已近期离职",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk2NDU4ODA5MQ%3D%3D&mid=2247488047&idx=1&sn=4741a6df8e493427823aa562ef4441ab",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-168",
@@ -8364,9 +8354,9 @@
       "title": "Claude灰度可以直接生成APP到电脑桌面，产品经理的AppStore要消失了",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIyODYwMjY2OQ%3D%3D&mid=2247540076&idx=1&sn=a1993ed51f581b398ca8bb3240b755b7",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-169",
@@ -8374,9 +8364,9 @@
       "title": "独家丨阿里加码北美招聘，Qwen团队今年已吸纳数百名AI人才",
       "url": "https://mp.weixin.qq.com/s/73wHENweL3cyCuZXn8rpXw",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-170",
@@ -8384,9 +8374,9 @@
       "title": "x.com/xanderwow_a/status/2125818692894331126/vi",
       "url": "https://x.com/xanderwow_a/status/2125818692894331126/video/1",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-171",
@@ -8394,9 +8384,9 @@
       "title": "平头哥最新一代芯片量产在即，马云现身为员工加油鼓劲",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5MTM3NTMwNA%3D%3D&mid=2661848720&idx=1&sn=0e772c5f9a6085ffc3f6528b568add7c",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-172",
@@ -8404,9 +8394,9 @@
       "title": "对话蔡家麒：从MIT回国，他想打造一个AI原生的物理实验室",
       "url": "https://mp.weixin.qq.com/s/Up93bvc42K4A-ZqzehD7lQ",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-26",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-173",
@@ -8416,7 +8406,7 @@
       "host": "minsecrus.github.io",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-174",
@@ -8426,7 +8416,7 @@
       "host": "developers.openai.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-175",
@@ -8436,7 +8426,7 @@
       "host": "www.criwits.top",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-176",
@@ -8444,9 +8434,9 @@
       "title": "《梁圣除A害》",
       "url": "https://b23.tv/kHB9XM2",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-177",
@@ -8456,7 +8446,7 @@
       "host": "alignment.anthropic.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-178",
@@ -8466,7 +8456,7 @@
       "host": "alignment.anthropic.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-179",
@@ -8474,9 +8464,9 @@
       "title": "95G 的 PhD-Level 安全训练数据，这么个烫手山芋，竟被光明正大地放到了 HuggingFace 上，英区几个博士开始集体讨伐",
       "url": "https://huggingface.co/datasets/Vyber07/cyber-security",
       "host": "huggingface.co",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-180",
@@ -8486,7 +8476,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-181",
@@ -8496,7 +8486,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-182",
@@ -8506,7 +8496,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-183",
@@ -8516,7 +8506,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-184",
@@ -8526,7 +8516,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-185",
@@ -8536,7 +8526,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-186",
@@ -8546,7 +8536,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-187",
@@ -8556,7 +8546,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-188",
@@ -8566,7 +8556,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-189",
@@ -8576,7 +8566,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-190",
@@ -8586,7 +8576,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-191",
@@ -8596,7 +8586,7 @@
       "host": "news.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-192",
@@ -8606,7 +8596,7 @@
       "host": "news.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-193",
@@ -8616,7 +8606,7 @@
       "host": "segmentfault.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-194",
@@ -8626,7 +8616,7 @@
       "host": "z.ai",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-195",
@@ -8636,7 +8626,7 @@
       "host": "x.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-196",
@@ -8646,7 +8636,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-197",
@@ -8654,9 +8644,9 @@
       "title": "x.com/whitecircle/status/2125274360369815717",
       "url": "https://x.com/whitecircle/status/2125274360369815717",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-198",
@@ -8664,9 +8654,9 @@
       "title": "x.com/leonliuzx/status/2125422087284441490",
       "url": "https://x.com/leonliuzx/status/2125422087284441490",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-199",
@@ -8674,9 +8664,9 @@
       "title": "大的来了！MAGI-2 正式发布！",
       "url": "https://mp.weixin.qq.com/s/AbvXhteTyXPJtPs1iS71uA",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-200",
@@ -8684,9 +8674,9 @@
       "title": "这个X真的搞笑 哈哈",
       "url": "https://x.com/mxllkm/status/2125391276485075055",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-201",
@@ -8694,9 +8684,9 @@
       "title": "用neon水了一篇文章",
       "url": "https://x.com/leonliuzx/status/2125427675208773772",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-202",
@@ -8704,9 +8694,9 @@
       "title": "MAGI-2 让我意识到，大厂并没有那么可怕。",
       "url": "https://mp.weixin.qq.com/s/FnmB81W9T5fnIDp0JERnyw",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-203",
@@ -8714,9 +8704,9 @@
       "title": "全市首部政策解读AI短剧《“霸道”海淀宠上我》来啦——",
       "url": "https://mp.weixin.qq.com/s/sH5cJ-tzaudo1aTXOtA1Vw",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-204",
@@ -8724,9 +8714,9 @@
       "title": "贾跃亭做机器人，教育成了商业化突破口",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzg2ODA0ODkwNA%3D%3D&mid=2247549132&idx=1&sn=abfa7def44cc448085ab55681f97bd64",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-205",
@@ -8734,9 +8724,9 @@
       "title": "国内顶尖AI学院，用“古法教学”",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDQ3MTEyMQ%3D%3D&mid=2653347165&idx=1&sn=0b11df099ca1c4158c6c16072904d88f",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-25",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-206",
@@ -8746,7 +8736,7 @@
       "host": "meshmixer.org",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-207",
@@ -8756,7 +8746,7 @@
       "host": "mirrors.ustc.edu.cn",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-208",
@@ -8764,9 +8754,9 @@
       "title": "Dario大战Altman之2.0究极擂台道具升级版",
       "url": "https://b23.tv/f8IdK5l",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-209",
@@ -8774,9 +8764,9 @@
       "title": "【中字】海外博主揭开Anthropic围剿黄仁勋内幕",
       "url": "https://b23.tv/UoQEiqP",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-210",
@@ -8784,9 +8774,9 @@
       "title": "GitHub: Weihong-Liu/codex-plugin-agy",
       "url": "https://github.com/Weihong-Liu/codex-plugin-agy",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-211",
@@ -8794,9 +8784,9 @@
       "title": "GitHub: ltaoo/wx_channels_download",
       "url": "https://github.com/ltaoo/wx_channels_download",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-212",
@@ -8806,7 +8796,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-213",
@@ -8816,7 +8806,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-214",
@@ -8826,7 +8816,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-215",
@@ -8836,7 +8826,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-216",
@@ -8846,7 +8836,7 @@
       "host": "news.qq.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-217",
@@ -8856,7 +8846,7 @@
       "host": "www.163.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-218",
@@ -8866,7 +8856,7 @@
       "host": "www.163.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-219",
@@ -8876,7 +8866,7 @@
       "host": "www.sohu.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-220",
@@ -8886,7 +8876,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-221",
@@ -8896,7 +8886,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-222",
@@ -8904,9 +8894,9 @@
       "title": "杨立昆深夜痛骂Anthropic掌门人：假装救世主搞垄断，你们是中世纪邪教！",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkwNzU5NTY1NA%3D%3D&mid=2247511071&idx=1&sn=1e7fbee0f068e236ed124ca12d7fd722",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-223",
@@ -8914,9 +8904,9 @@
       "title": "刚刚，Anthropic内部Claude模型独立攻克代数版P/NP问题，全篇Lean机器验证通过",
       "url": "https://mp.weixin.qq.com/s/zKXgq21968rKj_9BlNaLGw",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-224",
@@ -8924,9 +8914,9 @@
       "title": "突发！Claude证出P≠NP代数版，7.3万行Lean过检",
       "url": "https://mp.weixin.qq.com/s/_vQUEh41fErDqzerDqlWhg",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-225",
@@ -8934,9 +8924,9 @@
       "title": "你好呀，我是小豆",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkzMTY2MzMzMQ%3D%3D&mid=2247486998&idx=1&sn=1a3e12f38b2addea99018a78a6e9d712",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-226",
@@ -8944,9 +8934,9 @@
       "title": "x.com/cfenghub/status/2124998427478229143",
       "url": "https://x.com/cfenghub/status/2124998427478229143",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-227",
@@ -8954,9 +8944,9 @@
       "title": "黎曼猜想证明是个天大的笑话",
       "url": "https://mp.weixin.qq.com/s/ci1nrvrkhaewqma1HzBoSw",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-228",
@@ -8964,9 +8954,9 @@
       "title": "搞文化的不能没文化",
       "url": "https://mp.weixin.qq.com/s/RRfp4wK-TYrHDj0GUJ7n3w",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-229",
@@ -8974,9 +8964,9 @@
       "title": "全球金奖！石门学子登上iGEM最高领奖台",
       "url": "https://mp.weixin.qq.com/s/vupyV8Sf4RSC1XkHgSTMDA",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-230",
@@ -8984,9 +8974,9 @@
       "title": "x.com/OpenAI/status/2124922133545714160",
       "url": "https://x.com/OpenAI/status/2124922133545714160",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-231",
@@ -8994,9 +8984,9 @@
       "title": "x.com/theo/status/2125177947376300110",
       "url": "https://x.com/theo/status/2125177947376300110",
       "host": "x.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-232",
@@ -9004,9 +8994,9 @@
       "title": "豆包购物，要来了",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA5MDA0NDA4NA%3D%3D&mid=2651560514&idx=1&sn=77e9da2524c56974420703dbc96c5038",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-233",
@@ -9014,9 +9004,9 @@
       "title": "陈吉宁涉嫌严重违纪违法正接受中央纪委国家监委审查调查",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDI3NjcyNA%3D%3D&mid=2650252509&idx=1&sn=bb1e625205294d67a09a0a49db43b4df",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-234",
@@ -9024,9 +9014,9 @@
       "title": "独家｜OpenAI发布会上的华人研究员王若宸已回国，曾参与多款核心产品研发",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA3NTIyODUzNA%3D%3D&mid=2649809110&idx=1&sn=3e7c1f280e2f5a7acf39c294326488a9",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-24",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-235",
@@ -9036,7 +9026,7 @@
       "host": "www.dontlookup.app",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-236",
@@ -9046,7 +9036,7 @@
       "host": "fgdesigners.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-237",
@@ -9056,7 +9046,7 @@
       "host": "www.superlogical.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-238",
@@ -9064,9 +9054,9 @@
       "title": "打扰大家～借贵群分享一项近期在 Agent Post-Training 方向的新工作[嘿哈]",
       "url": "https://arxiv.org/pdf/2611.26510",
       "host": "arxiv.org",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-23",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-239",
@@ -9074,9 +9064,9 @@
       "title": "打扰大家～借贵群分享一项近期在 Agent Post-Training 方向的新工作[嘿哈]",
       "url": "https://github.com/RUCAIBox/AutoMaster",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-23",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-240",
@@ -9086,7 +9076,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-241",
@@ -9096,7 +9086,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-242",
@@ -9106,7 +9096,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-243",
@@ -9116,7 +9106,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-244",
@@ -9124,9 +9114,9 @@
       "title": "index.html",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-23",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-245",
@@ -9134,9 +9124,9 @@
       "title": "google更换地址.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-23",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-246",
@@ -9146,7 +9136,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-247",
@@ -9156,7 +9146,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-248",
@@ -9166,7 +9156,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-249",
@@ -9176,7 +9166,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-250",
@@ -9186,7 +9176,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-251",
@@ -9196,7 +9186,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-252",
@@ -9206,7 +9196,7 @@
       "host": "www.sohu.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-253",
@@ -9216,7 +9206,7 @@
       "host": "openai.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-254",
@@ -9226,7 +9216,7 @@
       "host": "www.qbitai.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-255",
@@ -9236,7 +9226,7 @@
       "host": "finance.sina.com.cn",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-256",
@@ -9246,7 +9236,7 @@
       "host": "finance.sina.com.cn",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-257",
@@ -9256,7 +9246,7 @@
       "host": "juejin.cn",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-258",
@@ -9266,7 +9256,7 @@
       "host": "mp.weixin.qq.com",
       "group": "hust",
       "date": "2026-11-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-259",
@@ -9274,9 +9264,9 @@
       "title": "刚刚！Claude黎曼猜想证明迎来反转",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg%3D%3D&mid=2247730431&idx=1&sn=85cde3e91a394e395d164f169a1092f6",
       "host": "mp.weixin.qq.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-23",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-260",
@@ -9286,7 +9276,7 @@
       "host": "b23.tv",
       "group": "hust",
       "date": "2026-11-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-261",
@@ -9294,9 +9284,9 @@
       "title": "【文艺复兴！经典ai名歌《梁文锋带带我 》听完美股直接爆炸【AI MV大赛】】",
       "url": "https://www.bilibili.com/video/BV1CVsP6jE4r/",
       "host": "www.bilibili.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-22",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-262",
@@ -9306,7 +9296,7 @@
       "host": "arxiv.org",
       "group": "hust",
       "date": "2026-11-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-263",
@@ -9316,7 +9306,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-11-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-264",
@@ -9326,7 +9316,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-265",
@@ -9336,7 +9326,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-266",
@@ -9346,7 +9336,7 @@
       "host": "developer.amd.com.cn",
       "group": "hust",
       "date": "2026-11-21",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-267",
@@ -9354,9 +9344,9 @@
       "title": "Creator: AI科普站",
       "url": "https://b23.tv/i3VG4Fl",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-21",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-268",
@@ -9366,7 +9356,7 @@
       "host": "math.mit.edu",
       "group": "hust",
       "date": "2026-11-21",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-269",
@@ -9376,7 +9366,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-21",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-270",
@@ -9386,7 +9376,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-21",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-271",
@@ -9394,9 +9384,9 @@
       "title": "大水、大睡与其他大理论——中文生活方式迷因综述.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-21",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-272",
@@ -9406,7 +9396,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-20",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-273",
@@ -9414,9 +9404,9 @@
       "title": "以及和Buckmaster证明无外力NS方程的有限时间爆破",
       "url": "https://github.com/tristanbuckmaster/navier-stokes",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-20",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-274",
@@ -9426,7 +9416,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-20",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-275",
@@ -9436,7 +9426,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-20",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-276",
@@ -9444,9 +9434,9 @@
       "title": "remark.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-20",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-277",
@@ -9454,9 +9444,9 @@
       "title": "Claude小姐献唱《请叫我的名字》昭和渣男之歌【AI MV大赛】",
       "url": "https://b23.tv/4tECg7w",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-19",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-278",
@@ -9466,7 +9456,7 @@
       "host": "arxiv.org",
       "group": "hust",
       "date": "2026-11-19",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-279",
@@ -9476,7 +9466,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-19",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-280",
@@ -9484,9 +9474,9 @@
       "title": "GitHub: kms9/ai-tutor-awesome",
       "url": "https://github.com/kms9/ai-tutor-awesome",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-19",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-281",
@@ -9496,7 +9486,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-19",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-282",
@@ -9504,9 +9494,9 @@
       "title": "进入梵高的世界，用Fable 5.2制作",
       "url": "https://b23.tv/ffPtBCt",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-18",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-283",
@@ -9514,9 +9504,9 @@
       "title": "世界逆转了？！AI需要订阅人类！",
       "url": "https://b23.tv/su45CuA",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-18",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-284",
@@ -9524,9 +9514,9 @@
       "title": "live.bilibili.com/79060",
       "url": "https://live.bilibili.com/79060?live_from=84004&spm_id_from=333.337.search-card.all.click",
       "host": "live.bilibili.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-18",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-285",
@@ -9536,7 +9526,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-18",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-286",
@@ -9546,7 +9536,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-18",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-287",
@@ -9554,9 +9544,9 @@
       "title": "GitHub: LofiSu/deepseek-super-agent",
       "url": "https://github.com/LofiSu/deepseek-super-agent",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-18",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-288",
@@ -9564,9 +9554,9 @@
       "title": "字节跳动2015年BP.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-18",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-289",
@@ -9574,9 +9564,9 @@
       "title": "随机 Vibecoding 挑战",
       "url": "https://www.bilibili.com/video/BV13Rp16kEzQ/",
       "host": "www.bilibili.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-17",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-290",
@@ -9586,7 +9576,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-17",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-291",
@@ -9596,7 +9586,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-17",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-292",
@@ -9606,7 +9596,7 @@
       "host": "www.bilibili.com",
       "group": "hust",
       "date": "2026-11-16",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-293",
@@ -9616,7 +9606,7 @@
       "host": "www.bilibili.com",
       "group": "hust",
       "date": "2026-11-16",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-294",
@@ -9626,7 +9616,7 @@
       "host": "b23.tv",
       "group": "hust",
       "date": "2026-11-16",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-295",
@@ -9636,7 +9626,7 @@
       "host": "minsecrus.github.io",
       "group": "hust",
       "date": "2026-11-16",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-296",
@@ -9644,9 +9634,9 @@
       "title": "育碧联合创始人克劳德坠机离世 飞行员巴兰尼科夫身亡",
       "url": "https://b23.tv/mjkO9iq",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-16",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-297",
@@ -9656,7 +9646,7 @@
       "host": "metr.org",
       "group": "hust",
       "date": "2026-11-16",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-298",
@@ -9666,7 +9656,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-16",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-299",
@@ -9674,9 +9664,9 @@
       "title": "机械臂成功捕获S42，祝贺SpaceX完成星舰第15次飞行！",
       "url": "https://b23.tv/9f1NsQ7",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-15",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-300",
@@ -9684,9 +9674,9 @@
       "title": "天龙八部还是太经典了，谁让你不是宋人",
       "url": "https://b23.tv/7vxGdNg",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-15",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-301",
@@ -9694,9 +9684,9 @@
       "title": "鲸鲸性格测试",
       "url": "https://b23.tv/pxCzXqO",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-14",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-302",
@@ -9704,9 +9694,9 @@
       "title": "GitHub: MasterGodzilla/Effective-Altruism",
       "url": "https://github.com/MasterGodzilla/Effective-Altruism/tree/main",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-14",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-303",
@@ -9716,7 +9706,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-14",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-304",
@@ -9724,9 +9714,9 @@
       "title": "我要被GPT逼疯了！！",
       "url": "https://b23.tv/XU2SSs5",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-12",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-305",
@@ -9734,9 +9724,9 @@
       "title": "⚡EXO《咆哮》中美AI全明星版⚡ 【AI MV大赛】",
       "url": "https://b23.tv/088WtiB",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-12",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-306",
@@ -9744,9 +9734,9 @@
       "title": "把 SGLang 的 22,195 次提交渲染成一座城：一个开源项目的年轮（中英字幕）",
       "url": "https://b23.tv/IyFXUva",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-11",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-307",
@@ -9754,9 +9744,9 @@
       "title": "这个不是之前就有多模态了嘛，怎么到了 5.5 反而变成纯文本了",
       "url": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-Thinking",
       "host": "huggingface.co",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-11",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-308",
@@ -9766,7 +9756,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-11",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-309",
@@ -9774,9 +9764,9 @@
       "title": "anthropic-roadshow-slides-57-仅译文.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-11",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-310",
@@ -9784,9 +9774,9 @@
       "title": "Anthroptic-Roadshow-15.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-11",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-311",
@@ -9794,9 +9784,9 @@
       "title": "Fable5.2 无外部素材手搓FPS游戏",
       "url": "https://b23.tv/F2ZpD0w",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-10",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-312",
@@ -9804,9 +9794,9 @@
       "title": "HuggingFace: spaces/fat-pig/moe-blogpost-zh",
       "url": "https://huggingface.co/spaces/fat-pig/moe-blogpost-zh#s-1",
       "host": "huggingface.co",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-10",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-313",
@@ -9814,9 +9804,9 @@
       "title": "再斗胆做一个分享 😂 感谢大家！",
       "url": "https://github.com/sgl-project/sglang-omni/releases/download/voxt-v2.0.3/Voxt-2.0.3-arm64.dmg",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-10",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-314",
@@ -9824,9 +9814,9 @@
       "title": "再斗胆做一个分享 😂 感谢大家！",
       "url": "https://github.com/sgl-project/sglang-omni/blob/main/Voxt/README.md",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-10",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-315",
@@ -9836,7 +9826,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-10",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-316",
@@ -9844,9 +9834,9 @@
       "title": "几猫国产3A大作_V1.html",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-10",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-317",
@@ -9854,9 +9844,9 @@
       "title": "GitHub: OpenMOSS/MOSS-Live",
       "url": "https://github.com/OpenMOSS/MOSS-Live",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-09",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-318",
@@ -9864,9 +9854,9 @@
       "title": "从原子传球到纠缠纯化——当量子物理计算遇上大模型.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-09",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-319",
@@ -9874,9 +9864,9 @@
       "title": "【梁文峰载人航天】",
       "url": "https://www.bilibili.com/video/BV1h6xd6CEP3/",
       "host": "www.bilibili.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-08",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-320",
@@ -9886,7 +9876,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-11-08",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-321",
@@ -9896,7 +9886,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-11-08",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-322",
@@ -9904,9 +9894,9 @@
       "title": "GitHub: KMnO4-zx/rednote-image-upload",
       "url": "https://github.com/KMnO4-zx/rednote-image-upload",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-08",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-323",
@@ -9916,7 +9906,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-11-08",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-324",
@@ -9926,7 +9916,7 @@
       "host": "aihot.news",
       "group": "hust",
       "date": "2026-11-06",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-325",
@@ -9936,7 +9926,7 @@
       "host": "aihot.news",
       "group": "hust",
       "date": "2026-11-06",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-326",
@@ -9946,7 +9936,7 @@
       "host": "viperoneone.com",
       "group": "hust",
       "date": "2026-11-06",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-327",
@@ -9956,7 +9946,7 @@
       "host": "live.bilibili.com",
       "group": "hust",
       "date": "2026-11-06",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-328",
@@ -9964,9 +9954,9 @@
       "title": "6959篇顶会论文大样本实测：你改论文的所有努力，AI审稿人真的能看见吗？【学术科研】【AI审稿研究】",
       "url": "https://b23.tv/nyAgRoM",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-06",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-329",
@@ -9974,9 +9964,9 @@
       "title": "认真走个神的个人空间",
       "url": "https://b23.tv/1xCjWzT",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-06",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-330",
@@ -9984,9 +9974,9 @@
       "title": "GitHub: 0xCodez/leviathan",
       "url": "https://github.com/0xCodez/leviathan",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-06",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-331",
@@ -9996,7 +9986,7 @@
       "host": "aihot.news",
       "group": "hust",
       "date": "2026-11-05",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-332",
@@ -10006,7 +9996,7 @@
       "host": "aihot.news",
       "group": "hust",
       "date": "2026-11-05",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-333",
@@ -10016,7 +10006,7 @@
       "host": "aihot.news",
       "group": "hust",
       "date": "2026-11-05",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-334",
@@ -10026,7 +10016,7 @@
       "host": "aihot.news",
       "group": "hust",
       "date": "2026-11-05",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-335",
@@ -10036,7 +10026,7 @@
       "host": "arxiv.org",
       "group": "hust",
       "date": "2026-11-05",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-336",
@@ -10044,9 +10034,9 @@
       "title": "HuggingFace: moonshotai/Kimi-K3.1-Pro",
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "host": "huggingface.co",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-05",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-337",
@@ -10054,9 +10044,9 @@
       "title": "HuggingFace: baidu/ERNIE-5.5-Flash-Base",
       "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
       "host": "huggingface.co",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-05",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-338",
@@ -10066,7 +10056,7 @@
       "host": "longcat.chat",
       "group": "hust",
       "date": "2026-11-03",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-339",
@@ -10074,9 +10064,9 @@
       "title": "“RobotBench 交流群”有人要进不",
       "url": "https://arxiv.org/abs/2610.34649",
       "host": "arxiv.org",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-03",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-340",
@@ -10084,9 +10074,9 @@
       "title": "“RobotBench 交流群”有人要进不",
       "url": "https://github.com/AetherLabsAI/RobotAgentBench",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-03",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-341",
@@ -10096,7 +10086,7 @@
       "host": "www.scnet.cn",
       "group": "hust",
       "date": "2026-11-02",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-342",
@@ -10104,9 +10094,9 @@
       "title": "SGLang 0.1｜编码伦理与开源精神",
       "url": "https://b23.tv/s0DdlXC",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-02",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-343",
@@ -10114,9 +10104,9 @@
       "title": "借风水宝地 宣传下我们的新工作CaPtain: A Pipeline for Post-TrainingCode-as-Policy Robot Agents（呜呜今天才挂出来",
       "url": "https://arxiv.org/abs/2610.40799",
       "host": "arxiv.org",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-02",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-344",
@@ -10124,9 +10114,9 @@
       "title": "借风水宝地 宣传下我们的新工作CaPtain: A Pipeline for Post-TrainingCode-as-Policy Robot Agents（呜呜今天才挂出来",
       "url": "https://huggingface.co/papers/2610.40799",
       "host": "huggingface.co",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-02",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-345",
@@ -10136,7 +10126,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-02",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-346",
@@ -10146,7 +10136,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-02",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-347",
@@ -10154,9 +10144,9 @@
       "title": "借风水宝地 宣传下我们的新工作CaPtain: A Pipeline for Post-TrainingCode-as-Policy Robot Agents（呜呜今天才挂出来",
       "url": "https://github.com/waltstephen/CaPtain",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-02",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-348",
@@ -10164,9 +10154,9 @@
       "title": "GitHub: isLinXu/fmux",
       "url": "https://github.com/isLinXu/fmux",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-02",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-349",
@@ -10174,9 +10164,9 @@
       "title": "当各个AI帮你干活时belike",
       "url": "https://b23.tv/N4NpaV0",
       "host": "b23.tv",
-      "group": "external",
+      "group": "hust",
       "date": "2026-11-01",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-350",
@@ -10186,7 +10176,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-11-01",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-351",
@@ -10196,7 +10186,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-31",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-352",
@@ -10206,7 +10196,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-31",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-353",
@@ -10216,7 +10206,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-31",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-354",
@@ -10226,7 +10216,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-31",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-355",
@@ -10236,7 +10226,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-31",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-356",
@@ -10244,9 +10234,9 @@
       "title": "GitHub: deepseek-ai/dsh-superagent-prototype",
       "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-10-31",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-357",
@@ -10254,9 +10244,9 @@
       "title": "借群分享一下我们LobeHub团队近期发布并开源的一项Agent评测工作：Interaction Bench。",
       "url": "https://github.com/eval-sys/ibench",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-10-30",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-358",
@@ -10266,7 +10256,7 @@
       "host": "www.workbuddy.cn",
       "group": "hust",
       "date": "2026-10-29",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-359",
@@ -10274,9 +10264,9 @@
       "title": "【苹果的触屏MacBook Pro来了，你会买么？】",
       "url": "https://www.bilibili.com/video/BV1VqsQ6KEoy/",
       "host": "www.bilibili.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-10-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-360",
@@ -10284,9 +10274,9 @@
       "title": "GitHub: KMnO4-zx/Toccata",
       "url": "https://github.com/KMnO4-zx/Toccata/releases/tag/v0.1.2",
       "host": "github.com",
-      "group": "external",
+      "group": "hust",
       "date": "2026-10-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-361",
@@ -10294,9 +10284,9 @@
       "title": "最后一位候选人_完整漫画.pdf",
       "url": "",
       "host": "群内共享文件",
-      "group": "external",
+      "group": "hust",
       "date": "2026-10-29",
-      "source": "外部群聊匿名归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-362",
@@ -10306,7 +10296,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-363",
@@ -10316,7 +10306,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-10-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-364",
@@ -10326,7 +10316,7 @@
       "host": "群内共享文件",
       "group": "hust",
       "date": "2026-10-27",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-365",
@@ -10336,7 +10326,7 @@
       "host": "hy-nomas.hy.tencent.com",
       "group": "hust",
       "date": "2026-10-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-366",
@@ -10346,7 +10336,7 @@
       "host": "intl.cloud.tencent.com",
       "group": "hust",
       "date": "2026-10-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-367",
@@ -10356,7 +10346,7 @@
       "host": "cloud.tencent.com",
       "group": "hust",
       "date": "2026-10-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-368",
@@ -10366,7 +10356,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-10-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-369",
@@ -10376,7 +10366,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-10-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-370",
@@ -10386,7 +10376,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-10-26",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-371",
@@ -10396,7 +10386,7 @@
       "host": "b23.tv",
       "group": "hust",
       "date": "2026-10-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-372",
@@ -10406,7 +10396,7 @@
       "host": "frontier-cs.org",
       "group": "hust",
       "date": "2026-10-25",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-373",
@@ -10416,7 +10406,7 @@
       "host": "llm2014.github.io",
       "group": "hust",
       "date": "2026-10-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-374",
@@ -10426,7 +10416,7 @@
       "host": "cloud.tencent.com",
       "group": "hust",
       "date": "2026-10-24",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-375",
@@ -10436,7 +10426,7 @@
       "host": "modelscope.cn",
       "group": "hust",
       "date": "2026-10-23",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-376",
@@ -10446,7 +10436,7 @@
       "host": "1in8b.life",
       "group": "hust",
       "date": "2026-10-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-377",
@@ -10456,7 +10446,7 @@
       "host": "arxiv.org",
       "group": "hust",
       "date": "2026-10-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-378",
@@ -10466,7 +10456,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-379",
@@ -10476,7 +10466,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-380",
@@ -10486,7 +10476,7 @@
       "host": "github.com",
       "group": "hust",
       "date": "2026-10-22",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-381",
@@ -10496,7 +10486,7 @@
       "host": "huggingface.co",
       "group": "hust",
       "date": "2026-10-17",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-382",
@@ -10506,7 +10496,7 @@
       "host": "www.workbuddy.cn",
       "group": "hust",
       "date": "2026-10-16",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-383",
@@ -10516,7 +10506,7 @@
       "host": "tokon.tech",
       "group": "hust",
       "date": "2026-10-14",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-384",
@@ -10526,7 +10516,7 @@
       "host": "opc.aliyun.com",
       "group": "hust",
       "date": "2026-10-13",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     },
     {
       "id": "res-385",
@@ -10536,7 +10526,7 @@
       "host": "ws.cloud.tencent.com",
       "group": "hust",
       "date": "2026-10-12",
-      "source": "华科×腾讯云主群归档"
+      "source": "华科×腾讯云群聊归档"
     }
   ]
 }

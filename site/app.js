@@ -271,6 +271,14 @@
 
     const { entries, resources, groups } = state.data;
     const isVault = state.view === "vault";
+    const singleGroup = (groups || []).length <= 1;
+    const facetWrap = container.closest(".facet-group");
+    if (facetWrap) facetWrap.classList.toggle("hidden", singleGroup);
+    if (singleGroup) {
+      state.group = "all";
+      container.innerHTML = "";
+      return;
+    }
 
     const entryCounts = new Map();
     const resCounts = new Map();
@@ -639,10 +647,14 @@
     const layoutSwitch = $("layout-switcher");
     if (layoutSwitch) layoutSwitch.classList.toggle("hidden", state.view !== "archive");
 
+    const singleGroup = (state.data?.groups || []).length <= 1;
+    const hideFilter = isSecondaryView || (state.view === "vault" && singleGroup);
     const filterWrap = $("filter-popover-wrap");
-    if (filterWrap) filterWrap.classList.toggle("hidden", isSecondaryView);
-    if (isSecondaryView) {
+    if (filterWrap) filterWrap.classList.toggle("hidden", hideFilter);
+    if (hideFilter) {
       setFilterPopoverOpen(false);
+    }
+    if (isSecondaryView) {
       setMobileCatMenuOpen(false);
       setSortMenuOpen(false);
     }

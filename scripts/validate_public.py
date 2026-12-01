@@ -48,9 +48,12 @@ BLOCKLIST_LITERALS = [
     "AI4Sci Group",
     "AI4Sci Hub",
     "Frontier Hub",
+    "外部群聊",
+    "外部社群",
     "CG·",
     "RC·",
     "SC·",
+    "EX·",
 ]
 
 TENCENT_BRAND_RE = re.compile(
