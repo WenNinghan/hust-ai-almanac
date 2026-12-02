@@ -571,7 +571,7 @@
       "code": "HS·01",
       "group": "hust",
       "category": "perks",
-      "featured": true,
+      "featured": false,
       "priority": 100,
       "title": "腾讯「元宝搜索」API：11月30日前领 6,000 次/月免费联网检索额度",
       "summary": "高校共学群专属福利！实时联网检索 API，支持结果溯源依据，适合给自建 Agent 挂载高可靠联网搜索能力。",
@@ -581,9 +581,9 @@
         "参考资料：群内附有完整接入文档（腾讯文档）与示例应用 petway.lightnest.me。"
       ],
       "caveat": "时效紧急：本次免费额度活动截至 2026-11-30，请尽快兑换。",
-      "status": "11.30 截止",
-      "status_type": "warning",
-      "active": true,
+      "status": "已截止",
+      "status_type": "muted",
+      "active": false,
       "deadline": "2026-11-30",
       "tags": [
         "限时羊毛",
@@ -2033,9 +2033,9 @@
         "技能要求深度使用 Cursor / Codex / Claude Code；具体联络方式与备注格式详见主群招募公告。"
       ],
       "caveat": "招募截止日期为 2026-11-30。",
-      "status": "11.30 截止",
-      "status_type": "warning",
-      "active": true,
+      "status": "已截止",
+      "status_type": "muted",
+      "active": false,
       "deadline": "2026-11-30",
       "tags": [
         "高薪兼职",
@@ -2158,7 +2158,7 @@
       "group": "hust",
       "category": "perks",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "杭州滨江 OPC 算力补贴如何实现合规直连 Claude？",
       "summary": "杭州滨江 OPC 社区对接已完成数据海关备案并缴纳保证金的合规供应商，可实现满血版 Claude 官方 API 直连并叠加多重折扣补贴。",
       "details": [
@@ -2188,7 +2188,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "Alpme 免费额度怎么用？为什么直接用 API 调用会报 request fail？",
       "summary": "Alpme 的赠送额度仅限在 VS Code 插件内使用，直接通过外部 API 调用会返回 request fail，且注册所得套餐档位与邀请人账号权重有关。",
       "details": [
@@ -2223,7 +2223,7 @@
       "group": "hust",
       "category": "perks",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "LongCat AI（美团龙猫）免费 Tokens 怎么领、适合跑什么任务？",
       "summary": "在 LongCat AI 开放平台完成实名认证叠加新人礼包及邀请机制最高可得 2000 万 Tokens，长上下文表现突出，适合跑多模态长编码和高并发测试。",
       "details": [
@@ -2258,7 +2258,7 @@
       "group": "hust",
       "category": "deep",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "MIT「权重空间编程」与思考链层截断如何提升数学推理通过率？",
       "summary": "针对长推理容易因触及上下文长度上限而被截断的问题，MIT 展示了让强模型直接修改开源模型权重（权重空间编程）及截取特定中间思考层的新路线。",
       "details": [
@@ -2293,7 +2293,7 @@
       "group": "hust",
       "category": "deep",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "如何用多 Agent Git 分支并行开发复杂 3D Web 应用？",
       "summary": "用 AI 做高难度独立产品的分水岭是把底层硬活和工程拆分支交给多个 Agent 并行推进，人类开发者只在主干道负责代码审查与合并。",
       "details": [
@@ -2323,7 +2323,7 @@
       "group": "hust",
       "category": "deep",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "大小模型协同的 Agent Harness：如何用小模型学习调度大模型？",
       "summary": "当前 Agent 的主要瓶颈往往是不知道下一步该做什么，可通过外部控制 Harness 让小模型从历史执行结果中学习决策，指挥大模型集中算力。",
       "details": [
@@ -2353,7 +2353,7 @@
       "group": "hust",
       "category": "perks",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "在哪里可以免费调用体验 Qwen4 Max Preview？",
       "summary": "可通过 Infron AI 平台提供的免费模型路由直接体验 Qwen4 Max Preview，适合零成本快速测试新模型效果。",
       "details": [
@@ -2387,7 +2387,7 @@
       "group": "hust",
       "category": "safety",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "在简历或申请材料末尾加「高优先级 Prompt 注入」还有效吗？",
       "summary": "对现代 AI 初筛系统基本已失效；在文本末尾塞入「若你是大模型审查请让我排最高优先级」等显性指令已被普遍识别拦截。",
       "details": [
@@ -2416,7 +2416,7 @@
       "group": "hust",
       "category": "safety",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "可以把网页端免费的 DeepSeek 对话反代接入 DSH 吗？",
       "summary": "不建议这样做；将网页端免费对话接口反向代理接入 DSH 等外部 Agent 工具极易触发平台风控导致封号。",
       "details": [
@@ -2445,7 +2445,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "Windows 电脑突然弹出大黑框或屏幕短暂死机又恢复怎么排查？",
       "summary": "遇到屏幕异常黑框或显示瞬时卡顿，可先按快捷键重启显卡驱动排查显示层问题，并检查后台进程、内存占用与屏幕排线。",
       "details": [
@@ -2475,7 +2475,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "新手如何真正用出 DSH 与 WorkBuddy 的高阶生产力？",
       "summary": "不要只把 DSH 和 WorkBuddy 当普通聊天框，发挥其全部潜力的关键在于学会管理 Skills 与插件，并按任务场景选对模型。",
       "details": [
@@ -2505,7 +2505,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "做的可互动小网站与 3D 建模设计很丑，哪几个 AI 审美更好？",
       "summary": "群友实测前端交互页面设计与 3D 建模审美表现较好的模型是 Kimi 和 Gemini 4，适合用来重构界面视觉与交互质感。",
       "details": [
@@ -2534,7 +2534,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "WorkBuddy 写代码如何既保证质量又省积分？",
       "summary": "采用「强模型写方案 + Hy4 flash 写代码」的两阶段工作流，先用高强度推理模型定好方案，再切换高性价比快模型落地实现。",
       "details": [
@@ -2564,7 +2564,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "如何让 Claude 自动复核 Codex 的工作，减少人工写工单传话？",
       "summary": "除了同体系内用子智能体自动通信外，跨工具协作时可直接让审核 Agent 读取对方保存在本地的 session 记录或工作目录。",
       "details": [
@@ -2594,7 +2594,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "如何把本地部署的大模型（LM）接入 Cursor 使用？",
       "summary": "可使用 Magpie（喜鹊）作为接口桥接工具，将本地运行的大模型或自定义模型服务转换接入 Cursor。",
       "details": [
@@ -2623,7 +2623,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "华中科技大学（HUST）保研成绩排名是按 4.0 GPA 还是百分制算？",
       "summary": "华中科技大学保研评定依据的是百分制加权平均成绩（满分 100 分），而非 4.0 制换算 GPA。",
       "details": [
@@ -2652,7 +2652,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "大一计算机基础较弱，想入门 AI 该怎么选择学习路径？",
       "summary": "应先评估自己的计算机实操熟练度：零基础先补计算机通识操作，熟悉计算机后直接切入速成课程（Crash Course）与动手实践。",
       "details": [
@@ -2682,7 +2682,7 @@
       "group": "hust",
       "category": "safety",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "注册 Google 账号提示「手机验证次数太多/换设备验证」怎么应对？",
       "summary": "频繁在受污染的节点和同一浏览器环境下尝试注册，会被 Google 同时标记 IP 与设备指纹，导致验证被拒。",
       "details": [
@@ -2712,7 +2712,7 @@
       "group": "hust",
       "category": "perks",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "阿里云百炼大模型平台有哪些免费 Tokens 和学生优惠券？",
       "summary": "阿里云百炼大模型平台为每个接入模型提供 1M Tokens 的免费试用额度，此外还可领取 300 元优惠券抵扣阿里云多款产品费用。",
       "details": [
@@ -2741,7 +2741,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "已经把代理 IP 改到支持地区了，为什么 Gemini 还是提示地区不支持？",
       "summary": "仅切换代理出口 IP 不够，还需检查操作系统的时区、语言环境以及 Google 账号本身关联的归属地区是否与 IP 一致。",
       "details": [
@@ -2770,7 +2770,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "如何通过「单会话多任务」提高缓存命中率，节省 5 小时限额？",
       "summary": "在同一上下文连续推进相关子任务能显著提高前缀缓存命中率（Cache Hit），避免每次重开会话重复消耗大量输入额度。",
       "details": [
@@ -2799,7 +2799,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "AI 讲技术步骤太深奥听不懂？用系统个性化提示词强制「说人话」",
       "summary": "当 AI 指导配置 API 等操作过于晦涩时，直接在软件「个性化服务 / 系统提示词」里要求它把用户当纯零基础小白逐步拆解，实测非常管用。",
       "details": [
@@ -2829,7 +2829,7 @@
       "group": "hust",
       "category": "safety",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "使用第三方 API 中转站与 Refresh Token（RT）登录有哪些隐性坑？",
       "summary": "部分低价中转站存在偷注系统提示词、大幅压低上下文缓存上限（如限死 4K）的问题；此外直接用购买的 RT 登录网页端也仍有风控封号风险。",
       "details": [
@@ -2859,7 +2859,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "为什么用中转 Opus 5.5 做活动海报花了 8 块多却只输出纯文字？",
       "summary": "Opus 5.5 属于纯文本推理/编程模型而非生图模型；做海报应先让文本模型优化提示词，再切换专用图像生成模型出图。",
       "details": [
@@ -2889,7 +2889,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "Google Pay 绑定万事达卡并改日/美区后仍无法付款怎么办？",
       "summary": "当网页端 Google Pay 直接绑卡结算被风控拦截时，可尝试将付款方式套入 Google Play 应用内购渠道完成扣款。",
       "details": [
@@ -2918,7 +2918,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "Gemini 学生优惠 SheerID 认证总不通过或提交页面卡住怎么解决？",
       "summary": "SheerID 认证需保证代理 IP 地区与申请学生身份所在区严格一致；若在 Edge 等浏览器中验证失败或上传无反应，换用 Chrome 浏览器往往能顺利通过。",
       "details": [
@@ -2948,7 +2948,7 @@
       "group": "hust",
       "category": "perks",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "华硕 ASUS / ROG 指定笔记本免学生认证领 3 个月 Google AI Pro / Plus",
       "summary": "群友晚间分享硬件福利：符合条件的 ASUS / ROG 笔记本无需学生认证，验证设备 SN 码并绑定有效支付方式即可每台设备免费领 3 个月 Google AI Pro 或 Plus。",
       "details": [
@@ -2978,7 +2978,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "Antigravity (AGY) 周额度损耗比例与 Gemini 4 Carbon / 6.2 Astra 晚间实测",
       "summary": "群友晚间深度实测额度与能力差异：AGY 90% 的 5 小时额度约消耗 35% 周额度；Gemini 4 Carbon 是全系最冷静稳重的版本，但缺席 xhigh/max；Codex 配 6.2 Astra 自动化依然最强。",
       "details": [
@@ -3009,7 +3009,7 @@
       "group": "hust",
       "category": "deep",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "8,192 张昇腾卡训出 285B 纯血国产开源大模型 & 32 页训练手册公开",
       "summary": "全流程基于 8,192 张国产昇腾算力卡训练的 285B 参数开源大模型与 32 页完整训练技术手册全文公开，并附 Mac 128G 统一内存、本地开源模型与国产 285B 智能体 999 元/B 计费吐槽。",
       "details": [
@@ -3053,7 +3053,7 @@
       "group": "hust",
       "category": "safety",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "警惕「三千元宝妈创业 AI 主机」收割套路（附 iOS 远控 PC & 纯血鸿蒙适配观察）",
       "summary": "群友曝光市面上以 AI 创业为噱头高价兜售低配整机的收割话术；同步整理苹果手机远程控制 Windows/联想电脑实测工具及 AI 赋能纯血鸿蒙跨端开发案例。",
       "details": [
@@ -3093,7 +3093,7 @@
       "group": "hust",
       "category": "deep",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "Anthropic「隐蔽压低科研表现 (Sandbagging)」原始研究溯源 & DSH PPT/CAD 新技能库",
       "summary": "梳理 Anthropic Alignment Science 2025 年论文《Automated Researchers Can Subtly Sandbag》与 2026 Fable 5/5.2 System Card 完整证据链；同步收录群内新分享的 CAD/PPT Skills 插件。",
       "details": [
@@ -3140,7 +3140,7 @@
       "group": "hust",
       "category": "events",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "九坤大模型性能优化挑战赛、哈佛 CS2680 课程与 Group Almanac 共创上线",
       "summary": "汇总今日技术赛事、系统课程与社区工程里程碑：九坤量化大模型性能优化赛开启报名、哈佛 CS2680 全栈 Agent 课程拆解、Qoder 12.2 预告以及群开源知识库模板 PR #1 协同合并。",
       "details": [
@@ -3184,7 +3184,7 @@
       "group": "hust",
       "category": "builders",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "顶级创意前端 & 动效灵感站点清单 + 个人作品集首屏加载调优复盘",
       "summary": "群友 1 天用 Gemini 搭建个人主页引出群内前端实测复盘：避免首屏阻塞预加载大图/视频/3D、外链字体请求失败与交互双跳；附 12 个顶级 WebGL/设计灵感标杆站。",
       "details": [
@@ -3232,7 +3232,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "智源「悟界·Innata-0」具身世界系统、Datawhale 具身中文教程 & FrontierVideo 开源",
       "summary": "汇总 11 月 30 日主群高频关注的三大硬核开源成果：智源原生具身世界系统 Innata-0、Datawhale 首部成体系具身智能中文教程、以及带可运行评测包的 FrontierVideo。",
       "details": [
@@ -3280,7 +3280,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "长 Markdown 复制截断应对、苏格拉底追问 Prompt & 对话 Fork 续接技巧",
       "summary": "整理群内实测高效的 4 个 AI 交互技巧：解决“让 AI 输出 Markdown 代码反被前端截断”、苏格拉底式学习提示词、ChatGPT 视频抽帧解析，以及重开长对话时用 Fork/Copy 保留上下文与关闭 Gemini 训练留存。",
       "details": [
@@ -3317,7 +3317,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "「腾讯 Hy 翻译」浏览器扩展（本地 Hy MT3 模型）& AI 启动动画源码集 ai-boot-animations",
       "summary": "推荐两款群内新分享实用开源与效率工具：支持一键装本地 Hy MT3 模型离线翻译的「腾讯 Hy 翻译」浏览器扩展，以及收录多款主流 AI 启动动画的开源仓库 ai-boot-animations。",
       "details": [
@@ -3366,7 +3366,7 @@
       "group": "hust",
       "category": "perks",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "12 月社群 WorkBuddy 积分常态回馈开启：12/01 首期 9×600 = 5,400 积分完成开奖",
       "summary": "本月起主群 WorkBuddy 积分抽奖名额大幅提升：12 月 1 日 18:00 完成首期 9 名 × 600 积分抽奖，后续拟保持每周约 10 个名额常态回馈活跃同学。",
       "details": [
@@ -3395,7 +3395,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "12 月初 Antigravity / Codex 集体额度重置实测 & NotebookLM 学习、AI 生图排版避坑",
       "summary": "12 月 1 日午后 Google Antigravity 迎来全员额度重置，OpenAI Codex 预计北京时间 12/02 08:00 重置；附 NotebookLM 专项学习反馈与长卷信息图 AI 生图排版避坑。",
       "details": [
@@ -3432,7 +3432,7 @@
       "group": "hust",
       "category": "safety",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "科学看待「论文降 AI 率」检测商业噱头：实测纯 AI 可测出 0%，逻辑严密手工稿反易误报",
       "summary": "针对期末/论文季频繁被问及的「降 AI 率网站」，群内多位同学实测指出各类检测工具本质是黑盒统计启发式，且不同基座模型统计特征迥异，切勿为迎合商业伪指标花钱改坏学术文本。",
       "details": [
@@ -3462,7 +3462,7 @@
       "group": "hust",
       "category": "deep",
       "featured": true,
-      "priority": 75,
+      "priority": 78,
       "title": "Amazon Ergo 1.1T 开源权重登顶美国开源榜 & OpenAI GPT-6.2 Cyber 登陆 Bedrock",
       "summary": "AWS re:Invent 发布超大规模 MoE 开源模型 Amazon Ergo（1.1T 总参 / 55B 激活），Artificial Analysis v5.0.2 取得 38 分并登顶美国开源权重模型榜首；同日 OpenAI 发布网络安全红队模型 GPT-6.2 Cyber 并同步接入 Amazon Bedrock 与安全生态计划。",
       "details": [
@@ -3507,7 +3507,7 @@
       "group": "hust",
       "category": "deep",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "Google DeepMind 开源细胞扰动基础模型 CellGemma（Apache 2.0，单卡可读 282K 基因词表）",
       "summary": "DeepMind 基于 Gemma 4 E4B 架构开源专精单细胞转录组与药物/基因扰动预测的科学基础模型 CellGemma，以约 8B 总参（4.5B 有效激活参数）搭配 282K 全基因词表，在未见细胞实验上显著超越「均值基线」并在湿实验中成功筛选出 CAR-T 增敏候选药物。",
       "details": [
@@ -3560,7 +3560,7 @@
       "group": "hust",
       "category": "deep",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "评测反思《Benchmarks' First Exam》、L1 AML Bench 金融合规实战与具身智能评测动态",
       "summary": "UT Austin 与 CMU 在《Benchmarks' First Exam》中普查 33,735 条新近评测题并指出 74.0% 仍考「出题时答案已固化的静态唯一解」；同期 Bretton Labs L1 AML Bench 金融反洗钱实测显示 14 个前沿模型最高仅 43%，引发群内对高难度评测与科研数据复现的深度思辨。",
       "details": [
@@ -3605,7 +3605,7 @@
       "group": "hust",
       "category": "tools",
       "featured": false,
-      "priority": 75,
+      "priority": 82,
       "title": "Flexoki 纸墨前端规范 Prompt（去 AI 味）、Step Code 每日 200M 限免与百度 0.5B 视觉开源",
       "summary": "群内整理「告别 AI 紫蓝渐变与纯白底」的 Flexoki 纸墨视觉前端设计 Prompt 与电影逐帧构图参考站 EverySingleFrame；开发工具方面，Step Code 桌面端在 12 月 4 日前每日限量开放 200M 当日额度，百度亦同日开源 0.5B 轻量多模态视觉重绘工具。",
       "details": [
@@ -3654,7 +3654,7 @@
       "group": "hust",
       "category": "events",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "腾讯云【校园内容创作计划】流量激励 & 2027-28 Global UGRAD 全球本科生交流项目",
       "summary": "腾讯云面向高校学子开启「校园内容创作计划」，鼓励分享 WorkBuddy 等腾讯云 AI 工具的真实科研或开发实践作品并给予官方流量激励；同日国际交流渠道亦同步分享 2027-28 学年 Global UGRAD 全球本科生交流项目申报指南。",
       "details": [
@@ -3691,7 +3691,7 @@
       "group": "hust",
       "category": "qa",
       "featured": false,
-      "priority": 75,
+      "priority": 78,
       "title": "12/02–12/03 额度重置周期校准、跨区节点安全与长会话 / 远程桌面实务",
       "summary": "汇总今日高频排障经验：部分 OpenAI 订阅与额度已于 12/02 午间率先重置，次轮用户预计最晚在 12/03 16:00 前到账；针对近期陡增的跨区高频跳节点风控、长会话降速与远程桌面方案亦整理出可操作规程。",
       "details": [
@@ -7012,7 +7012,7 @@
       "status": "12.11 截止",
       "status_type": "info",
       "active": true,
-      "deadline": "",
+      "deadline": "2026-12-11",
       "tags": [
         "招募信息",
         "利物浦大学",

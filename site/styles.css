@@ -530,12 +530,54 @@ textarea {
 
 .workspace-bar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 16px;
+}
+
+.freshness-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.freshness-pill:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.freshness-pill.active {
+  background: var(--surface-active);
+  border-color: color-mix(in srgb, var(--accent-emerald) 38%, var(--border));
+  color: var(--accent-emerald);
+}
+
+.freshness-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  flex-shrink: 0;
+}
+
+.freshness-sep {
+  opacity: 0.45;
 }
 
 .mobile-cat-wrap {
@@ -677,6 +719,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
 }
 
 .layout-switch {
@@ -894,6 +937,29 @@ textarea {
   font-variant-numeric: tabular-nums;
   color: var(--text-faint);
   white-space: nowrap;
+}
+
+.card-date-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.fresh-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-emerald) 14%, transparent);
+  color: var(--accent-emerald);
+}
+
+.fresh-tag.is-recent {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 /* ======================== TABLES (HAIRLINE ONLY) ======================== */
@@ -1740,6 +1806,10 @@ textarea {
 
   .mobile-cat-wrap {
     display: block;
+  }
+
+  .freshness-pill {
+    display: none;
   }
 
   .workspace-meta {

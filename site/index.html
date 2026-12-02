@@ -145,6 +145,13 @@
           <div class="mobile-cat-menu hidden" id="mobile-cat-menu" role="menu" aria-label="分类菜单"></div>
         </div>
 
+        <button
+          type="button"
+          class="freshness-pill hidden"
+          id="freshness-pill"
+          title="点击切换最新日期排序 / 默认综合排序"
+        ></button>
+
         <div class="workspace-meta" id="workspace-meta">
           <div class="layout-switch" id="layout-switcher" role="group" aria-label="切换视图形态">
             <button type="button" class="layout-btn active" data-layout="gallery" title="画廊视图" aria-label="画廊视图" aria-pressed="true">
@@ -237,7 +244,7 @@
             </button>
 
             <div class="sort-menu hidden" id="sort-menu" role="menu" aria-label="排序方式">
-              <button type="button" class="more-menu-item active" data-sort="priority" role="menuitem"><span>默认</span></button>
+              <button type="button" class="more-menu-item active" data-sort="priority" role="menuitem" title="默认综合排序（近 3 日内容自动加权）"><span>默认</span></button>
               <button type="button" class="more-menu-item" data-sort="newest" role="menuitem"><span>最新</span></button>
               <button type="button" class="more-menu-item" data-sort="oldest" role="menuitem"><span>最早</span></button>
             </div>

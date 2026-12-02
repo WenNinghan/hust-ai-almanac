@@ -72,6 +72,7 @@
     tags: new Set(),
     limit: GALLERY_PAGE_SIZE,
     bookmarks: loadBookmarks(),
+    latestDate: "",
     selectedPulseIdx: 0,
     pulsePts: [],
     drawerOrder: [],
@@ -247,8 +248,51 @@
     }
   }
 
+  function parseIsoDateUtc(str) {
+    if (typeof str !== "string") return NaN;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
+    if (!m) return NaN;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  }
+
+  function daysSince(refDate, targetDate) {
+    const refMs = parseIsoDateUtc(refDate);
+    const tgtMs = parseIsoDateUtc(targetDate);
+    if (Number.isNaN(refMs) || Number.isNaN(tgtMs)) return Infinity;
+    return Math.round((refMs - tgtMs) / 86400000);
+  }
+
+  function isEntryExpired(entry) {
+    return Boolean(
+      entry?.deadline &&
+        /^\d{4}-\d{2}-\d{2}$/.test(entry.deadline) &&
+        state.latestDate &&
+        entry.deadline < state.latestDate
+    );
+  }
+
+  function getRecencyBoost(entry) {
+    const age = daysSince(state.latestDate, entry?.date);
+    if (age <= 0) return 38;
+    if (age === 1) return 28;
+    if (age === 2) return 16;
+    if (age === 3) return 8;
+    return 0;
+  }
+
+  function getEffectiveScore(entry) {
+    return (Number(entry?.priority) || 75) + (entry?.featured ? 18 : 0) + getRecencyBoost(entry);
+  }
+
+  function freshTagHtml(dateStr) {
+    const age = daysSince(state.latestDate, dateStr);
+    if (age <= 0) return `<span class="fresh-tag">今日</span>`;
+    if (age === 1) return `<span class="fresh-tag is-recent">近期</span>`;
+    return "";
+  }
+
   function hydrateMeta() {
-    const { meta, resources, daily_series } = state.data;
+    const { meta, daily_series, entries } = state.data;
     if (meta?.title) {
       document.title = meta.title;
       const shortTitle = String(meta.title).split("·")[0].trim() || meta.title;
@@ -256,6 +300,19 @@
     }
 
     const series = daily_series || [];
+    let maxDate = "";
+    for (const d of series) {
+      if (typeof d?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date > maxDate) {
+        maxDate = d.date;
+      }
+    }
+    for (const e of entries || []) {
+      if (typeof e?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.date > maxDate) {
+        maxDate = e.date;
+      }
+    }
+    state.latestDate = maxDate;
+
     const peakDay = series.reduce(
       (best, d, i) => (!best || d.member_messages > best.val ? { idx: i, val: d.member_messages } : best),
       null
@@ -546,7 +603,7 @@
   function getEntriesByBase(includeCatAndTag = true) {
     return (state.data?.entries || []).filter((e) => {
       if (state.group !== "all" && e.group !== state.group) return false;
-      if (state.scope === "active" && !e.active) return false;
+      if (state.scope === "active" && (!e.active || isEntryExpired(e))) return false;
       if (state.scope === "saved" && !state.bookmarks.has(e.id)) return false;
       if (includeCatAndTag) {
         if (state.category !== "all" && e.category !== state.category) return false;
@@ -564,11 +621,11 @@
       arr.sort((a, b) => (a.date || "").localeCompare(b.date || "") || (b.priority || 0) - (a.priority || 0));
     } else {
       arr.sort((a, b) => {
-        const featDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-        if (featDiff !== 0) return featDiff;
-        const priDiff = (b.priority || 0) - (a.priority || 0);
-        if (priDiff !== 0) return priDiff;
-        return (b.date || "").localeCompare(a.date || "");
+        const scoreDiff = getEffectiveScore(b) - getEffectiveScore(a);
+        if (scoreDiff !== 0) return scoreDiff;
+        const dateDiff = (b.date || "").localeCompare(a.date || "");
+        if (dateDiff !== 0) return dateDiff;
+        return (b.priority || 0) - (a.priority || 0);
       });
     }
     return arr;
@@ -675,9 +732,42 @@
     updateSavedBadge();
   }
 
+  function renderFreshnessPill() {
+    const pill = $("freshness-pill");
+    if (!pill) return;
+
+    if (state.view !== "archive" || !state.latestDate) {
+      pill.classList.add("hidden");
+      return;
+    }
+
+    const activeEntries = (state.data?.entries || []).filter((e) => e.active && !isEntryExpired(e));
+    let todayCount = 0;
+    let recentCount = 0;
+    for (const e of activeEntries) {
+      const age = daysSince(state.latestDate, e.date);
+      if (age <= 0) todayCount += 1;
+      if (age <= 2) recentCount += 1;
+    }
+
+    const mmdd = state.latestDate.slice(5);
+    const suffix =
+      todayCount > 0
+        ? `<span class="freshness-sep">·</span><span>今日 +${todayCount}</span>`
+        : recentCount > 0
+          ? `<span class="freshness-sep">·</span><span>近 3 日 +${recentCount}</span>`
+          : "";
+
+    pill.innerHTML = `<span class="freshness-dot" aria-hidden="true"></span><span>更新至 ${escHtml(mmdd)}</span>${suffix}`;
+    pill.classList.toggle("active", state.sort === "newest");
+    pill.setAttribute("aria-pressed", String(state.sort === "newest"));
+    pill.classList.remove("hidden");
+  }
+
   function renderWorkspace() {
     if (!state.data) return;
     syncViewAndScopeUI();
+    renderFreshnessPill();
 
     const feed = $("archive-feed");
     const emptyEl = $("empty-state");
@@ -809,7 +899,7 @@
 
             <div class="card-actions">
               <div class="card-action-icons">${linksHtml}</div>
-              <span class="card-date">${escHtml(e.date || "")}</span>
+              <span class="card-date-wrap">${freshTagHtml(e.date)}<span class="card-date">${escHtml(e.date || "")}</span></span>
             </div>
           </article>
         `;
@@ -850,7 +940,7 @@
                       <span class="almanac-sub">${escHtml(e.summary)}</span>
                     </td>
                     <td>${statusInlineHtml(e.status || "参考", e.status_type)}</td>
-                    <td><span class="mono almanac-date">${escHtml(e.date || "")}</span></td>
+                    <td><span class="card-date-wrap">${freshTagHtml(e.date)}<span class="mono almanac-date">${escHtml(e.date || "")}</span></span></td>
                     <td>
                       <div class="almanac-actions">
                         <button type="button" class="icon-btn ${isSaved ? "saved" : ""}" data-bookmark-id="${escHtml(e.id)}" title="收藏" aria-label="收藏">
@@ -1788,6 +1878,13 @@
         setSortMenuOpen(false);
         renderWorkspace();
       });
+    });
+
+    $("freshness-pill")?.addEventListener("click", () => {
+      state.sort = state.sort === "newest" ? "priority" : "newest";
+      resetPageLimit();
+      renderWorkspace();
+      showToast(state.sort === "newest" ? "已按最新日期排序" : "已恢复默认综合排序（近 3 日加权）");
     });
 
     $("load-more-btn")?.addEventListener("click", () => {
