@@ -57,6 +57,13 @@
     file: { label: "文件", status: "muted" },
   };
 
+  const FILE_EXT_FILTERS = [
+    { id: "all", name: "全部群文件", icon: VAULT_ICONS.all },
+    { id: "pdf", name: "PDF 文档", icon: VAULT_ICONS.paper },
+    { id: "html", name: "HTML 交互作品", icon: CAT_ICONS.builders },
+    { id: "text", name: "Markdown / 文本", icon: VAULT_ICONS.article },
+  ];
+
   const state = {
     data: null,
     groupMap: new Map(),
@@ -69,6 +76,7 @@
     sort: "priority",
     category: "all",
     vaultType: "all",
+    fileExt: "all",
     tags: new Set(),
     limit: GALLERY_PAGE_SIZE,
     bookmarks: loadBookmarks(),
@@ -119,7 +127,28 @@
     if (!raw || typeof raw !== "string") return "";
     const trimmed = raw.trim();
     if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^files\/[a-f0-9]{12}\.(pdf|html|htm|md|txt|png|jpg|jpeg|webp|svg)$/i.test(trimmed)) {
+      return trimmed;
+    }
     return "";
+  }
+
+  function isReadableFile(r) {
+    return Boolean(r && r.type === "file" && /^files\//i.test(safeUrl(r.url)));
+  }
+
+  function formatBytes(bytes) {
+    const n = Number(bytes || 0);
+    if (!n) return "";
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function getFileReadKey(r) {
+    const u = safeUrl(r?.url);
+    const m = /^files\/([a-f0-9]{12})\./i.exec(u);
+    return m ? m[1] : String(r?.id || "");
   }
 
   function formatNum(n) {
@@ -136,6 +165,7 @@
       el.classList.add("hidden");
     }, 2200);
   }
+  window.__almanacToast = showToast;
 
   function triggerCopyMicro(el, labelHtml = ICONS.check) {
     if (!el) return;
@@ -382,11 +412,11 @@
   }
 
   function updateFilterPopoverMeta() {
-    const isVault = state.view === "vault";
+    const isResView = state.view === "vault" || state.view === "files";
     const count =
       (state.group !== "all" ? 1 : 0) +
-      (!isVault && state.scope !== "active" ? 1 : 0) +
-      (!isVault ? state.tags.size : 0);
+      (!isResView && state.scope !== "active" ? 1 : 0) +
+      (!isResView ? state.tags.size : 0);
 
     const groupWrap = $("filter-trigger-group");
     const badge = $("filter-active-badge");
@@ -469,13 +499,15 @@
       .join("");
   }
 
-  function bindFacetMenuClicks(root, isVault, closeMobile) {
+  function bindFacetMenuClicks(root, mode, closeMobile) {
     if (!root) return;
     root.querySelectorAll("[data-facet-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const chosen = btn.dataset.facetId || "all";
-        if (isVault) {
+        if (mode === "vault" || mode === true) {
           state.vaultType = chosen;
+        } else if (mode === "files") {
+          state.fileExt = chosen;
         } else {
           state.category = chosen;
           state.tags.clear();
@@ -499,15 +531,47 @@
   function renderCategoryBar() {
     const bar = $("category-bar");
     const vBar = $("vault-type-bar");
+    const fBar = $("file-ext-bar");
     const mobileMenu = $("mobile-cat-menu");
     const tagBar = $("tag-filter-bar");
     const scopeGroup = $("scope-group");
     const isVault = state.view === "vault";
+    const isFiles = state.view === "files";
+    const isResView = isVault || isFiles;
 
-    if (bar) bar.classList.toggle("hidden", isVault);
-    if (tagBar) tagBar.classList.toggle("hidden", isVault);
-    if (scopeGroup) scopeGroup.classList.toggle("hidden", isVault);
+    if (bar) bar.classList.toggle("hidden", isResView);
+    if (tagBar) tagBar.classList.toggle("hidden", isResView);
+    if (scopeGroup) scopeGroup.classList.toggle("hidden", isResView);
     if (vBar) vBar.classList.toggle("hidden", !isVault);
+    if (fBar) fBar.classList.toggle("hidden", !isFiles);
+
+    if (isFiles) {
+      const baseFiles = getFilteredFiles(false);
+      const counts = new Map();
+      baseFiles.forEach((r) => {
+        const fe = (r.file_ext || "").toLowerCase();
+        const key = fe === "pdf" ? "pdf" : fe === "html" ? "html" : "text";
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      const items = FILE_EXT_FILTERS.map((ft) => ({
+        id: ft.id,
+        name: ft.name,
+        icon: ft.icon,
+        count: ft.id === "all" ? baseFiles.length : counts.get(ft.id) || 0,
+        active: state.fileExt === ft.id,
+      }));
+      const html = renderFacetMenuItems(items);
+      if (fBar) {
+        fBar.innerHTML = html;
+        bindFacetMenuClicks(fBar, "files", false);
+      }
+      if (mobileMenu) {
+        mobileMenu.innerHTML = html;
+        bindFacetMenuClicks(mobileMenu, "files", true);
+      }
+      syncMobileCatTrigger(items);
+      return;
+    }
 
     if (isVault) {
       const baseRes = getFilteredResources(false);
@@ -524,11 +588,11 @@
       const html = renderFacetMenuItems(items);
       if (vBar) {
         vBar.innerHTML = html;
-        bindFacetMenuClicks(vBar, true, false);
+        bindFacetMenuClicks(vBar, "vault", false);
       }
       if (mobileMenu) {
         mobileMenu.innerHTML = html;
-        bindFacetMenuClicks(mobileMenu, true, true);
+        bindFacetMenuClicks(mobileMenu, "vault", true);
       }
       syncMobileCatTrigger(items);
       return;
@@ -646,12 +710,33 @@
     return arr;
   }
 
+  function getFilteredFiles(includeExt = true) {
+    const arr = (state.data?.resources || []).filter((r) => {
+      if (!isReadableFile(r)) return false;
+      if (state.group !== "all" && r.group !== state.group) return false;
+      if (includeExt && state.fileExt !== "all") {
+        const fe = (r.file_ext || "").toLowerCase();
+        if (state.fileExt === "pdf" && fe !== "pdf") return false;
+        if (state.fileExt === "html" && fe !== "html") return false;
+        if (state.fileExt === "text" && fe !== "md" && fe !== "txt" && fe !== "image") return false;
+      }
+      return true;
+    });
+
+    if (state.sort === "oldest") {
+      arr.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    } else {
+      arr.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (a.title || "").localeCompare(b.title || ""));
+    }
+    return arr;
+  }
+
   function getFilteredMatrixRows() {
     return state.data?.tool_matrix || [];
   }
 
   function resetPageLimit() {
-    if (state.view === "vault") state.limit = VAULT_PAGE_SIZE;
+    if (state.view === "vault" || state.view === "files") state.limit = VAULT_PAGE_SIZE;
     else if (state.layout === "almanac") state.limit = ALMANAC_PAGE_SIZE;
     else state.limit = GALLERY_PAGE_SIZE;
   }
@@ -705,7 +790,8 @@
     if (layoutSwitch) layoutSwitch.classList.toggle("hidden", state.view !== "archive");
 
     const singleGroup = (state.data?.groups || []).length <= 1;
-    const hideFilter = isSecondaryView || (state.view === "vault" && singleGroup);
+    const isResView = state.view === "vault" || state.view === "files";
+    const hideFilter = isSecondaryView || (isResView && singleGroup);
     const filterWrap = $("filter-popover-wrap");
     if (filterWrap) filterWrap.classList.toggle("hidden", hideFilter);
     if (hideFilter) {
@@ -800,8 +886,8 @@
     renderGroupRibbon();
     renderCategoryBar();
 
-    if (state.view === "vault") {
-      const list = getFilteredResources(true);
+    if (state.view === "vault" || state.view === "files") {
+      const list = state.view === "files" ? getFilteredFiles(true) : getFilteredResources(true);
 
       if (!list.length) {
         feed.innerHTML = "";
@@ -812,7 +898,7 @@
 
       if (emptyEl) emptyEl.classList.add("hidden");
       const visible = list.slice(0, state.limit);
-      renderVaultView(feed, visible);
+      renderVaultView(feed, visible, list);
 
       if (loadWrap && loadBtn) {
         const remaining = list.length - visible.length;
@@ -963,34 +1049,71 @@
     bindFeedCardEvents(container);
   }
 
-  function renderVaultView(container, list) {
+  function renderVaultView(container, list, fullList = list) {
+    const readablePool = fullList.filter(isReadableFile);
+    const byId = new Map(list.map((r) => [r.id, r]));
+
     container.innerHTML = `<div class="vault-grid">${list
       .map((r) => {
+        const readable = isReadableFile(r);
         const vm = VAULT_META[r.type] || { label: r.type, status: "muted" };
         const icon = VAULT_ICONS[r.type] || VAULT_ICONS.file;
         const href = safeUrl(r.url);
-        const copyVal = href || r.title;
-        const linkPart = href
-          ? `<a class="inline-ext-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer" title="打开链接">${escHtml(r.host || "打开")}${ICONS.arrowUpRight}</a>`
-          : `<span class="vault-host-plain">${escHtml(r.host || "群文件")}</span>`;
+        const ext = (r.file_ext || "").toLowerCase();
+        const metaStats = [];
+        if (r.pages) metaStats.push(`${r.pages} 页`);
+        const szStr = formatBytes(r.file_size);
+        if (szStr) metaStats.push(szStr);
+
+        let leftBadgeHtml = `<span class="vault-type-badge status-${vm.status}" title="${escHtml(vm.label)}" aria-label="${escHtml(vm.label)}">${icon}</span>`;
+        if (readable && ext) {
+          leftBadgeHtml = `<span class="file-ext-chip mono" data-ext="${escHtml(ext)}">${escHtml(ext.toUpperCase())}</span>${
+            metaStats.length ? `<span class="file-meta-pill mono">${escHtml(metaStats.join(" · "))}</span>` : ""
+          }`;
+        }
+
+        const copyVal = readable
+          ? `${window.location.origin}${window.location.pathname}#read=${encodeURIComponent(getFileReadKey(r))}`
+          : href || r.title;
+
+        const footerLeft = readable
+          ? `<button type="button" class="vault-read-btn" data-read-id="${escHtml(r.id)}">
+              <span>${ext === "html" ? "交互运行" : "在线阅读"}</span>
+              ${ICONS.arrowRight}
+            </button>`
+          : href
+            ? `<a class="inline-ext-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer" title="打开链接">${escHtml(r.host || "打开")}${ICONS.arrowUpRight}</a>`
+            : `<span class="vault-host-plain">${escHtml(r.host || "群文件")}</span>`;
+
+        const footerActions = readable
+          ? `<div class="vault-actions-row">
+              <a class="icon-btn" href="${escHtml(href)}" download="${escHtml(r.filename || r.title)}" title="下载原文件" aria-label="下载文件" onclick="event.stopPropagation()">
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M10 3.5V12.5M6.6 9.3L10 12.8L13.4 9.3M4.5 15.8H15.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <button type="button" class="icon-btn" data-copy-raw="${escHtml(copyVal)}" title="复制阅读直链" aria-label="复制阅读直链">
+                ${ICONS.copy}
+              </button>
+            </div>`
+          : `<button type="button" class="icon-btn" data-copy-raw="${escHtml(copyVal)}" title="${href ? "复制链接" : "复制名称"}" aria-label="复制">
+              ${ICONS.copy}
+            </button>`;
+
         return `
-          <article class="vault-card">
+          <article class="vault-card ${readable ? "is-readable" : ""}" ${readable ? `data-read-card="${escHtml(r.id)}" tabindex="0"` : ""}>
             <div class="vault-body">
               <div class="vault-top">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="vault-type-badge status-${vm.status}" title="${escHtml(vm.label)}" aria-label="${escHtml(vm.label)}">${icon}</span>
-                  ${groupInlineHtml(r.group)}
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  ${leftBadgeHtml}
                 </div>
                 <span class="card-date">${escHtml(r.date || "")}</span>
               </div>
               <h3 class="vault-title">${escHtml(r.title)}</h3>
+              ${readable && r.excerpt ? `<p class="vault-excerpt">${escHtml(r.excerpt)}</p>` : ""}
             </div>
 
             <div class="vault-footer">
-              ${linkPart}
-              <button type="button" class="icon-btn" data-copy-raw="${escHtml(copyVal)}" title="${href ? "复制链接" : "复制名称"}" aria-label="复制">
-                ${ICONS.copy}
-              </button>
+              ${footerLeft}
+              ${footerActions}
             </div>
           </article>
         `;
@@ -1001,6 +1124,33 @@
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         copyText(btn.dataset.copyRaw || "", btn);
+      });
+    });
+
+    const openFile = (id) => {
+      const target = byId.get(id);
+      if (target && window.AlmanacReader) {
+        window.AlmanacReader.open(target, readablePool);
+      }
+    };
+
+    container.querySelectorAll("[data-read-id]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openFile(btn.dataset.readId);
+      });
+    });
+
+    container.querySelectorAll("[data-read-card]").forEach((card) => {
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("a, button")) return;
+        openFile(card.dataset.readCard);
+      });
+      card.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openFile(card.dataset.readCard);
+        }
       });
     });
   }
@@ -1646,12 +1796,13 @@
     pushPaletteColumn("资源", matchedResources, "resource", (r) => {
       const vm = VAULT_META[r.type] || { label: r.type, status: "muted" };
       const icon = VAULT_ICONS[r.type] || VAULT_ICONS.file;
+      const readable = isReadableFile(r);
       return `
         <div class="pal-item-main">
           <div class="pal-item-title" style="display:flex;align-items:center;gap:6px;"><span class="status-${vm.status}" style="display:inline-flex;flex-shrink:0;">${icon}</span><span style="overflow:hidden;text-overflow:ellipsis;">${escHtml(r.title)}</span></div>
           <div class="pal-item-sub">${escHtml(r.host || "群文件")} · ${escHtml(r.date || "")}</div>
         </div>
-        <span style="color:var(--text-faint);display:inline-flex;flex-shrink:0;">${safeUrl(r.url) ? ICONS.arrowUpRight : ICONS.copy}</span>
+        <span style="color:var(--text-faint);display:inline-flex;flex-shrink:0;">${readable ? ICONS.arrowRight : safeUrl(r.url) ? ICONS.arrowUpRight : ICONS.copy}</span>
       `;
     });
 
@@ -1764,6 +1915,9 @@
           });
         }, 3200);
       }
+    } else if (isReadableFile(target.item) && window.AlmanacReader) {
+      const pool = (state.data?.resources || []).filter(isReadableFile);
+      window.AlmanacReader.open(target.item, pool);
     } else {
       const href = safeUrl(target.item.url);
       if (href) {
@@ -1888,7 +2042,7 @@
     });
 
     $("load-more-btn")?.addEventListener("click", () => {
-      const step = state.view === "vault" ? VAULT_PAGE_SIZE : state.layout === "almanac" ? ALMANAC_PAGE_SIZE : GALLERY_PAGE_SIZE;
+      const step = state.view === "vault" || state.view === "files" ? VAULT_PAGE_SIZE : state.layout === "almanac" ? ALMANAC_PAGE_SIZE : GALLERY_PAGE_SIZE;
       state.limit += step;
       renderWorkspace();
     });
@@ -1897,6 +2051,7 @@
       state.group = "all";
       state.category = "all";
       state.vaultType = "all";
+      state.fileExt = "all";
       state.tags.clear();
       state.scope = "all";
       resetPageLimit();
@@ -1975,6 +2130,7 @@
       }
 
       if (ev.key === "Escape") {
+        if (window.AlmanacReader?.isOpen?.()) return;
         setFilterPopoverOpen(false);
         setMoreMenuOpen(false);
         setMobileCatMenuOpen(false);
@@ -2005,6 +2161,19 @@
 
       hydrateMeta();
       renderWorkspace();
+
+      const readMatch = /^#read=(.+)$/i.exec(window.location.hash || "");
+      if (readMatch && window.AlmanacReader) {
+        const rk = decodeURIComponent(readMatch[1]);
+        const pool = (data.resources || []).filter(isReadableFile);
+        const found = pool.find((r) => r.id === rk || getFileReadKey(r) === rk);
+        if (found) {
+          state.view = "files";
+          resetPageLimit();
+          renderWorkspace();
+          window.AlmanacReader.open(found, pool);
+        }
+      }
     } catch (err) {
       const feed = $("archive-feed");
       if (feed) {

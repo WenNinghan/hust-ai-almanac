@@ -1,0 +1,623 @@
+<div id="pelican-bicycle">
+<style>
+  #pelican-bicycle {
+    --pb-ink: light-dark(#2b2622, #15110e);
+    --pb-line: light-dark(#2b2622, #9d978e);
+    --pb-feather: light-dark(#fdf7ea, #f2ead9);
+    --pb-feather-shade: light-dark(#e9dfc9, #d9cdb5);
+    --pb-beak: light-dark(#f5a524, #f8b23c);
+    --pb-beak-shade: light-dark(#d3830c, #d0932c);
+    --pb-pouch: light-dark(#fdd47e, #f6d08a);
+    --pb-tire: light-dark(#3d3936, #4b4743);
+    --pb-grip: light-dark(#2b2622, #5b5650);
+    --pb-metal: light-dark(#bcb7af, #aaa59d);
+    --pb-metal-shade: light-dark(#96918a, #8a857d);
+    --pb-saddle: light-dark(#6b4a33, #6a4c39);
+    --pb-sun: light-dark(var(--yellow), transparent);
+    --pb-leaf: color-mix(in srgb, var(--green) 58%, transparent);
+    --pb-hill-far: color-mix(in srgb, var(--green) 20%, transparent);
+    --pb-hill-near: color-mix(in srgb, var(--green) 36%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+  #pelican-bicycle [hidden] {
+    display: none !important;
+  }
+  #pelican-bicycle .pb-icon {
+    display: inline-flex;
+  }
+  #pelican-bicycle .pb-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Closed shapes paint their outline first, so only the outer half of the stroke shows. */
+  #pelican-bicycle .pb-o {
+    fill: none;
+    stroke: var(--pb-ink);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  #pelican-bicycle .pb-ink {
+    fill: none;
+    stroke: var(--pb-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #pelican-bicycle .pb-ink-fill {
+    fill: var(--pb-ink);
+  }
+  #pelican-bicycle .pb-wire {
+    fill: none;
+    stroke: var(--pb-line);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #pelican-bicycle .pb-feather {
+    fill: var(--pb-feather);
+  }
+  #pelican-bicycle .pb-feather-shade {
+    fill: var(--pb-feather-shade);
+  }
+  #pelican-bicycle .pb-neck {
+    fill: none;
+    stroke: var(--pb-feather);
+    stroke-width: 36;
+    stroke-linecap: round;
+  }
+  #pelican-bicycle .pb-beak {
+    fill: var(--pb-beak);
+  }
+  #pelican-bicycle .pb-beak-shade {
+    fill: var(--pb-beak-shade);
+  }
+  #pelican-bicycle .pb-pouch {
+    fill: var(--pb-pouch);
+  }
+  #pelican-bicycle .pb-metal-fill {
+    fill: var(--pb-metal);
+  }
+  #pelican-bicycle .pb-metal-stroke,
+  #pelican-bicycle .pb-metal-shade-stroke,
+  #pelican-bicycle .pb-frame,
+  #pelican-bicycle .pb-fork,
+  #pelican-bicycle .pb-leg-near,
+  #pelican-bicycle .pb-leg-far,
+  #pelican-bicycle .pb-tire {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #pelican-bicycle .pb-metal-stroke {
+    stroke: var(--pb-metal);
+  }
+  #pelican-bicycle .pb-metal-shade-stroke {
+    stroke: var(--pb-metal-shade);
+  }
+  #pelican-bicycle .pb-frame,
+  #pelican-bicycle .pb-fork {
+    stroke: var(--red);
+  }
+  #pelican-bicycle .pb-leg-near,
+  #pelican-bicycle .pb-foot-near {
+    stroke: var(--pb-beak);
+  }
+  #pelican-bicycle .pb-leg-far,
+  #pelican-bicycle .pb-foot-far {
+    stroke: var(--pb-beak-shade);
+  }
+  #pelican-bicycle .pb-tire {
+    stroke: var(--pb-tire);
+  }
+  #pelican-bicycle .pb-saddle {
+    fill: var(--pb-saddle);
+  }
+  #pelican-bicycle .pb-pedal {
+    fill: var(--pb-grip);
+  }
+  #pelican-bicycle .pb-detail {
+    fill: none;
+    stroke: var(--pb-ink);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: 0.42;
+  }
+  #pelican-bicycle .pb-eye-ring {
+    fill: var(--pb-pouch);
+  }
+  #pelican-bicycle .pb-eye {
+    fill: var(--pb-ink);
+  }
+  #pelican-bicycle .pb-glint {
+    fill: var(--pb-feather);
+  }
+  #pelican-bicycle .pb-helmet {
+    fill: var(--red);
+  }
+  #pelican-bicycle .pb-stripe {
+    fill: none;
+    stroke: var(--pb-feather);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  #pelican-bicycle .pb-strap {
+    fill: none;
+    stroke: var(--pb-ink);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  #pelican-bicycle .pb-reflector {
+    fill: var(--pb-beak);
+  }
+  #pelican-bicycle .pb-chain {
+    stroke-width: 3.2;
+    stroke-dasharray: 3.5 2.5;
+  }
+  #pelican-bicycle .pb-teeth {
+    stroke-dasharray: 2.4 2.8;
+  }
+  #pelican-bicycle .pb-star {
+    fill: light-dark(transparent, #d9d3c4);
+  }
+  #pelican-bicycle .pb-sun-disc {
+    fill: var(--pb-sun);
+  }
+  #pelican-bicycle .pb-sun-ray {
+    fill: none;
+    stroke: var(--pb-sun);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  #pelican-bicycle .pb-moon {
+    fill: light-dark(transparent, #e9e3d4);
+  }
+  #pelican-bicycle .pb-cloud {
+    fill: var(--card);
+    stroke: var(--muted-foreground);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+  #pelican-bicycle .pb-hill-far {
+    fill: var(--pb-hill-far);
+  }
+  #pelican-bicycle .pb-hill-near {
+    fill: var(--pb-hill-near);
+  }
+  #pelican-bicycle .pb-bush,
+  #pelican-bicycle .pb-crown {
+    fill: var(--pb-leaf);
+  }
+  #pelican-bicycle .pb-trunk {
+    fill: light-dark(#7a5638, #4f3a2a);
+  }
+  #pelican-bicycle .pb-ground {
+    fill: var(--muted);
+  }
+  #pelican-bicycle .pb-shadow {
+    fill: var(--pb-ink);
+    opacity: 0.14;
+  }
+  #pelican-bicycle .pb-road {
+    stroke-width: 4;
+    opacity: 0.38;
+  }
+  #pelican-bicycle .pb-ground-line {
+    stroke-width: 3;
+  }
+  #pelican-bicycle .pb-streak {
+    stroke: var(--pb-line);
+    stroke-width: 4;
+  }
+</style>
+
+<svg class="pb-scene" id="pb-scene" viewBox="0 0 800 530" role="img" aria-labelledby="pb-title pb-desc">
+  <title id="pb-title">鹈鹕骑自行车</title>
+  <desc id="pb-desc">一只白色鹈鹕戴着红色头盔，骑着红色自行车向右前行：翅膀握着车把，橙色脚蹼踩着踏板，身后是缓缓后退的山丘、树和路面。</desc>
+  <defs>
+    <path id="pb-cloud-shape" d="M-60,20a18,18 0 0 1 8,-34a26,26 0 0 1 48,-10a20,20 0 0 1 36,10a20,20 0 0 1 16,34z"/>
+    <path id="pb-foot-shape" d="M-15,-5C-17,-12-12,-16-6,-14L19,-8C24,-6.5 24,-2 19,-1.5L-11,-1.5C-14,-1.5-15,-3-15,-5Z"/>
+    <path id="pb-tubes" d="M255,375L366,393M255,375L327,267M366,393L327,267M366,393L498,282M327,267L486,248"/>
+  </defs>
+
+  <!-- sky -->
+  <g>
+    <circle class="pb-star" cx="46" cy="44" r="2"/>
+    <circle class="pb-star" cx="128" cy="26" r="1.5"/>
+    <circle class="pb-star" cx="196" cy="78" r="1.8"/>
+    <circle class="pb-star" cx="296" cy="34" r="2.2"/>
+    <circle class="pb-star" cx="386" cy="62" r="1.5"/>
+    <circle class="pb-star" cx="548" cy="30" r="2"/>
+    <circle class="pb-star" cx="608" cy="150" r="1.6"/>
+    <circle class="pb-star" cx="762" cy="34" r="2.2"/>
+    <circle class="pb-star" cx="776" cy="168" r="1.7"/>
+    <circle class="pb-star" cx="712" cy="214" r="1.5"/>
+    <circle class="pb-star" cx="34" cy="150" r="1.6"/>
+    <circle class="pb-star" cx="660" cy="228" r="1.4"/>
+    <g class="pb-sun-ray" id="pb-sun-rays">
+      <line x1="752" y1="84" x2="766" y2="84"/>
+      <line x1="738.5" y1="116.5" x2="748.4" y2="126.4"/>
+      <line x1="706" y1="130" x2="706" y2="144"/>
+      <line x1="673.5" y1="116.5" x2="663.6" y2="126.4"/>
+      <line x1="660" y1="84" x2="646" y2="84"/>
+      <line x1="673.5" y1="51.5" x2="663.6" y2="41.6"/>
+      <line x1="706" y1="38" x2="706" y2="24"/>
+      <line x1="738.5" y1="51.5" x2="748.4" y2="41.6"/>
+    </g>
+    <circle class="pb-sun-disc" cx="706" cy="84" r="36"/>
+    <path class="pb-moon" d="M706,54A30,30 0 0 0 706,114A34,34 0 0 1 706,54Z"/>
+  </g>
+  <use id="pb-cloud-0" class="pb-cloud" href="#pb-cloud-shape"/>
+  <use id="pb-cloud-1" class="pb-cloud" href="#pb-cloud-shape"/>
+  <use id="pb-cloud-2" class="pb-cloud" href="#pb-cloud-shape"/>
+
+  <!-- land -->
+  <path id="pb-hill-far" class="pb-hill-far"/>
+  <g id="pb-hill-near">
+    <path id="pb-hill-near-path" class="pb-hill-near"/>
+    <ellipse class="pb-bush" cx="180" cy="470" rx="26" ry="12"/>
+    <ellipse class="pb-bush" cx="980" cy="470" rx="26" ry="12"/>
+    <g transform="translate(610 0)">
+      <path class="pb-trunk" d="M-5,478L-4,440L4,440L5,478Z"/>
+      <circle class="pb-crown pb-o" cx="0" cy="414" r="27"/>
+    </g>
+    <g transform="translate(1410 0)">
+      <path class="pb-trunk" d="M-5,478L-4,440L4,440L5,478Z"/>
+      <circle class="pb-crown pb-o" cx="0" cy="414" r="27"/>
+    </g>
+  </g>
+  <rect class="pb-ground" x="-400" y="478" width="1600" height="52"/>
+  <ellipse class="pb-shadow" cx="392" cy="479" rx="198" ry="6"/>
+  <path id="pb-road" class="pb-road pb-wire"/>
+  <line class="pb-ground-line pb-wire" x1="-400" y1="478" x2="1200" y2="478"/>
+  <g>
+    <line id="pb-streak-0" class="pb-streak" x1="0" y1="126" x2="0" y2="126"/>
+    <line id="pb-streak-1" class="pb-streak" x1="0" y1="176" x2="0" y2="176"/>
+    <line id="pb-streak-2" class="pb-streak" x1="0" y1="298" x2="0" y2="298"/>
+    <line id="pb-streak-3" class="pb-streak" x1="0" y1="340" x2="0" y2="340"/>
+  </g>
+
+  <g transform="translate(0 8)">
+    <!-- far crank and far leg sit behind the frame -->
+    <path id="pb-far-crank-ink" class="pb-ink" stroke-width="10"/>
+    <path id="pb-far-crank-fill" class="pb-metal-shade-stroke" stroke-width="5.5"/>
+    <rect id="pb-far-pedal" class="pb-pedal" x="-13" y="-4" width="26" height="8" rx="2.5"/>
+    <path id="pb-far-leg-ink" class="pb-ink" stroke-width="14"/>
+    <use id="pb-far-foot" class="pb-o pb-foot-far" href="#pb-foot-shape" stroke-width="5"/>
+    <path id="pb-far-leg-fill" class="pb-leg-far" stroke-width="8.5"/>
+
+    <!-- wheels -->
+    <g transform="translate(255 375)">
+      <circle class="pb-ink" r="87.5" stroke-width="16"/>
+      <circle class="pb-tire" r="87.5" stroke-width="11"/>
+      <circle class="pb-ink" r="75" stroke-width="9"/>
+      <circle class="pb-metal-stroke" r="75" stroke-width="5"/>
+      <g id="pb-spin-rear">
+        <path id="pb-spokes-rear" class="pb-wire" stroke-width="1.7" opacity="0.75"/>
+        <rect class="pb-reflector pb-o" x="-7" y="42" width="14" height="9" rx="3" stroke-width="3"/>
+      </g>
+      <circle class="pb-ink-fill" r="11"/>
+      <circle class="pb-metal-fill" r="7"/>
+    </g>
+    <g transform="translate(530 375)">
+      <circle class="pb-ink" r="87.5" stroke-width="16"/>
+      <circle class="pb-tire" r="87.5" stroke-width="11"/>
+      <circle class="pb-ink" r="75" stroke-width="9"/>
+      <circle class="pb-metal-stroke" r="75" stroke-width="5"/>
+      <g id="pb-spin-front">
+        <path id="pb-spokes-front" class="pb-wire" stroke-width="1.7" opacity="0.75"/>
+        <rect class="pb-reflector pb-o" x="-7" y="-51" width="14" height="9" rx="3" stroke-width="3"/>
+      </g>
+      <circle class="pb-ink-fill" r="11"/>
+      <circle class="pb-metal-fill" r="7"/>
+    </g>
+
+    <!-- frame: every outline first, then every coloured tube -->
+    <use class="pb-ink" href="#pb-tubes" stroke-width="13"/>
+    <path class="pb-ink" stroke-width="13" d="M500,291L484,241"/>
+    <path class="pb-ink" stroke-width="11" d="M498,284C500,318 512,350 530,375"/>
+    <path class="pb-ink" stroke-width="9" d="M327,267L319,233"/>
+    <path class="pb-ink" stroke-width="10" d="M486,249L482,234C482,227 492,226 504,228C501,219 492,216 484,217L446,214"/>
+    <use class="pb-frame" href="#pb-tubes" stroke-width="8"/>
+    <path class="pb-frame" stroke-width="8.5" d="M500,291L484,241"/>
+    <path class="pb-fork" stroke-width="6.5" d="M498,284C500,318 512,350 530,375"/>
+    <path class="pb-metal-stroke" stroke-width="5" d="M327,267L319,233"/>
+    <path class="pb-metal-shade-stroke" stroke-width="6" d="M486,249L482,234C482,227 492,226 504,228C501,219 492,216 484,217L446,214"/>
+    <path class="pb-pedal" d="M484,217L446,214" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+    <path class="pb-saddle pb-o" d="M282,236C282,231 296,230 314,232L350,236C355,237 355,241 349,241.5L290,243C284,243 282,240 282,236Z"/>
+    <path class="pb-chain pb-ink" d="M255,364L366,366M255,386L366,420"/>
+    <circle class="pb-metal-fill" cx="255" cy="375" r="11"/>
+    <g id="pb-chainring">
+      <circle class="pb-wire" r="30" stroke-width="3.5" stroke-dasharray="2.4 2.8"/>
+      <circle class="pb-wire" r="27" stroke-width="3"/>
+      <path class="pb-metal-stroke" stroke-width="4.5" d="M0,0L25,0M0,0L7.7,23.8M0,0L-20.2,14.7M0,0L-20.2,-14.7M0,0L7.7,-23.8"/>
+    </g>
+
+    <!-- near crank, then the near leg in front of the frame -->
+    <path id="pb-near-crank-ink" class="pb-ink" stroke-width="11"/>
+    <path id="pb-near-crank-fill" class="pb-metal-stroke" stroke-width="6.5"/>
+    <circle class="pb-ink-fill" cx="366" cy="393" r="8"/>
+    <circle class="pb-metal-fill" cx="366" cy="393" r="5"/>
+    <rect id="pb-near-pedal" class="pb-pedal" x="-13" y="-4" width="26" height="8" rx="2.5"/>
+    <path id="pb-near-leg-ink" class="pb-ink" stroke-width="15"/>
+    <use id="pb-near-foot" class="pb-o pb-foot-near" href="#pb-foot-shape" stroke-width="5"/>
+    <path id="pb-near-leg-fill" class="pb-leg-near" stroke-width="9"/>
+
+    <!-- pelican -->
+    <g id="pb-rider" transform="translate(0 -10)">
+      <g id="pb-tail" transform="rotate(0 240 196)">
+        <path class="pb-o pb-feather" d="M244,168L196,154L218,176L186,176L212,190L190,206L244,214Z"/>
+      </g>
+      <path class="pb-ink" stroke-width="7" d="M220,196C256,152 300,136 348,138C396,140 428,160 434,192C438,222 408,238 368,240C326,242 278,236 252,222C240,214 228,206 220,196Z"/>
+      <path class="pb-ink" stroke-width="42" d="M398,170C404,146 416,124 438,106C448,98 456,90 462,80"/>
+      <g id="pb-head-ink" transform="rotate(0 400 166)">
+        <circle class="pb-ink-fill" cx="462" cy="76" r="32.5"/>
+      </g>
+      <path class="pb-feather" d="M220,196C256,152 300,136 348,138C396,140 428,160 434,192C438,222 408,238 368,240C326,242 278,236 252,222C240,214 228,206 220,196Z"/>
+      <path class="pb-neck" d="M398,170C404,146 416,124 438,106C448,98 456,90 462,80"/>
+      <path class="pb-feather-shade" d="M252,222C278,236 326,242 368,240C408,238 438,222 434,192C430,214 402,229 366,230.5C324,232 284,228 252,222Z"/>
+      <g id="pb-head" transform="rotate(0 400 166)">
+        <circle class="pb-feather" cx="462" cy="76" r="29"/>
+        <path id="pb-pouch" class="pb-o pb-pouch" d="M480,88C470,104 458,112 452,112C456,138 500,156 545,152C585,148 610,128 622,114L480,88Z"/>
+        <path class="pb-beak" d="M482,58C530,60 584,76 624,98C630,102 632,108 628,112L622,114C580,104 530,92 478,88Z"/>
+        <path class="pb-beak-shade" d="M612,95C622,98 630,104 628,112L622,114C623,108 618,102 610,99Z"/>
+        <path class="pb-ink" stroke-width="7" d="M482,58C530,60 584,76 624,98C630,102 632,108 628,112L622,114C580,104 530,92 478,88"/>
+        <path class="pb-detail" d="M492,70C530,72 570,84 604,98"/>
+        <circle class="pb-eye-ring" cx="473" cy="61" r="8.5"/>
+        <circle class="pb-eye" cx="473" cy="61" r="5"/>
+        <circle class="pb-glint" cx="475" cy="59" r="1.7"/>
+        <path class="pb-strap" d="M437,68C440,82 448,95 460,103"/>
+        <path class="pb-helmet pb-o" d="M427,67.5A35.6,35.6 0 0 1 496,66L487.5,66A27.5,27.5 0 0 0 436.5,66Z"/>
+        <path class="pb-stripe" d="M452,45.8C460,43.6 468,44.4 482,52"/>
+      </g>
+      <path class="pb-detail" d="M268,176q8,6 16,0M296,196q8,6 16,0M262,204q8,6 16,0M318,214q8,6 16,0"/>
+      <path class="pb-o pb-feather-shade" d="M348,150C392,148 424,170 452,196C462,204 474,210 481,218C487,226 482,236 473,235C471,240 463,240 461,234C459,240 450,239 448,232C442,238 428,242 416,236C408,242 396,238 391,230C378,228 362,216 354,204C346,192 341,176 344,164C345,156 346,151 348,150Z"/>
+      <path class="pb-detail" d="M372,168C396,186 420,206 444,222M362,196C380,208 398,218 418,226"/>
+    </g>
+  </g>
+</svg>
+
+<div class="viz-controls">
+  <button class="btn" id="pb-toggle" type="button">
+    <span class="pb-icon" id="pb-icon-pause"><i data-lucide="pause" aria-hidden="true"></i></span>
+    <span class="pb-icon" id="pb-icon-play" hidden><i data-lucide="play" aria-hidden="true"></i></span>
+    <span id="pb-toggle-label">暂停</span>
+  </button>
+</div>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById("pelican-bicycle");
+  if (!root) return;
+  const el = (id) => root.querySelector("#" + id);
+
+  const scene = el("pb-scene");
+  const toggle = el("pb-toggle");
+  const label = el("pb-toggle-label");
+  const iconPause = el("pb-icon-pause");
+  const iconPlay = el("pb-icon-play");
+
+  const TAU = Math.PI * 2;
+  const DEG = 180 / Math.PI;
+  const LOOP = 800;
+  // Wheel and crank share one odometer, so the road, spokes and pedals never slip against each other.
+  const WHEEL_R = 87.5;
+  const GEAR = 1.4;
+  const CADENCE = 0.68;
+  const SPEED = CADENCE * GEAR * TAU * WHEEL_R;
+  const BB = { x: 366, y: 393 };
+  const CRANK = 38;
+  const THIGH = 98;
+  const SHIN = 132;
+  const HIPS = [{ x: 322, y: 216 }, { x: 310, y: 212 }];
+
+  const n = (v) => Math.round(v * 100) / 100;
+  const mod = (a, m) => ((a % m) + m) % m;
+
+  const pouch = el("pb-pouch");
+  const pouchD = (j) =>
+    `M480,88C470,104 458,112 452,112C456,${n(138 + j)} 500,${n(156 + j)} 545,${n(152 + j)}C585,${n(148 + j)} 610,128 622,114L480,88Z`;
+
+  const spins = [el("pb-spin-rear"), el("pb-spin-front")];
+  const spokePaths = [el("pb-spokes-rear"), el("pb-spokes-front")];
+  const legs = ["near", "far"].map((side) => ({
+    crankInk: el(`pb-${side}-crank-ink`),
+    crankFill: el(`pb-${side}-crank-fill`),
+    pedal: el(`pb-${side}-pedal`),
+    ink: el(`pb-${side}-leg-ink`),
+    fill: el(`pb-${side}-leg-fill`),
+    foot: el(`pb-${side}-foot`),
+  }));
+  const headParts = [el("pb-head-ink"), el("pb-head")];
+  const rider = el("pb-rider");
+  const tail = el("pb-tail");
+  const chainring = el("pb-chainring");
+  const road = el("pb-road");
+  const hillFar = el("pb-hill-far");
+  const hillNear = el("pb-hill-near");
+  const sunRays = el("pb-sun-rays");
+  const clouds = [
+    { node: el("pb-cloud-0"), x: 120, y: 104, s: 1, k: 0.045 },
+    { node: el("pb-cloud-1"), x: 310, y: 70, s: 0.72, k: 0.03 },
+    { node: el("pb-cloud-2"), x: 700, y: 236, s: 0.58, k: 0.06 },
+  ];
+  const streaks = [
+    { node: el("pb-streak-0"), len: 64, span: 130, phase: 0 },
+    { node: el("pb-streak-1"), len: 46, span: 110, phase: 0.45 },
+    { node: el("pb-streak-2"), len: 58, span: 120, phase: 0.7 },
+    { node: el("pb-streak-3"), len: 40, span: 100, phase: 0.25 },
+  ];
+
+  function build() {
+    let spokes = "";
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * TAU;
+      spokes += `M${n(9 * Math.cos(a))},${n(9 * Math.sin(a))}L${n(73 * Math.cos(a))},${n(73 * Math.sin(a))}`;
+    }
+    spokePaths.forEach((path) => path.setAttribute("d", spokes));
+
+    let dashes = "";
+    for (let x = -96; x <= 1728; x += 96) dashes += `M${x},502h44`;
+    road.setAttribute("d", dashes);
+
+    // Two periods of each hillside, so the loop seam is seamless when it scrolls.
+    const hill = (base, terms) => {
+      let d = "";
+      for (let x = 0; x <= LOOP * 2; x += 8) {
+        const y = terms.reduce(
+          (sum, [waves, amp, phase]) => sum - amp * Math.sin((TAU * waves * x) / LOOP + phase),
+          base,
+        );
+        d += `${x === 0 ? "M" : "L"}${x},${n(y)}`;
+      }
+      return d + `L${LOOP * 2},478L0,478Z`;
+    };
+    hillFar.setAttribute("d", hill(440, [[1, 16, 0.4], [3, 10, 1.7], [5, 5, 0.9]]));
+    el("pb-hill-near-path").setAttribute("d", hill(457, [[2, 11, 2.1], [5, 6, 0.3], [7, 3, 1.2]]));
+  }
+
+  // Two-bone leg: knee stays in front of the hip-to-pedal line for the whole revolution.
+  function solveKnee(hip, ankle) {
+    const dx = ankle.x - hip.x;
+    const dy = ankle.y - hip.y;
+    const raw = Math.hypot(dx, dy) || 1;
+    const d = Math.min(raw, THIGH + SHIN - 1);
+    const a = (THIGH * THIGH - SHIN * SHIN + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, THIGH * THIGH - a * a));
+    const ux = dx / raw;
+    const uy = dy / raw;
+    return { x: hip.x + a * ux + h * uy, y: hip.y + a * uy - h * ux };
+  }
+
+  function draw() {
+    const dist = state.dist;
+    const wheel = dist / WHEEL_R;
+    const theta = wheel / GEAR + 0.7;
+    const turn = n(mod(wheel * DEG, 360));
+
+    spins.forEach((spin) => spin.setAttribute("transform", `rotate(${turn})`));
+    chainring.setAttribute("transform", `translate(366 393) rotate(${n(mod(theta * DEG, 360))})`);
+
+    road.setAttribute("transform", `translate(${n(-mod(dist, 96))} 0)`);
+    hillFar.setAttribute("transform", `translate(${n(-mod(dist * 0.08, LOOP))} 0)`);
+    hillNear.setAttribute("transform", `translate(${n(-mod(dist * 0.2, LOOP))} 0)`);
+    sunRays.setAttribute("transform", `rotate(${n(mod(dist * 0.01, 360))} 706 84)`);
+
+    clouds.forEach((cloud) => {
+      const x = -150 + mod(cloud.x - dist * cloud.k + 150, 1000);
+      cloud.node.setAttribute("transform", `translate(${n(x)} ${cloud.y}) scale(${cloud.s})`);
+    });
+
+    streaks.forEach((streak) => {
+      const p = mod(dist / streak.span + streak.phase, 1);
+      const x = n(156 - p * streak.span);
+      streak.node.setAttribute("x1", x);
+      streak.node.setAttribute("x2", n(x + streak.len));
+      streak.node.setAttribute("opacity", n(Math.sin(Math.PI * p) * 0.55));
+    });
+
+    const bob = -1.5 * (0.5 + 0.5 * Math.cos(2 * theta));
+    legs.forEach((leg, i) => {
+      const a = theta + i * Math.PI;
+      const px = BB.x + CRANK * Math.cos(a);
+      const py = BB.y + CRANK * Math.sin(a);
+      const crank = `M${BB.x},${BB.y}L${n(px)},${n(py)}`;
+      leg.crankInk.setAttribute("d", crank);
+      leg.crankFill.setAttribute("d", crank);
+      leg.pedal.setAttribute("transform", `translate(${n(px)} ${n(py)})`);
+
+      const tilt = 0.16 * Math.cos(a + Math.PI / 2);
+      const ax = px - 6 * Math.cos(tilt) + 10 * Math.sin(tilt);
+      const ay = py - 6 * Math.sin(tilt) - 10 * Math.cos(tilt);
+      const hip = { x: HIPS[i].x, y: HIPS[i].y + bob };
+      const knee = solveKnee(hip, { x: ax, y: ay });
+      const path = `M${n(hip.x)},${n(hip.y)}L${n(knee.x)},${n(knee.y)}L${n(ax)},${n(ay)}`;
+      leg.ink.setAttribute("d", path);
+      leg.fill.setAttribute("d", path);
+      leg.foot.setAttribute("transform", `translate(${n(px)} ${n(py)}) rotate(${n(tilt * DEG)})`);
+    });
+
+    rider.setAttribute("transform", `translate(0 ${n(bob - 10)})`);
+    tail.setAttribute("transform", `rotate(${n(2 * Math.sin(2 * theta + 0.8))} 240 196)`);
+    headParts.forEach((part) =>
+      part.setAttribute("transform", `rotate(${n(1.3 * Math.sin(2 * theta - 0.6))} 400 166)`),
+    );
+    pouch.setAttribute("d", pouchD(3 * Math.sin(2 * theta + 1.1)));
+  }
+
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const state = { dist: 0, playing: false, raf: 0, last: 0 };
+
+  function savedPlaying() {
+    const value = window.zcode?.widgetState?.privateContent?.playing;
+    return typeof value === "boolean" ? value : null;
+  }
+
+  function show(playing) {
+    state.playing = playing;
+    iconPause.hidden = !playing;
+    iconPlay.hidden = playing;
+    label.textContent = playing ? "暂停" : "继续";
+  }
+
+  function tick(now) {
+    state.raf = 0;
+    if (!state.playing) return;
+    const dt = Math.min(0.05, Math.max(0, (now - state.last) / 1000));
+    state.last = now;
+    state.dist += SPEED * dt;
+    draw();
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function setPlaying(playing, persist) {
+    show(playing);
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = 0;
+    if (state.playing) {
+      state.last = performance.now();
+      state.raf = requestAnimationFrame(tick);
+    }
+    if (persist && window.zcode?.setWidgetState) {
+      try {
+        window.zcode
+          .setWidgetState({ modelContent: null, privateContent: { playing } })
+          .catch(() => {});
+      } catch {
+        /* the ride still runs when the state cannot be saved */
+      }
+    }
+  }
+
+  // Crop to the rider on narrow cards; show the whole scene when there is room.
+  function fit() {
+    const width = root.clientWidth;
+    scene.setAttribute("viewBox", width > 0 && width < 600 ? "50 0 670 530" : "0 0 800 530");
+  }
+
+  toggle.addEventListener("click", () => setPlaying(!state.playing, true));
+  motion.addEventListener("change", (event) => {
+    if (event.matches) setPlaying(false, false);
+  });
+  window.addEventListener("zcode:set_globals", (event) => {
+    const saved = event.detail?.globals?.widgetState?.privateContent?.playing;
+    if (typeof saved === "boolean") setPlaying(saved, false);
+  });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(fit).observe(root);
+  } else {
+    window.addEventListener("resize", fit);
+  }
+
+  build();
+  fit();
+  draw();
+  setPlaying(savedPlaying() ?? !motion.matches, false);
+})();
+</script>

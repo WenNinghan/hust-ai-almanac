@@ -108,13 +108,19 @@ def validate(json_path: Path) -> None:
 
     # 4. Resources schema
     seen_res_ids: set[str] = set()
+    rel_file_re = re.compile(r"^files/[a-f0-9]{12}\.(pdf|html|htm|md|txt|png|jpg|jpeg|webp|svg)$", re.IGNORECASE)
+    site_root = json_path.parent.parent
     for r in data["resources"]:
         assert r["id"] not in seen_res_ids, f"Duplicate resource id: {r['id']}"
         seen_res_ids.add(r["id"])
         assert r["group"] in valid_groups, f"Invalid group {r['group']!r} in resource {r['id']}"
         assert r["type"] in VALID_RESOURCE_TYPES, f"Invalid resource type {r['type']!r} in {r['id']}"
-        if r.get("url"):
-            assert re.match(r"^https?://", r["url"]), f"Unsafe URL {r['url']!r} in {r['id']}"
+        u = r.get("url") or ""
+        if u:
+            if rel_file_re.fullmatch(u):
+                assert (site_root / u).is_file(), f"Missing synced file asset {u!r} referenced by {r['id']}"
+            else:
+                assert re.match(r"^https?://", u), f"Unsafe URL {u!r} in {r['id']}"
 
     # 5. Strict regex & literal PII audit
     violations: list[tuple[str, str, str]] = []
