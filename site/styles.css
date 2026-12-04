@@ -2713,3 +2713,34 @@ html.reader-open body {
     display: none;
   }
 }
+
+
+/* Model test pills & inline filter ribbon */
+.file-model-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--accent-plum) 13%, transparent);
+  color: var(--accent-plum);
+}
+
+.model-filter-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 560px) {
+  #reader-model-badge {
+    display: none;
+  }
+}

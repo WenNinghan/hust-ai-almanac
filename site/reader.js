@@ -1006,10 +1006,23 @@
       badge.textContent = rState.kind.toUpperCase();
       badge.dataset.ext = rState.kind;
     }
+    const modelBadge = $("reader-model-badge");
+    if (modelBadge) {
+      if (item.tested_model) {
+        modelBadge.textContent = `✦ ${item.tested_model}`;
+        modelBadge.classList.remove("hidden");
+      } else {
+        modelBadge.textContent = "";
+        modelBadge.classList.add("hidden");
+      }
+    }
     const titleEl = $("reader-title");
     if (titleEl) titleEl.textContent = item.title || item.filename || "文件预览";
     const metaEl = $("reader-subtitle");
-    if (metaEl) metaEl.textContent = buildMetaLine(item, rState.kind);
+    if (metaEl) {
+      const baseMeta = buildMetaLine(item, rState.kind);
+      metaEl.textContent = item.test_note ? `${item.test_note} · ${baseMeta}` : baseMeta;
+    }
 
     const newTab = $("reader-open-tab");
     if (newTab) newTab.href = url;

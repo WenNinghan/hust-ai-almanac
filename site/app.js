@@ -57,11 +57,11 @@
     file: { label: "文件", status: "muted" },
   };
 
-  const FILE_EXT_FILTERS = [
-    { id: "all", name: "全部群文件", icon: VAULT_ICONS.all },
-    { id: "pdf", name: "PDF 文档", icon: VAULT_ICONS.paper },
-    { id: "html", name: "HTML 交互作品", icon: CAT_ICONS.builders },
-    { id: "text", name: "Markdown / 文本", icon: VAULT_ICONS.article },
+  const FILE_CAT_FILTERS = [
+    { id: "all", name: "全部精选", icon: VAULT_ICONS.all },
+    { id: "model_test", name: "模型测试", icon: CAT_ICONS.deep },
+    { id: "paper_report", name: "论文与报告", icon: VAULT_ICONS.paper },
+    { id: "guide_note", name: "笔记与资料", icon: VAULT_ICONS.article },
   ];
 
   const state = {
@@ -77,6 +77,7 @@
     category: "all",
     vaultType: "all",
     fileExt: "all",
+    fileModel: "all",
     tags: new Set(),
     limit: GALLERY_PAGE_SIZE,
     bookmarks: loadBookmarks(),
@@ -508,6 +509,7 @@
           state.vaultType = chosen;
         } else if (mode === "files") {
           state.fileExt = chosen;
+          if (chosen !== "model_test" && chosen !== "all") state.fileModel = "all";
         } else {
           state.category = chosen;
           state.tags.clear();
@@ -546,14 +548,13 @@
     if (fBar) fBar.classList.toggle("hidden", !isFiles);
 
     if (isFiles) {
-      const baseFiles = getFilteredFiles(false);
+      const baseFiles = getFilteredFiles(false, false);
       const counts = new Map();
       baseFiles.forEach((r) => {
-        const fe = (r.file_ext || "").toLowerCase();
-        const key = fe === "pdf" ? "pdf" : fe === "html" ? "html" : "text";
-        counts.set(key, (counts.get(key) || 0) + 1);
+        const fc = r.file_category || (r.file_ext === "html" ? "model_test" : "paper_report");
+        counts.set(fc, (counts.get(fc) || 0) + 1);
       });
-      const items = FILE_EXT_FILTERS.map((ft) => ({
+      const items = FILE_CAT_FILTERS.map((ft) => ({
         id: ft.id,
         name: ft.name,
         icon: ft.icon,
@@ -710,16 +711,13 @@
     return arr;
   }
 
-  function getFilteredFiles(includeExt = true) {
+  function getFilteredFiles(includeCat = true, includeModel = true) {
     const arr = (state.data?.resources || []).filter((r) => {
       if (!isReadableFile(r)) return false;
       if (state.group !== "all" && r.group !== state.group) return false;
-      if (includeExt && state.fileExt !== "all") {
-        const fe = (r.file_ext || "").toLowerCase();
-        if (state.fileExt === "pdf" && fe !== "pdf") return false;
-        if (state.fileExt === "html" && fe !== "html") return false;
-        if (state.fileExt === "text" && fe !== "md" && fe !== "txt" && fe !== "image") return false;
-      }
+      const fc = r.file_category || (r.file_ext === "html" ? "model_test" : "paper_report");
+      if (includeCat && state.fileExt !== "all" && fc !== state.fileExt) return false;
+      if (includeModel && state.fileModel !== "all" && (r.tested_model || "") !== state.fileModel) return false;
       return true;
     });
 
@@ -1053,7 +1051,39 @@
     const readablePool = fullList.filter(isReadableFile);
     const byId = new Map(list.map((r) => [r.id, r]));
 
-    container.innerHTML = `<div class="vault-grid">${list
+    let ribbonHtml = "";
+    if (state.view === "files" && (state.fileExt === "model_test" || state.fileExt === "all")) {
+      const modelPool = getFilteredFiles(true, false).filter((r) => r.tested_model);
+      if (modelPool.length) {
+        const mCounts = new Map();
+        modelPool.forEach((r) => {
+          const m = r.tested_model;
+          mCounts.set(m, (mCounts.get(m) || 0) + 1);
+        });
+        const sortedModels = [...mCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        const totalTested = modelPool.length;
+        ribbonHtml = `
+          <div class="model-filter-ribbon" id="file-model-ribbon" role="group" aria-label="按测试模型筛选">
+            <button type="button" class="tag-pill ${state.fileModel === "all" ? "active" : ""}" data-file-model="all">
+              <span>${state.fileExt === "model_test" ? "全部测试模型" : "全部"}</span>
+              <span class="tag-count">${state.fileExt === "model_test" ? totalTested : getFilteredFiles(true, false).length}</span>
+            </button>
+            ${sortedModels
+              .map(
+                ([m, cnt]) => `
+              <button type="button" class="tag-pill ${state.fileModel === m ? "active" : ""}" data-file-model="${escHtml(m)}">
+                <span>✦ ${escHtml(m)}</span>
+                <span class="tag-count">${cnt}</span>
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+    }
+
+    container.innerHTML = `${ribbonHtml}<div class="vault-grid">${list
       .map((r) => {
         const readable = isReadableFile(r);
         const vm = VAULT_META[r.type] || { label: r.type, status: "muted" };
@@ -1068,9 +1098,11 @@
         let leftBadgeHtml = `<span class="vault-type-badge status-${vm.status}" title="${escHtml(vm.label)}" aria-label="${escHtml(vm.label)}">${icon}</span>`;
         if (readable && ext) {
           leftBadgeHtml = `<span class="file-ext-chip mono" data-ext="${escHtml(ext)}">${escHtml(ext.toUpperCase())}</span>${
-            metaStats.length ? `<span class="file-meta-pill mono">${escHtml(metaStats.join(" · "))}</span>` : ""
-          }`;
+            r.tested_model ? `<span class="file-model-chip" title="测试模型">✦ ${escHtml(r.tested_model)}</span>` : ""
+          }${metaStats.length ? `<span class="file-meta-pill mono">${escHtml(metaStats.join(" · "))}</span>` : ""}`;
         }
+
+        const noteOrExcerpt = r.test_note || r.excerpt;
 
         const copyVal = readable
           ? `${window.location.origin}${window.location.pathname}#read=${encodeURIComponent(getFileReadKey(r))}`
@@ -1108,7 +1140,7 @@
                 <span class="card-date">${escHtml(r.date || "")}</span>
               </div>
               <h3 class="vault-title">${escHtml(r.title)}</h3>
-              ${readable && r.excerpt ? `<p class="vault-excerpt">${escHtml(r.excerpt)}</p>` : ""}
+              ${readable && noteOrExcerpt ? `<p class="vault-excerpt">${escHtml(noteOrExcerpt)}</p>` : ""}
             </div>
 
             <div class="vault-footer">
@@ -1119,6 +1151,14 @@
         `;
       })
       .join("")}</div>`;
+
+    container.querySelectorAll("[data-file-model]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fileModel = btn.dataset.fileModel || "all";
+        resetPageLimit();
+        renderWorkspace();
+      });
+    });
 
     container.querySelectorAll("[data-copy-raw]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
@@ -1746,7 +1786,7 @@
         const grpShort = state.groupMap.get(r.group)?.short || "";
         return {
           r,
-          s: scoreMatch(`${r.title || ""} ${r.host || ""} ${r.type || ""} ${r.url || ""} ${r.date || ""} ${grpShort}`, q),
+          s: scoreMatch(`${r.title || ""} ${r.tested_model || ""} ${r.test_note || ""} ${r.host || ""} ${r.type || ""} ${r.url || ""} ${r.date || ""} ${grpShort}`, q),
         };
       })
       .filter((x) => x.s > 0)
@@ -1797,10 +1837,14 @@
       const vm = VAULT_META[r.type] || { label: r.type, status: "muted" };
       const icon = VAULT_ICONS[r.type] || VAULT_ICONS.file;
       const readable = isReadableFile(r);
+      const subParts = [];
+      if (r.tested_model) subParts.push(`✦ ${r.tested_model}`);
+      subParts.push(r.host || "群文件");
+      if (r.date) subParts.push(r.date);
       return `
         <div class="pal-item-main">
           <div class="pal-item-title" style="display:flex;align-items:center;gap:6px;"><span class="status-${vm.status}" style="display:inline-flex;flex-shrink:0;">${icon}</span><span style="overflow:hidden;text-overflow:ellipsis;">${escHtml(r.title)}</span></div>
-          <div class="pal-item-sub">${escHtml(r.host || "群文件")} · ${escHtml(r.date || "")}</div>
+          <div class="pal-item-sub">${escHtml(subParts.join(" · "))}</div>
         </div>
         <span style="color:var(--text-faint);display:inline-flex;flex-shrink:0;">${readable ? ICONS.arrowRight : safeUrl(r.url) ? ICONS.arrowUpRight : ICONS.copy}</span>
       `;
@@ -2052,6 +2096,7 @@
       state.category = "all";
       state.vaultType = "all";
       state.fileExt = "all";
+      state.fileModel = "all";
       state.tags.clear();
       state.scope = "all";
       resetPageLimit();
