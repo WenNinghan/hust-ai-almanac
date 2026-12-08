@@ -8939,29 +8939,29 @@
       "filename": "pelican-bicycle.html",
       "file_ext": "html",
       "file_category": "model_test",
-      "tested_model": "",
-      "test_note": "？！赢赢？！",
+      "tested_model": "Gemini 4 Krypton",
+      "test_note": "灰测深度思考约 350 秒生成的单文件交互插画（含隐藏鼠标点击互动特效）",
       "file_size": 113628,
       "pages": 0,
-      "excerpt": "？！赢赢？！"
+      "excerpt": "灰测深度思考约 350 秒生成的单文件交互插画（含隐藏鼠标点击互动特效）"
     },
     {
       "id": "res-005",
       "type": "file",
-      "title": "campus_survivors_bug_audit",
+      "title": "CampusSurvivors 全仓库自动化代码审计报告",
       "url": "files/280dc535fcd3.md",
-      "host": "笔记与资料",
+      "host": "模型实测",
       "group": "hust",
       "date": "2026-12-08",
       "source": "华科×腾讯云群聊归档",
       "filename": "campus_survivors_bug_audit.md",
       "file_ext": "md",
-      "file_category": "guide_note",
-      "tested_model": "",
-      "test_note": "",
+      "file_category": "model_test",
+      "tested_model": "Gemini 4 Krypton",
+      "test_note": "针对开源游戏 gentorial/CampusSurvivors 的自动化深度源码审计实测，精准定位多处真实 Bug 与机制边界",
       "file_size": 36796,
       "pages": 0,
-      "excerpt": "CampusSurvivors (`gentorial/CampusSurvivors`) 全仓库 Bug 审计报告 > **审计基准**：`main` @ `f5e59e3`（2026-12-07），本地只读镜像路径 `D"
+      "excerpt": "针对开源游戏 gentorial/CampusSurvivors 的自动化深度源码审计实测，精准定位多处真实 Bug 与机制边界"
     },
     {
       "id": "res-006",
@@ -8975,11 +8975,11 @@
       "filename": "华中科技大学校史馆3D模型.html",
       "file_ext": "html",
       "file_category": "model_test",
-      "tested_model": "",
-      "test_note": "666这么快",
+      "tested_model": "Gemini 4 Krypton",
+      "test_note": "灰测单文件 Three.js 建筑实测（精细墙体贴图、透光玻璃材质与多视角漫游）",
       "file_size": 699157,
       "pages": 0,
-      "excerpt": "666这么快"
+      "excerpt": "灰测单文件 Three.js 建筑实测（精细墙体贴图、透光玻璃材质与多视角漫游）"
     },
     {
       "id": "res-007",
@@ -8993,11 +8993,11 @@
       "filename": "Krypton-介绍视频.html",
       "file_ext": "html",
       "file_category": "model_test",
-      "tested_model": "",
-      "test_note": "直接给我换新了",
+      "tested_model": "Gemini 4 Krypton",
+      "test_note": "零预置 Skills 自主生成的单文件动效发布宣传片（附带原创交响电子配乐）",
       "file_size": 64364,
       "pages": 0,
-      "excerpt": "直接给我换新了"
+      "excerpt": "零预置 Skills 自主生成的单文件动效发布宣传片（附带原创交响电子配乐）"
     },
     {
       "id": "res-008",
@@ -9011,11 +9011,11 @@
       "filename": "瑞士陀飞轮机械腕表3D.html",
       "file_ext": "html",
       "file_category": "model_test",
-      "tested_model": "",
-      "test_note": "简直太方便了",
+      "tested_model": "Gemini 4 Krypton",
+      "test_note": "灰测单文件 3D 精密机械表建模实测（全透视飞行陀飞轮与动态齿轮交互）",
       "file_size": 667089,
       "pages": 0,
-      "excerpt": "简直太方便了"
+      "excerpt": "灰测单文件 3D 精密机械表建模实测（全透视飞行陀飞轮与动态齿轮交互）"
     },
     {
       "id": "res-009",
