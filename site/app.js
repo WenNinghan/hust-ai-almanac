@@ -1290,28 +1290,55 @@
 
     container.innerHTML = `
       <div class="pulse-view">
-        <div class="pulse-panel">
-          <div class="pulse-head">
-            <h2>${series.length} 日活跃曲线</h2>
-            ${peakDay ? `<span class="mono pulse-peak-tag">峰值 ${formatNum(peakDay.member_messages)}</span>` : ""}
-          </div>
-
-          <div>
-            <svg id="pulse-svg" viewBox="0 0 560 176" preserveAspectRatio="none" role="img" aria-label="每日消息趋势"></svg>
-            <div class="pulse-axis mono">
-              ${axisDates.map((d) => `<span>${escHtml(d)}</span>`).join("")}
+        <div class="pulse-main-col">
+          <div class="pulse-panel">
+            <div class="pulse-head">
+              <h2>${series.length} 日活跃曲线</h2>
+              ${peakDay ? `<span class="mono pulse-peak-tag">峰值 ${formatNum(peakDay.member_messages)}</span>` : ""}
             </div>
-          </div>
 
-          <div class="pulse-readout">
-            <div class="readout-top">
-              <span class="mono readout-date" id="readout-date">--</span>
-              <div class="readout-nums mono">
-                <span id="readout-msgs">--</span>
-                <span id="readout-active">--</span>
+            <div>
+              <svg id="pulse-svg" viewBox="0 0 560 176" preserveAspectRatio="none" role="img" aria-label="每日消息趋势"></svg>
+              <div class="pulse-axis mono">
+                ${axisDates.map((d) => `<span>${escHtml(d)}</span>`).join("")}
               </div>
             </div>
-            <p class="readout-milestone" id="readout-milestone"></p>
+
+            <div class="pulse-readout">
+              <div class="readout-top">
+                <span class="mono readout-date" id="readout-date">--</span>
+                <div class="readout-nums mono">
+                  <span id="readout-msgs">--</span>
+                  <span id="readout-active">--</span>
+                </div>
+              </div>
+              <p class="readout-milestone" id="readout-milestone"></p>
+            </div>
+          </div>
+
+          <div class="hourly-panel" id="hourly-panel">
+            <div class="hourly-head">
+              <div class="hourly-head-left">
+                <h3>00:00–24:00 时段分布</h3>
+                <span class="mono hourly-date-tag" id="hourly-date-tag">--</span>
+              </div>
+              <span class="mono hourly-readout-tag" id="hourly-readout-tag">--</span>
+            </div>
+
+            <div class="hourly-chart-wrap" id="hourly-chart-wrap">
+              <svg id="hourly-svg" viewBox="0 0 560 144" preserveAspectRatio="none" role="img" aria-label="当日 0 点到 24 点群消息分布"></svg>
+              <div class="pulse-axis hourly-axis mono">
+                <span>00:00</span>
+                <span>04:00</span>
+                <span>08:00</span>
+                <span>12:00</span>
+                <span>16:00</span>
+                <span>20:00</span>
+                <span>24:00</span>
+              </div>
+            </div>
+
+            <div class="hourly-periods" id="hourly-periods"></div>
           </div>
         </div>
 
@@ -1509,6 +1536,181 @@
     document.querySelectorAll("[data-ms-idx]").forEach((btn) => {
       btn.classList.toggle("active", Number(btn.dataset.msIdx) === idx);
     });
+
+    renderHourlyChart(item);
+  }
+
+  function renderHourlyChart(item) {
+    const svg = $("hourly-svg");
+    const dateTag = $("hourly-date-tag");
+    const readoutTag = $("hourly-readout-tag");
+    const periodsEl = $("hourly-periods");
+    if (!svg || !item) return;
+
+    if (dateTag) dateTag.textContent = item.date || "--";
+
+    const rawHourly = Array.isArray(item.hourly) && item.hourly.length === 24 ? item.hourly : null;
+    if (!rawHourly) {
+      svg.innerHTML = "";
+      if (readoutTag) readoutTag.textContent = "暂无分时数据";
+      if (periodsEl) periodsEl.innerHTML = "";
+      return;
+    }
+
+    const hourly = rawHourly.map((v) => Number(v) || 0);
+    const total = hourly.reduce((acc, v) => acc + v, 0);
+    const maxVal = Math.max(...hourly, 1);
+
+    let peakHour = 0;
+    for (let h = 1; h < 24; h++) {
+      if (hourly[h] > hourly[peakHour]) peakHour = h;
+    }
+
+    const pad2 = (h) => String(h).padStart(2, "0");
+    const fmtPct = (v) => (total > 0 ? ((v / total) * 100).toFixed(1) : "0.0");
+
+    const W_VIEW = 560;
+    const H_VIEW = 144;
+    const padL = 8;
+    const padR = 8;
+    const padT = 14;
+    const padB = 12;
+    const chartW = W_VIEW - padL - padR;
+    const chartH = H_VIEW - padT - padB;
+    const baseY = padT + chartH;
+    const step = chartW / 24;
+    const barW = Math.max(8, step * 0.62);
+
+    const pts = hourly.map((val, h) => {
+      const x = padL + (h + 0.5) * step;
+      const y = total > 0 ? baseY - (val / maxVal) * (chartH - 6) : baseY;
+      return { x, y, val, h };
+    });
+
+    let linePath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const tension = 0.16;
+      const cp1x = p1.x + (p2.x - p0.x) * tension;
+      const cp1y = Math.min(baseY, Math.max(padT, p1.y + (p2.y - p0.y) * tension));
+      const cp2x = p2.x - (p3.x - p1.x) * tension;
+      const cp2y = Math.min(baseY, Math.max(padT, p2.y - (p3.y - p1.y) * tension));
+      linePath += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    const areaPath = `${linePath} L ${pts[23].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+
+    const gridYs = [0.25, 0.5, 0.75, 1].map((r) => (baseY - r * (chartH - 6)).toFixed(1));
+    const gridHtml = gridYs
+      .map(
+        (gy) =>
+          `<line x1="${padL}" y1="${gy}" x2="${W_VIEW - padR}" y2="${gy}" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="3 3" />`
+      )
+      .join("");
+
+    const barsHtml = pts
+      .map((p) => {
+        const hBar = p.val > 0 ? Math.max(3, baseY - p.y) : 2;
+        const yBar = p.val > 0 ? p.y : baseY - 2;
+        const isPeak = total > 0 && p.h === peakHour;
+        const fill = isPeak ? "var(--accent-seal)" : "var(--accent-cobalt)";
+        const opacity = p.val === 0 ? "0.14" : isPeak ? "0.78" : "0.28";
+        return `<rect class="hourly-bar" data-hour-idx="${p.h}" x="${(p.x - barW / 2).toFixed(1)}" y="${yBar.toFixed(1)}" width="${barW.toFixed(1)}" height="${hBar.toFixed(1)}" rx="2.5" fill="${fill}" fill-opacity="${opacity}" />`;
+      })
+      .join("");
+
+    const hitHtml = pts
+      .map((p) => {
+        const hx = padL + p.h * step;
+        return `<rect class="hourly-hit" data-hour-hit="${p.h}" x="${hx.toFixed(1)}" y="0" width="${step.toFixed(1)}" height="${H_VIEW}" fill="transparent" tabindex="0" role="button" aria-label="${pad2(p.h)}:00–${pad2(p.h + 1)}:00 ${p.val} 条" />`;
+      })
+      .join("");
+
+    const initPt = pts[peakHour];
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="hourlyAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent-cobalt)" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="var(--accent-cobalt)" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+      ${gridHtml}
+      <line x1="${padL}" y1="${baseY}" x2="${W_VIEW - padR}" y2="${baseY}" stroke="var(--border)" stroke-width="1" />
+      ${total > 0 ? `<path d="${areaPath}" fill="url(#hourlyAreaGrad)" pointer-events="none" />` : ""}
+      ${barsHtml}
+      ${total > 0 ? `<path d="${linePath}" fill="none" stroke="var(--accent-cobalt)" stroke-width="1.65" stroke-linejoin="round" pointer-events="none" />` : ""}
+      <line id="hourly-crosshair" x1="${initPt.x.toFixed(1)}" y1="${padT - 4}" x2="${initPt.x.toFixed(1)}" y2="${baseY}" stroke="var(--accent-seal)" stroke-width="1.05" stroke-dasharray="3 2" pointer-events="none" ${total === 0 ? 'opacity="0"' : ""} />
+      <circle id="hourly-active-dot" cx="${initPt.x.toFixed(1)}" cy="${initPt.y.toFixed(1)}" r="3.4" fill="var(--accent-seal)" stroke="var(--surface)" stroke-width="1.4" pointer-events="none" ${total === 0 ? 'opacity="0"' : ""} />
+      ${hitHtml}
+    `;
+
+    const highlightHour = (h, isHover) => {
+      const pt = pts[h];
+      if (!pt) return;
+      if (readoutTag) {
+        if (total === 0) {
+          readoutTag.textContent = "当日暂无消息";
+        } else if (isHover) {
+          readoutTag.textContent = `${pad2(h)}:00–${pad2(h + 1)}:00 · ${formatNum(pt.val)} 条 (${fmtPct(pt.val)}%)`;
+        } else {
+          readoutTag.textContent = `峰值 ${pad2(h)}:00–${pad2(h + 1)}:00 · ${formatNum(pt.val)} 条 (${fmtPct(pt.val)}%)`;
+        }
+      }
+      const line = $("hourly-crosshair");
+      const dot = $("hourly-active-dot");
+      if (line && total > 0) {
+        line.setAttribute("x1", pt.x.toFixed(1));
+        line.setAttribute("x2", pt.x.toFixed(1));
+      }
+      if (dot && total > 0) {
+        dot.setAttribute("cx", pt.x.toFixed(1));
+        dot.setAttribute("cy", pt.y.toFixed(1));
+      }
+      svg.querySelectorAll(".hourly-bar").forEach((bar) => {
+        const bh = Number(bar.dataset.hourIdx);
+        const bVal = hourly[bh] || 0;
+        if (total > 0 && bh === h) {
+          bar.setAttribute("fill", "var(--accent-seal)");
+          bar.setAttribute("fill-opacity", "0.86");
+        } else {
+          bar.setAttribute("fill", "var(--accent-cobalt)");
+          bar.setAttribute("fill-opacity", bVal === 0 ? "0.14" : "0.28");
+        }
+      });
+    };
+
+    highlightHour(peakHour, false);
+
+    svg.querySelectorAll(".hourly-hit").forEach((el) => {
+      const h = Number(el.dataset.hourHit);
+      el.addEventListener("mouseenter", () => highlightHour(h, true));
+      el.addEventListener("focus", () => highlightHour(h, true));
+      el.addEventListener("click", () => highlightHour(h, true));
+    });
+    svg.onmouseleave = () => highlightHour(peakHour, false);
+
+    if (periodsEl) {
+      const slices = [
+        { label: "凌晨 00–06", sum: hourly.slice(0, 6).reduce((a, b) => a + b, 0) },
+        { label: "上午 06–12", sum: hourly.slice(6, 12).reduce((a, b) => a + b, 0) },
+        { label: "下午 12–18", sum: hourly.slice(12, 18).reduce((a, b) => a + b, 0) },
+        { label: "晚间 18–24", sum: hourly.slice(18, 24).reduce((a, b) => a + b, 0) },
+      ];
+      const maxSlice = Math.max(...slices.map((s) => s.sum), 0);
+      periodsEl.innerHTML = slices
+        .map((s) => {
+          const isTop = total > 0 && s.sum === maxSlice;
+          return `
+            <div class="hourly-period-card ${isTop ? "is-top" : ""}">
+              <span class="hourly-period-label">${s.label}</span>
+              <span class="mono hourly-period-val">${formatNum(s.sum)} 条 <small>${fmtPct(s.sum)}%</small></span>
+            </div>
+          `;
+        })
+        .join("");
+    }
   }
 
   function bindFeedCardEvents(container) {

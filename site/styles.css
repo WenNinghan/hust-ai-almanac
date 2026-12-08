@@ -1204,7 +1204,16 @@ textarea {
   align-items: start;
 }
 
-.pulse-panel {
+.pulse-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 72px;
+}
+
+.pulse-panel,
+.hourly-panel {
   background: var(--surface);
   border-radius: 14px;
   padding: 20px 22px;
@@ -1212,6 +1221,101 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.hourly-panel {
+  padding: 18px 22px;
+  gap: 12px;
+}
+
+.hourly-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hourly-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hourly-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.hourly-date-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-cobalt);
+}
+
+.hourly-readout-tag {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+#hourly-svg {
+  width: 100%;
+  height: 158px;
+  display: block;
+  overflow: visible;
+  cursor: crosshair;
+}
+
+.hourly-hit:focus {
+  outline: none;
+}
+
+.hourly-periods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.hourly-period-card {
+  background: var(--surface-muted);
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background-color 0.14s ease;
+}
+
+.hourly-period-card.is-top {
+  background: color-mix(in srgb, var(--accent-cobalt) 12%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-cobalt) 30%, transparent);
+}
+
+.hourly-period-label {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.hourly-period-card.is-top .hourly-period-label {
+  color: var(--accent-cobalt);
+  font-weight: 500;
+}
+
+.hourly-period-val {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hourly-period-val small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .pulse-head {
@@ -1924,6 +2028,14 @@ textarea {
 
   .pulse-view {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pulse-main-col {
+    position: static;
+  }
+
+  .hourly-periods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .palette-box[data-cols="2"] .palette-results,
