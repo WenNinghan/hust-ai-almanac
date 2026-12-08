@@ -1009,9 +1009,24 @@
     const modelBadge = $("reader-model-badge");
     if (modelBadge) {
       if (item.tested_model) {
-        modelBadge.textContent = `✦ ${item.tested_model}`;
+        const vendor = window.AlmanacModelIcons?.getVendor(item.tested_model) || "";
+        modelBadge.dataset.vendor = vendor;
+        modelBadge.innerHTML = "";
+        if (vendor) {
+          const img = document.createElement("img");
+          img.className = "model-brand-icon";
+          img.dataset.vendor = vendor;
+          img.src = `vendor/model-icons/${vendor}.svg`;
+          img.alt = "";
+          img.setAttribute("aria-hidden", "true");
+          modelBadge.appendChild(img);
+        }
+        const txt = document.createElement("span");
+        txt.textContent = item.tested_model;
+        modelBadge.appendChild(txt);
         modelBadge.classList.remove("hidden");
       } else {
+        delete modelBadge.dataset.vendor;
         modelBadge.textContent = "";
         modelBadge.classList.add("hidden");
       }

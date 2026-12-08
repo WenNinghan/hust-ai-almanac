@@ -1072,7 +1072,7 @@
               .map(
                 ([m, cnt]) => `
               <button type="button" class="tag-pill ${state.fileModel === m ? "active" : ""}" data-file-model="${escHtml(m)}">
-                <span>✦ ${escHtml(m)}</span>
+                ${modelBrandIconHtml(m)}<span>${escHtml(m)}</span>
                 <span class="tag-count">${cnt}</span>
               </button>
             `
@@ -1097,8 +1097,11 @@
 
         let leftBadgeHtml = `<span class="vault-type-badge status-${vm.status}" title="${escHtml(vm.label)}" aria-label="${escHtml(vm.label)}">${icon}</span>`;
         if (readable && ext) {
+          const vendor = r.tested_model ? getModelVendor(r.tested_model) : "";
           leftBadgeHtml = `<span class="file-ext-chip mono" data-ext="${escHtml(ext)}">${escHtml(ext.toUpperCase())}</span>${
-            r.tested_model ? `<span class="file-model-chip" title="测试模型">✦ ${escHtml(r.tested_model)}</span>` : ""
+            r.tested_model
+              ? `<span class="file-model-chip" data-vendor="${escHtml(vendor)}" title="测试模型">${modelBrandIconHtml(r.tested_model)}<span>${escHtml(r.tested_model)}</span></span>`
+              : ""
           }${metaStats.length ? `<span class="file-meta-pill mono">${escHtml(metaStats.join(" · "))}</span>` : ""}`;
         }
 
@@ -1737,6 +1740,33 @@
     });
   }
 
+  function getModelVendor(modelName) {
+    const s = String(modelName || "").toLowerCase();
+    if (!s) return "";
+    if (/gemini/.test(s)) return "gemini";
+    if (/claude|opus|fable|sonnet|haiku/.test(s)) return "claude";
+    if (/gpt|openai|codex|astra|sol/.test(s)) return "openai";
+    if (/glm|zhipu|chatglm/.test(s)) return "zhipu";
+    if (/minimax/.test(s)) return "minimax";
+    if (/step/.test(s)) return "stepfun";
+    if (/deepseek/.test(s)) return "deepseek";
+    if (/qwen/.test(s)) return "qwen";
+    if (/kimi|moonshot/.test(s)) return "kimi";
+    if (/hy4|hunyuan|混元/.test(s)) return "hunyuan";
+    return "";
+  }
+
+  function modelBrandIconHtml(modelName) {
+    const vendor = getModelVendor(modelName);
+    if (!vendor) return `<span class="model-brand-fallback" aria-hidden="true"></span>`;
+    return `<img class="model-brand-icon" data-vendor="${escHtml(vendor)}" src="vendor/model-icons/${escHtml(vendor)}.svg" alt="" aria-hidden="true" />`;
+  }
+
+  window.AlmanacModelIcons = {
+    getVendor: getModelVendor,
+    iconHtml: modelBrandIconHtml,
+  };
+
   /* ==================== READING DRAWER ==================== */
   function openDrawer(id) {
     const entry = state.entryMap.get(id);
@@ -2040,7 +2070,7 @@
       const icon = VAULT_ICONS[r.type] || VAULT_ICONS.file;
       const readable = isReadableFile(r);
       const subParts = [];
-      if (r.tested_model) subParts.push(`✦ ${r.tested_model}`);
+      if (r.tested_model) subParts.push(r.tested_model);
       subParts.push(r.host || "群文件");
       if (r.date) subParts.push(r.date);
       return `
