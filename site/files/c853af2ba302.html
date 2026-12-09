@@ -1,0 +1,3675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界杯标准任意球流体与刚体动力学实验室 | FIFA World Cup Free-Kick Aero Lab</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #070d19;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    input[type="range"] {
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .tab-btn-active {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .cam-btn-active {
+      background: #10b981 !important;
+      color: #022c22 !important;
+      font-weight: 600;
+    }
+    .preset-btn-active {
+      border-color: #34d399 !important;
+      background: rgba(16, 185, 129, 0.16) !important;
+      color: #6ee7b7 !important;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30">
+
+  <!-- Top Bar -->
+  <header class="glass-panel sticky top-0 z-30 border-b border-slate-800 px-3 sm:px-5 py-2.5">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-sm">
+          RK4
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">世界杯标准任意球流体与刚体动力学实验室</h1>
+            <span class="hidden md:inline-block text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300 border border-emerald-500/30">
+              IFAB / FIFA World Cup: 105×68m · 球门 7.32×2.44m · 柱径 12cm · 人墙 ≥9.15m
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">
+            三维刚体偏心冲量碰撞 + 四阶龙格-库塔 (RK4, Δt=1ms) 求解阻力危机 CD(Re,Sp)、Magnus 升力与低旋卡门涡街蝴蝶球脉动
+          </p>
+        </div>
+      </div>
+
+      <!-- Scoreboard & Visual Toggles -->
+      <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-3 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70 text-xs">
+          <div>进球 <span id="statGoals" class="font-bold text-emerald-400">0</span>/<span id="statShots" class="text-slate-300">0</span></div>
+          <div class="text-slate-600">|</div>
+          <div>死角 <span id="statCorners" class="font-bold text-amber-400">0</span></div>
+          <div class="text-slate-600 hidden sm:inline">|</div>
+          <div class="hidden sm:block">极速 <span id="statMaxSpeed" class="font-bold text-sky-400">0.0</span> <span class="text-[10px] text-slate-400">km/h</span></div>
+        </div>
+
+        <button id="btnTogglePreview" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-emerald-400/60 transition" title="开启后拖动触球点即可实时预览完整RK4气动轨迹">
+          风洞预览: 关
+        </button>
+        <button id="btnToggleVectors" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-sky-500/50 bg-sky-500/15 text-sky-300 hover:border-sky-400 transition" title="显示球体飞行中的重力、空气阻力、Magnus力与非定常涡升力矢量">
+          3D力矢量: 开
+        </button>
+        <button id="btnToggleBaseline" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-amber-400/60 transition" title="对比无Magnus旋转效应与真空抛物线基准轨迹">
+          基准对比: 关
+        </button>
+        <button id="btnToggleTargets" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 hover:border-amber-400 transition" title="在球门左右上角显示理论死角靶环">
+          死角靶环: 开
+        </button>
+        <button id="btnToggleSound" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:border-emerald-400 transition">
+          音效: 开
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-2.5 sm:p-4 grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+
+    <!-- Left/Center: 3D Pitch + Telemetry (8 cols on XL) -->
+    <section class="xl:col-span-8 flex flex-col gap-3.5 min-w-0">
+
+      <!-- 3D Viewport Card -->
+      <div class="glass-panel rounded-xl overflow-hidden flex flex-col relative shadow-xl">
+        <!-- Viewport Container -->
+        <div id="viewportContainer" class="relative w-full h-[380px] sm:h-[460px] lg:h-[510px] bg-slate-950 select-none overflow-hidden">
+          <canvas id="pitch3DCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- Top-Left Live Aerodynamic HUD -->
+          <div class="absolute top-2.5 left-2.5 z-10 pointer-events-none flex flex-col gap-1.5 max-w-[270px] sm:max-w-xs">
+            <div class="bg-slate-950/80 backdrop-blur-md border border-slate-700/70 rounded-lg px-2.5 py-2 text-[11px] leading-relaxed">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-400">瞬时球速 V</span>
+                <span class="font-mono font-semibold text-white"><span id="hudSpeedKmh">0.0</span> km/h (<span id="hudSpeedMs">0.0</span> m/s)</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-400">瞬时转速 ω</span>
+                <span class="font-mono font-semibold text-pink-300"><span id="hudSpinRpm">0</span> rpm (<span id="hudSpinRad">0.0</span> rad/s)</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-400">雷诺数 Re / 旋转比 Sp</span>
+                <span class="font-mono text-sky-300"><span id="hudRe">0.00</span>×10⁵ / <span id="hudSp">0.000</span></span>
+              </div>
+              <div class="flex items-center justify-between gap-3 mt-0.5 pt-1 border-t border-slate-800">
+                <span class="text-slate-400">边界层流态</span>
+                <span id="hudRegimeBadge" class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-slate-800 text-slate-300">待发球</span>
+              </div>
+            </div>
+
+            <!-- Color Legend for Trajectory Ribbon -->
+            <div class="hidden sm:flex items-center gap-1.5 bg-slate-950/75 border border-slate-800 rounded-md px-2 py-1 text-[10px] text-slate-300">
+              <span>轨迹着色(Re流态):</span>
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span><span>超临界低阻</span>
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span><span>阻力危机区</span>
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500"></span><span>亚临界高阻</span>
+            </div>
+          </div>
+
+          <!-- Top-Right Camera Switcher -->
+          <div class="absolute top-2.5 right-2.5 z-10 flex flex-wrap justify-end gap-1 max-w-[260px] sm:max-w-none">
+            <button type="button" data-cam="kicker" class="cam-btn cam-btn-active text-[11px] px-2.5 py-1 rounded-md bg-slate-900/85 text-slate-200 border border-slate-700/80 hover:border-emerald-400 transition">
+              主罚视角
+            </button>
+            <button type="button" data-cam="follow" class="cam-btn text-[11px] px-2.5 py-1 rounded-md bg-slate-900/85 text-slate-200 border border-slate-700/80 hover:border-emerald-400 transition">
+              跟球追踪
+            </button>
+            <button type="button" data-cam="side" class="cam-btn text-[11px] px-2.5 py-1 rounded-md bg-slate-900/85 text-slate-200 border border-slate-700/80 hover:border-emerald-400 transition">
+              侧视剖面
+            </button>
+            <button type="button" data-cam="top" class="cam-btn text-[11px] px-2.5 py-1 rounded-md bg-slate-900/85 text-slate-200 border border-slate-700/80 hover:border-emerald-400 transition">
+              俯视(拖球位)
+            </button>
+            <button type="button" data-cam="keeper" class="cam-btn text-[11px] px-2.5 py-1 rounded-md bg-slate-900/85 text-slate-200 border border-slate-700/80 hover:border-emerald-400 transition">
+              门后视角
+            </button>
+          </div>
+
+          <!-- Center Shot Outcome Toast -->
+          <div id="shotBanner" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-4 py-2 rounded-xl border backdrop-blur-md shadow-2xl text-center transition-all">
+            <div id="shotBannerTitle" class="text-base sm:text-lg font-extrabold tracking-wide"></div>
+            <div id="shotBannerSub" class="text-xs text-slate-200 mt-0.5"></div>
+          </div>
+
+          <!-- Vector Legend (bottom-left inside viewport) -->
+          <div id="vectorLegend" class="absolute bottom-2.5 left-2.5 z-10 pointer-events-none hidden sm:flex items-center gap-2.5 bg-slate-950/80 border border-slate-800 rounded-md px-2.5 py-1 text-[10px]">
+            <span class="text-slate-400">3D力矢量:</span>
+            <span class="text-amber-400 font-medium">● 阻力 F_D</span>
+            <span class="text-pink-400 font-medium">● Magnus力 F_M</span>
+            <span class="text-violet-400 font-medium">● 涡脱脉动 F_K</span>
+            <span class="text-slate-300 font-medium">● 重力 F_g</span>
+          </div>
+
+          <!-- Bottom-right hint -->
+          <div id="viewportHint" class="absolute bottom-2.5 right-2.5 z-10 pointer-events-none text-[10px] text-slate-300 bg-slate-950/75 border border-slate-800 px-2 py-1 rounded">
+            鼠标拖拽旋转视角 · 滚轮缩放 · 空格键直接射门
+          </div>
+        </div>
+
+        <!-- Primary Action Toolbar under 3D Canvas -->
+        <div class="bg-slate-900/95 border-t border-slate-800 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center flex-wrap gap-2">
+            <button id="btnShoot" type="button" class="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
+              <span>▶ 开球射门</span>
+              <span class="text-[11px] font-normal opacity-80">(Space)</span>
+            </button>
+            <button id="btnSlowReplay" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 text-xs font-medium transition">
+              0.25× 慢镜重放
+            </button>
+            <button id="btnResetBall" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">
+              重摆足球
+            </button>
+            <button id="btnClearGhosts" type="button" class="px-3 py-2 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-slate-300 border border-slate-700/80 text-xs transition">
+              清空历史轨迹 (<span id="ghostCountLabel">0</span>)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="chkKeepGhosts" type="checkbox" checked class="rounded border-slate-600 text-emerald-500 focus:ring-0" />
+              <span>保留幽灵对比轨迹</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fluid & Rigid-Body Telemetry Card -->
+      <div class="glass-panel rounded-xl p-3.5 flex flex-col gap-3">
+        <!-- 4 Quantitative KPI Readout Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+            <div class="text-[11px] text-slate-400">出球初速 v₀ & 发射角</div>
+            <div id="kpiLaunchVel" class="text-sm sm:text-base font-bold font-mono text-emerald-300 mt-0.5">-- km/h</div>
+            <div id="kpiLaunchAngles" class="text-[11px] text-slate-400 font-mono mt-0.5">仰角 --° | 偏角 --°</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+            <div class="text-[11px] text-slate-400">初始角速度 ω₀ & 旋轴</div>
+            <div id="kpiLaunchSpin" class="text-sm sm:text-base font-bold font-mono text-pink-300 mt-0.5">-- rpm</div>
+            <div id="kpiSpinComponents" class="text-[11px] text-slate-400 font-mono mt-0.5">侧旋 -- | 上/下旋 --</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+            <div class="text-[11px] text-slate-400">初始 Re₀ / 旋转参数 Sp₀</div>
+            <div id="kpiReSp" class="text-sm sm:text-base font-bold font-mono text-sky-300 mt-0.5">Re --</div>
+            <div id="kpiCrisisNote" class="text-[11px] text-slate-400 mt-0.5">临界 Re_c = --</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+            <div class="text-[11px] text-slate-400">弧线横向偏移 & 过墙/到门高度</div>
+            <div id="kpiDeflection" class="text-sm sm:text-base font-bold font-mono text-amber-300 mt-0.5">Δy = -- m</div>
+            <div id="kpiClearance" class="text-[11px] text-slate-400 font-mono mt-0.5">过墙 --m | 门线 --m</div>
+          </div>
+        </div>
+
+        <!-- Telemetry Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-telem="re" class="telem-tab tab-btn-active text-xs px-2.5 py-1 rounded-md border border-slate-700 text-slate-300 transition">
+              雷诺数 Re(t) 与阻力危机
+            </button>
+            <button type="button" data-telem="coeff" class="telem-tab text-xs px-2.5 py-1 rounded-md border border-slate-700 text-slate-300 transition">
+              气动系数 C_D / C_L 演化
+            </button>
+            <button type="button" data-telem="forces" class="telem-tab text-xs px-2.5 py-1 rounded-md border border-slate-700 text-slate-300 transition">
+              气动力分量 |F_D|, |F_M|, |F_K| (N)
+            </button>
+            <button type="button" data-telem="theory" class="telem-tab text-xs px-2.5 py-1 rounded-md border border-slate-700 text-slate-300 transition">
+              物理方程与风洞模型说明
+            </button>
+          </div>
+          <div id="telemSummaryTag" class="text-[11px] text-slate-400 font-mono">
+            RK4 步长 Δt = 0.001s (1000 Hz)
+          </div>
+        </div>
+
+        <!-- Chart Container (Fixed height per Chart.js rule) -->
+        <div id="telemChartWrap" class="relative h-56 w-full">
+          <canvas id="telemetryChart"></canvas>
+        </div>
+
+        <!-- Physics Theory Panel (Hidden unless tab="theory") -->
+        <div id="telemTheoryWrap" class="hidden text-xs text-slate-300 leading-relaxed space-y-2 bg-slate-950/60 p-3 rounded-lg border border-slate-800 max-h-56 overflow-y-auto">
+          <div>
+            <span class="font-semibold text-emerald-300">1. 三维刚体偏心冲量-动量碰撞 (Stronge / Goldsmith 刚体斜碰撞理论)：</span>
+            设球质量 <code class="text-sky-300">m = 0.432 kg</code>、半径 <code class="text-sky-300">R = 0.1098 m</code>（FIFA Quality Pro 周长 69.0 cm）、薄球壳转动惯量 <code class="text-sky-300">I = (2/3)mR²</code>，摆腿有效冲击质量 <code class="text-sky-300">M_f = 2.20 kg</code>。在球后半球触球点 <code class="text-sky-300">r_c(ex, ey)</code> 处，将脚面速度分解为法向压缩速度与切向滑移速度，法向冲量 <code class="text-sky-300">J_n = (1+e_n) m_eff,n v_n</code>，切向粘着冲量受库仑摩擦锥 <code class="text-sky-300">|J_t| ≤ μ J_n</code> 截断（切向有效质量满足 <code class="text-sky-300">1/m_eff,t = 1/m + 1/M_f + R²/I = 5/(2m) + 1/M_f</code>），直接解出初速度 <code class="text-sky-300">v₀ = (J_n n_in + J_t)/m</code> 与初始角速度矢量 <code class="text-sky-300">ω₀ = (r_c × J_t)/I</code>。
+          </div>
+          <div>
+            <span class="font-semibold text-amber-300">2. 雷诺数阻力危机与旋转增阻 (Goff &amp; Carré 2010; Asai et al. 2007; 2026 Trionda 风洞数据)：</span>
+            瞬时雷诺数 <code class="text-sky-300">Re = U·D/ν</code>，无旋阻力系数遵循边界层层流-湍流转捩 Logistic 曲线 <code class="text-sky-300">C_D0(Re) = C_D,sup + (C_D,sub - C_D,sup)/[1 + exp((Re - Re_c)/ΔRe)]</code>，叠加旋转诱导压差增阻 <code class="text-sky-300">ΔC_D(Sp) = k_DS · Sp^1.2</code>。当球速在飞行中段衰减穿过临界雷诺数 <code class="text-sky-300">Re_c</code> 时，尾流分离点前移，阻力系数陡增，形成高速任意球末段“突然掉速下坠”现象。
+          </div>
+          <div>
+            <span class="font-semibold text-pink-300">3. 三维 Magnus 升力与低旋卡门涡街蝴蝶球脉动 (Hong &amp; Asai 2014)：</span>
+            Magnus 力方向严格取 <code class="text-sky-300">(ω × v_rel) / |ω × v_rel|</code>，横向有效旋转参数 <code class="text-sky-300">Sp_⊥ = |ω × v_rel| R / U²</code> 经饱和曲线计算 <code class="text-sky-300">C_L(Sp_⊥, Re)</code>；当 <code class="text-sky-300">Sp &lt; 0.08</code>（正脚背近零旋转敲击）时，球面拼块接缝不对称与尾流大尺度涡环脱落（Strouhal 数 <code class="text-sky-300">St ≈ 0.033</code>，对应 <code class="text-sky-300">f ≈ 3.5 Hz</code>）未被旋转相位平均抵消，产生峰值约 <code class="text-sky-300">1.8–2.2 N</code> 的非定常横向/垂向摆动气动力（电梯球/蝴蝶球）。同时角速度受气动粘性阻尼力矩 <code class="text-sky-300">T_d = -½ ρ R⁵ C_M |ω|ω</code> 衰减。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Console: Controls (4 cols on XL) -->
+    <aside class="xl:col-span-4 glass-panel rounded-xl p-3.5 flex flex-col gap-3 h-fit">
+      <!-- 3 Control Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-950/70 p-1 rounded-lg border border-slate-800">
+        <button type="button" data-panel="kick" class="ctrl-tab tab-btn-active text-xs font-medium py-1.5 px-2 rounded-md border border-transparent transition">
+          1. 触球与脚法
+        </button>
+        <button type="button" data-panel="wall" class="ctrl-tab text-xs font-medium py-1.5 px-2 rounded-md border border-transparent text-slate-300 transition">
+          2. 球位与人墙
+        </button>
+        <button type="button" data-panel="aero" class="ctrl-tab text-xs font-medium py-1.5 px-2 rounded-md border border-transparent text-slate-300 transition">
+          3. 用球与流场
+        </button>
+      </div>
+
+      <!-- PANEL 1: Kick & Contact Point -->
+      <div id="panel-kick" class="ctrl-panel flex flex-col gap-3">
+        <!-- Classic Technique Presets -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-slate-200">经典任意球脚法预设 (点击载入并可自由微调)</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-2 gap-1.5">
+            <button type="button" data-tech="beckham" class="tech-preset preset-btn-active text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 transition">
+              <div class="text-xs font-semibold">内脚背香蕉球</div>
+              <div class="text-[10px] text-slate-400">高侧旋绕墙死角</div>
+            </button>
+            <button type="button" data-tech="carlos" class="tech-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 transition">
+              <div class="text-xs font-semibold">外脚背重炮弧线</div>
+              <div class="text-[10px] text-slate-400">卡洛斯反常规外旋</div>
+            </button>
+            <button type="button" data-tech="knuckle" class="tech-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 transition">
+              <div class="text-xs font-semibold">正脚背电梯/蝴蝶球</div>
+              <div class="text-[10px] text-slate-400">近零旋尾流涡脱飘忽</div>
+            </button>
+            <button type="button" data-tech="dipper" class="tech-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 transition">
+              <div class="text-xs font-semibold">上旋落叶球</div>
+              <div class="text-[10px] text-slate-400">提拉上旋过墙急坠</div>
+            </button>
+            <button type="button" data-tech="underwall" class="tech-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 transition">
+              <div class="text-xs font-semibold">贴地斩</div>
+              <div class="text-[10px] text-slate-400">钻起跳人墙脚底</div>
+            </button>
+            <button type="button" data-tech="chip" class="tech-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 transition">
+              <div class="text-xs font-semibold">勺子下旋挑射</div>
+              <div class="text-[10px] text-slate-400">底部切球强下旋滞空</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2D Interactive Ball Rear Hemisphere Strike Pad -->
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex flex-col sm:flex-row xl:flex-col items-center gap-3">
+          <div class="relative flex-shrink-0">
+            <canvas id="strikePadCanvas" width="196" height="196" class="w-[184px] h-[184px] rounded-xl bg-slate-900 border border-slate-700/80 cursor-crosshair touch-none"></canvas>
+            <button id="btnCenterContact" type="button" class="absolute bottom-1.5 right-1.5 text-[10px] px-1.5 py-0.5 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600">
+              归中
+            </button>
+          </div>
+
+          <div class="w-full space-y-2 text-xs">
+            <div class="text-[11px] text-slate-400 leading-snug">
+              直接<span class="text-emerald-300 font-medium">拖动球面红点</span>改变后半球触球部位 <code class="text-slate-200">(ex, ey)</code>，粉线指示碰撞诱导旋转轴，绿箭头指示切向搓球方向。
+            </div>
+            <!-- ex control -->
+            <div>
+              <div class="flex items-center justify-between mb-0.5">
+                <label for="numEx" class="text-slate-300">水平触球偏移 e_x (cm) <span class="text-[10px] text-slate-500">[右+ / 左-]</span></label>
+                <input id="numEx" type="number" min="-9.5" max="9.5" step="0.1" value="4.5" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-xs text-emerald-300" />
+              </div>
+              <input id="rngEx" type="range" min="-9.5" max="9.5" step="0.1" value="4.5" class="w-full h-1.5" />
+            </div>
+            <!-- ey control -->
+            <div>
+              <div class="flex items-center justify-between mb-0.5">
+                <label for="numEy" class="text-slate-300">垂直触球偏移 e_y (cm) <span class="text-[10px] text-slate-500">[上+ / 下-]</span></label>
+                <input id="numEy" type="number" min="-9.5" max="9.5" step="0.1" value="-2.8" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-xs text-emerald-300" />
+              </div>
+              <input id="rngEy" type="range" min="-9.5" max="9.5" step="0.1" value="-2.8" class="w-full h-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Foot Swing Force & Angle Sliders -->
+        <div class="space-y-2.5 text-xs bg-slate-950/50 border border-slate-800/90 rounded-xl p-2.5">
+          <!-- Foot Swing Speed / Impulse Power -->
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numFootSpeed" class="text-slate-300">摆腿击球速度 V_foot (m/s) <span id="lblPeakForce" class="text-[10px] text-amber-300 ml-1">≈1450 N</span></label>
+              <input id="numFootSpeed" type="number" min="9.0" max="27.5" step="0.1" value="21.9" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngFootSpeed" type="range" min="9.0" max="27.5" step="0.1" value="21.9" class="w-full h-1.5" />
+          </div>
+
+          <!-- Horizontal Aim Angle -->
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numAimDeg" class="text-slate-300">水平摆腿方向角 ψ (°) <span class="text-[10px] text-slate-500">[左- / 右+]</span></label>
+              <input id="numAimDeg" type="number" min="-38" max="38" step="0.5" value="18.2" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngAimDeg" type="range" min="-38" max="38" step="0.5" value="18.2" class="w-full h-1.5" />
+          </div>
+
+          <!-- Vertical Swing Loft Angle -->
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numLoftDeg" class="text-slate-300">摆腿垂直仰角 θ (°)</label>
+              <input id="numLoftDeg" type="number" min="1.5" max="42" step="0.5" value="22.8" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngLoftDeg" type="range" min="1.5" max="42" step="0.5" value="22.8" class="w-full h-1.5" />
+          </div>
+
+          <!-- Tangential Brush / Wrap Angle -->
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numBrushDeg" class="text-slate-300">脚面切向包球/提拉角 β (°) <span class="text-[10px] text-slate-500">[搓弧线/落叶]</span></label>
+              <input id="numBrushDeg" type="number" min="-25" max="25" step="0.5" value="17.5" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngBrushDeg" type="range" min="-25" max="25" step="0.5" value="17.5" class="w-full h-1.5" />
+          </div>
+
+          <!-- Boot-Ball Friction Coefficient -->
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numMuFoot" class="text-slate-300">鞋面-球面摩擦系数 μ_s</label>
+              <input id="numMuFoot" type="number" min="0.18" max="0.88" step="0.01" value="0.78" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngMuFoot" type="range" min="0.18" max="0.88" step="0.01" value="0.78" class="w-full h-1.5" />
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Spot Placement & IFAB Wall Rules -->
+      <div id="panel-wall" class="ctrl-panel hidden flex-col gap-3 text-xs">
+        <div>
+          <div class="font-semibold text-slate-200 mb-1.5">任意球摆放位置预设 (俯视视角也可直接鼠标拖拽足球)</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-spot="center20" class="spot-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60">
+              <div class="font-semibold">弧顶正中 20.5m</div>
+              <div class="text-[10px] text-slate-400">x=20.5m, y=0.0m</div>
+            </button>
+            <button type="button" data-spot="left22" class="spot-preset preset-btn-active text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60">
+              <div class="font-semibold">左肋黄金位 22m</div>
+              <div class="text-[10px] text-slate-400">x=22.0m, y=-7.5m</div>
+            </button>
+            <button type="button" data-spot="right24" class="spot-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60">
+              <div class="font-semibold">右肋内切位 23.5m</div>
+              <div class="text-[10px] text-slate-400">x=23.5m, y=+8.5m</div>
+            </button>
+            <button type="button" data-spot="carlos35" class="spot-preset text-left px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60">
+              <div class="font-semibold">卡洛斯超远 35m</div>
+              <div class="text-[10px] text-slate-400">x=35.0m, y=+2.5m</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Spot X & Y coordinates -->
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 space-y-2.5">
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numSpotX" class="text-slate-300">距球门线纵向距离 x (m) <span class="text-[10px] text-slate-500">[禁区线 16.5m]</span></label>
+              <input id="numSpotX" type="number" min="8.0" max="42.0" step="0.5" value="22.0" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngSpotX" type="range" min="8.0" max="42.0" step="0.5" value="22.0" class="w-full h-1.5" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numSpotY" class="text-slate-300">球场横向坐标 y (m) <span class="text-[10px] text-slate-500">[左-30 ~ 右+30]</span></label>
+              <input id="numSpotY" type="number" min="-30.0" max="30.0" step="0.5" value="-6.5" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngSpotY" type="range" min="-30.0" max="30.0" step="0.5" value="-6.5" class="w-full h-1.5" />
+          </div>
+          <div id="spotRuleHint" class="text-[11px] text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/20 rounded px-2 py-1">
+            符合 IFAB 直接任意球位置规定（禁区外，白色喷雾圆弧标示 9.15m 最小人墙退距）。
+          </div>
+        </div>
+
+        <!-- Defensive Wall Settings (IFAB Law 13) -->
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-slate-200">防守人墙设置 (IFAB 第13章规则)</span>
+            <button id="btnAutoWall" type="button" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30">
+              自动封堵近角
+            </button>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numWallCount" class="text-slate-300">人墙人数 (0–7 名)</label>
+              <input id="numWallCount" type="number" min="0" max="7" step="1" value="4" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngWallCount" type="range" min="0" max="7" step="1" value="4" class="w-full h-1.5" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numWallDist" class="text-slate-300">人墙距球距离 (m) <span class="text-[10px] text-amber-300">[规则下限 9.15m]</span></label>
+              <input id="numWallDist" type="number" min="9.15" max="25.0" step="0.05" value="9.15" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngWallDist" type="range" min="9.15" max="25.0" step="0.05" value="9.15" class="w-full h-1.5" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numWallShift" class="text-slate-300">人墙横向移动偏移 (m)</label>
+              <input id="numWallShift" type="number" min="-3.5" max="3.5" step="0.1" value="-0.65" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngWallShift" type="range" min="-3.5" max="3.5" step="0.1" value="-0.65" class="w-full h-1.5" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numWallHeight" class="text-slate-300">人墙球员平均身高 (m)</label>
+              <input id="numWallHeight" type="number" min="1.70" max="2.02" step="0.01" value="1.85" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-emerald-300" />
+            </div>
+            <input id="rngWallHeight" type="range" min="1.70" max="2.02" step="0.01" value="1.85" class="w-full h-1.5" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div>
+              <label for="selWallAction" class="block text-[11px] text-slate-400 mb-1">人墙起跳策略</label>
+              <select id="selWallAction" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200">
+                <option value="jump" selected>同步起跳 (+0.42m)</option>
+                <option value="jump_drafter">起跳 + 贴地卧草人</option>
+                <option value="stand">原地站立不起跳</option>
+              </select>
+            </div>
+            <div>
+              <label for="selKeeperMode" class="block text-[11px] text-slate-400 mb-1">球门守门员模式</label>
+              <select id="selKeeperMode" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200">
+                <option value="none">无门将 (纯物理测试)</option>
+                <option value="stand">远角站位门将</option>
+                <option value="ai" selected>AI 扑救门将</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ifabWallRuleNote" class="text-[11px] text-sky-300/90 bg-sky-500/10 border border-sky-500/20 rounded px-2 py-1">
+            IFAB 第13章：防守方 ≥3 人组成人墙时，球踢出前攻方球员须距人墙至少 1.0m（地面虚线框已标出）。
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Ball Surface Aerodynamics & Stadium Atmosphere -->
+      <div id="panel-aero" class="ctrl-panel hidden flex-col gap-3 text-xs">
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 space-y-2.5">
+          <div>
+            <label for="selBallModel" class="block font-semibold text-slate-200 mb-1">世界杯比赛用球风洞气动模型</label>
+            <select id="selBallModel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-emerald-300 font-medium">
+              <option value="trionda2026" selected>2026 Trionda (世界杯26用球: Re_c=1.78×10⁵, CD_sup=0.22)</option>
+              <option value="alrihla2022">2022 Al Rihla (卡塔尔世界杯: Re_c=1.95×10⁵, CD_sup=0.175)</option>
+              <option value="brazuca2014">2014 Brazuca (桑巴荣耀: Re_c=2.05×10⁵, CD_sup=0.20)</option>
+              <option value="jabulani2010">2010 Jabulani (普天同庆: Re_c=2.80×10⁵, 极易触发中途阻力危机)</option>
+              <option value="teamgeist2006">2006 Teamgeist (团队之星: Goff-Carré 轨迹反演基准)</option>
+              <option value="classic32">经典32块拼接球 (Asai风洞基准: Re_c=2.20×10⁵, CD_sup=0.19)</option>
+            </select>
+          </div>
+          <div id="ballAeroDesc" class="text-[11px] text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg p-2 leading-relaxed">
+            Goff, Hong &amp; Asai (2026) 风洞实测：表面粗糙度提升使临界雷诺数降至 1.78×10⁵，超临界阻力系数约 0.22，尾流宽频脉动显著。
+          </div>
+        </div>
+
+        <!-- Atmosphere & Altitude -->
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 space-y-2.5">
+          <div>
+            <label for="selStadiumEnv" class="block font-semibold text-slate-200 mb-1">球场海拔与大气密度预设</label>
+            <select id="selStadiumEnv" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+              <option value="sealevel" selected>标准海平面球场 (0 m, 20°C, ρ = 1.204 kg/m³)</option>
+              <option value="azteca">墨西哥城阿兹特克球场 (2200 m, ρ = 0.985 kg/m³, 空气稀薄19%)</option>
+              <option value="coldnight">严寒冬夜海平面 (0 m, 2°C, ρ = 1.284 kg/m³)</option>
+              <option value="custom">自定义空气密度与风场</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numAirRho" class="text-slate-300">空气密度 ρ (kg/m³)</label>
+              <input id="numAirRho" type="number" min="0.80" max="1.38" step="0.005" value="1.204" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-sky-300" />
+            </div>
+            <input id="rngAirRho" type="range" min="0.80" max="1.38" step="0.005" value="1.204" class="w-full h-1.5" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numWindSpeed" class="text-slate-300">环境风速 V_wind (m/s)</label>
+              <input id="numWindSpeed" type="number" min="0.0" max="11.0" step="0.2" value="0.0" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-sky-300" />
+            </div>
+            <input id="rngWindSpeed" type="range" min="0.0" max="11.0" step="0.2" value="0.0" class="w-full h-1.5" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-0.5">
+              <label for="numWindDir" class="text-slate-300">风向角 (°) <span id="lblWindDesc" class="text-[10px] text-sky-400 ml-1">[0°顺风朝门 / 90°向右横风]</span></label>
+              <input id="numWindDir" type="number" min="0" max="360" step="5" value="90" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-sky-300" />
+            </div>
+            <input id="rngWindDir" type="range" min="0" max="360" step="5" value="90" class="w-full h-1.5" />
+          </div>
+
+          <div class="pt-1 border-t border-slate-800 flex items-center justify-between">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
+              <input id="chkKnuckleWake" type="checkbox" checked class="rounded border-slate-600 text-emerald-500 focus:ring-0" />
+              <span>启用低旋非定常尾流涡脱脉动 (蝴蝶球效应)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Instant Preview Summary Footer in Sidebar -->
+      <div class="mt-auto bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-[11px] space-y-1">
+        <div class="flex items-center justify-between text-slate-400">
+          <span>刚体碰撞求解预估初态</span>
+          <span id="sidebarBallBadge" class="text-emerald-300 font-medium">2026 Trionda</span>
+        </div>
+        <div class="flex items-center justify-between font-mono">
+          <span class="text-slate-300">v₀ = <strong id="preV0" class="text-white">--</strong> km/h</span>
+          <span class="text-slate-300">ω₀ = <strong id="preRpm" class="text-pink-300">--</strong> rpm</span>
+          <span class="text-slate-300">Sp₀ = <strong id="preSp" class="text-sky-300">--</strong></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. VERIFIED FIFA WORLD CUP / IFAB & WIND-TUNNEL PHYSICAL CONSTANTS
+      // =========================================================================
+      const PITCH = {
+        length: 105.0,          // FIFA World Cup standard length (m)
+        width: 68.0,            // FIFA World Cup standard width (m)
+        lineWidth: 0.12,        // IFAB Law 1 max line width = goalpost width (12 cm)
+        goalWidth: 7.32,        // Inside distance between posts (8 yds = 7.32 m)
+        goalHeight: 2.44,       // Inside height under crossbar (8 ft = 2.44 m)
+        postDiameter: 0.12,     // Goalpost & crossbar diameter (12 cm)
+        postRadius: 0.06,
+        goalDepth: 1.85,        // Goal net back depth (m)
+        goalAreaWidth: 18.32,   // 7.32 + 2 * 5.5 (m)
+        goalAreaDepth: 5.50,    // 6 yds (m)
+        penaltyAreaWidth: 40.32,// 7.32 + 2 * 16.5 (m)
+        penaltyAreaDepth: 16.50,// 18 yds (m)
+        penaltySpot: 11.00,     // 12 yds (m)
+        arcRadius: 9.15,        // 10 yds (m)
+        minWallDist: 9.15,      // IFAB Law 13 minimum wall distance (m)
+        attackerWallBuffer: 1.0 // IFAB Law 13 >=3 defenders wall buffer (m)
+      };
+
+      const GRAVITY = 9.80665;  // Standard gravity (m/s^2)
+      const FOOT_EFF_MASS = 2.20; // Biomechanical effective striking mass of shank+foot (kg)
+
+      // Wind-tunnel verified World Cup ball aerodynamic profiles (Goff, Carré, Asai, Hong 2007-2026)
+      const BALL_MODELS = {
+        trionda2026: {
+          name: '2026 Trionda',
+          mass: 0.432,           // FIFA Quality Pro 420-445 g
+          diameter: 0.2196,      // Circumference 69.0 cm -> D = 0.2196 m
+          cdSub: 0.485,
+          cdSuper: 0.220,        // Goff, Hong, Liu & Asai (2026): ~0.22 supercritical CD
+          reCrit: 1.78e5,        // Critical Re ~ 1.78e5 (lowest among recent WC balls)
+          reWidth: 1.95e4,
+          clMax: 0.37,
+          knuckleAmp: 0.145,     // Broad spectral wake energy
+          desc: 'Goff, Hong & Asai (2026) 风洞实测：2026世界杯官方用球表面粗糙度增强，临界雷诺数降至 1.78×10⁵，超临界 C_D ≈ 0.22，高速段减速与尾流宽频脉动明显。'
+        },
+        alrihla2022: {
+          name: '2022 Al Rihla',
+          mass: 0.432,
+          diameter: 0.2196,
+          cdSub: 0.480,
+          cdSuper: 0.175,        // Lower supercritical drag -> longer flight range
+          reCrit: 1.95e5,
+          reWidth: 2.00e4,
+          clMax: 0.36,
+          knuckleAmp: 0.135,
+          desc: 'Goff, Hong & Asai (2022) 风洞对比：临界雷诺数约 1.95×10⁵，超临界阻力系数低 (C_D ≈ 0.175)，远射球速保持率极高，无旋高速段具备明显蝴蝶球摆动。'
+        },
+        brazuca2014: {
+          name: '2014 Brazuca',
+          mass: 0.432,
+          diameter: 0.2196,
+          cdSub: 0.485,
+          cdSuper: 0.200,
+          reCrit: 2.05e5,
+          reWidth: 2.10e4,
+          clMax: 0.36,
+          knuckleAmp: 0.105,     // Deep/long seams -> stable flight
+          desc: 'Goff, Asai & Hong (2014) 实测：6块螺旋拼块加长接缝总长，临界雷诺数约 2.05×10⁵，边界层分离对称稳定，弧线球可预测性最佳。'
+        },
+        jabulani2010: {
+          name: '2010 Jabulani',
+          mass: 0.432,
+          diameter: 0.2196,
+          cdSub: 0.495,
+          cdSuper: 0.145,
+          reCrit: 2.80e5,        // High critical Re -> drag crisis right in mid free-kick speed (~19-20 m/s)!
+          reWidth: 2.20e4,
+          clMax: 0.34,
+          knuckleAmp: 0.185,     // Notorious knuckleball instability
+          desc: '2010南非世界杯“普天同庆”：接缝较浅导致临界雷诺数高达 2.80×10⁵（约19.5 m/s），任意球飞行中段恰逢阻力危机陡变，低旋蝴蝶球飘忽度极强！'
+        },
+        teamgeist2006: {
+          name: '2006 Teamgeist',
+          mass: 0.436,           // Goff & Carré (2010) measured m = 0.436 kg
+          diameter: 0.2180,      // Goff & Carré (2010) measured D = 0.218 m
+          cdSub: 0.501,          // Eq.(3): a + b = 0.155 + 0.346 = 0.501
+          cdSuper: 0.155,        // Eq.(3): a = 0.155
+          reCrit: 2.35e5,
+          reWidth: 2.10e4,
+          clMax: 0.38,
+          knuckleAmp: 0.150,
+          desc: 'Goff & Carré (2010, Eur. J. Phys.) 实测参数：m=0.436kg, D=0.218m，超临界 C_D=0.155，亚临界 C_D=0.501，高侧旋香蕉球升力系数显著。'
+        },
+        classic32: {
+          name: '经典32块拼接球',
+          mass: 0.432,
+          diameter: 0.2196,
+          cdSub: 0.480,
+          cdSuper: 0.190,
+          reCrit: 2.20e5,        // Asai et al. (2007) Sports Engineering: Re_c ~ 2.2e5
+          reWidth: 2.05e4,
+          clMax: 0.36,
+          knuckleAmp: 0.110,
+          desc: 'Asai et al. (2007) 经典五边形/六边形32块缝制足球风洞基准：临界雷诺数 2.20×10⁵，气动特性介于光滑球体与高尔夫球之间。'
+        }
+      };
+
+      const STADIUM_ENVS = {
+        sealevel: { rho: 1.204, nu: 1.516e-5 },  // 0 m, 20°C
+        azteca:   { rho: 0.985, nu: 1.810e-5 },  // 2200 m Mexico City (~19% lower density)
+        coldnight:{ rho: 1.284, nu: 1.350e-5 }   // 0 m, 2°C
+      };
+
+      const TECHNIQUE_PRESETS = {
+        beckham: {
+          exCm: 4.5, eyCm: -2.8, footSpeed: 21.9, aimDeg: 18.2, loftDeg: 22.8, brushDeg: 17.5, muFoot: 0.78
+        },
+        carlos: {
+          exCm: -4.8, eyCm: -2.4, footSpeed: 25.4, aimDeg: -19.5, loftDeg: 11.8, brushDeg: 9.5, muFoot: 0.68
+        },
+        knuckle: {
+          exCm: 0.0, eyCm: -2.2, footSpeed: 24.5, aimDeg: 4.2, loftDeg: 10.8, brushDeg: 0.0, muFoot: 0.28
+        },
+        dipper: {
+          exCm: 0.5, eyCm: -2.5, footSpeed: 21.8, aimDeg: -4.8, loftDeg: 27.2, brushDeg: 19.5, muFoot: 0.80
+        },
+        underwall: {
+          exCm: 0.4, eyCm: -0.2, footSpeed: 22.2, aimDeg: -5.2, loftDeg: 1.8, brushDeg: 0.0, muFoot: 0.42
+        },
+        chip: {
+          exCm: 0.8, eyCm: -5.4, footSpeed: 16.5, aimDeg: -2.0, loftDeg: 4.5, brushDeg: -9.5, muFoot: 0.72
+        }
+      };
+
+      const SPOT_PRESETS = {
+        center20: { x: 20.5, y: 0.0,  aim: -4.8, tech: 'dipper' },
+        left22:   { x: 22.0, y: -6.5, aim: 18.2, tech: 'beckham' },
+        right24:  { x: 23.5, y: 8.5,  aim: 23.5, tech: 'beckham' },
+        carlos35: { x: 35.0, y: 2.5,  aim: -24.5, tech: 'carlos', footSpeed: 27.2, loftDeg: 17.2 }
+      };
+
+      // =========================================================================
+      // 2. CENTRAL APPLICATION STATE
+      // =========================================================================
+      const state = {
+        // Ball & Spot
+        spotX: 22.0,       // Distance from goal line x (m)
+        spotY: -6.5,       // Lateral position y (m): + is kicker's right, - is kicker's left
+        ballKey: 'trionda2026',
+
+        // Kick & Contact Mechanics
+        exCm: 4.5,         // Horizontal offset on rear hemisphere (cm, + right, - left)
+        eyCm: -2.8,        // Vertical offset on rear hemisphere (cm, + up, - down)
+        footSpeed: 21.9,   // Foot approach speed V_foot (m/s)
+        aimDeg: 18.2,      // Horizontal swing aim relative to goal center (deg, + right, - left)
+        loftDeg: 22.8,     // Vertical swing loft angle (deg)
+        brushDeg: 17.5,    // Extra tangential wrap/brush angle (deg)
+        muFoot: 0.78,      // Shoe-ball static/kinetic friction coefficient
+
+        // Wall & Goalkeeper (IFAB Law 13)
+        wallCount: 4,
+        wallDist: 9.15,    // >= 9.15 m
+        wallShift: -0.65,   // Lateral shift perpendicular to ball-goal line (m)
+        wallHeight: 1.85,  // Player height (m)
+        wallAction: 'jump',// 'jump' | 'jump_drafter' | 'stand'
+        keeperMode: 'ai',  // 'none' | 'stand' | 'ai'
+
+        // Fluid Environment
+        envKey: 'sealevel',
+        airRho: 1.204,     // kg/m^3
+        airNu: 1.516e-5,   // Kinematic viscosity m^2/s
+        windSpeed: 0.0,    // m/s
+        windDirDeg: 90,    // 0° = tailwind toward goal (-x), 90° = blowing left-to-right (+y)
+        enableKnuckle: true,
+
+        // View & Toggles
+        cameraMode: 'kicker', // 'kicker' | 'follow' | 'side' | 'top' | 'keeper'
+        livePreview: false,
+        showVectors: true,
+        showBaseline: false,
+        showTargets: true,
+        soundOn: true,
+        keepGhosts: true,
+        activeTelemTab: 're',
+
+        // Stats
+        shots: 0,
+        goals: 0,
+        cornerHits: 0,
+        maxSpeedKmh: 0,
+
+        // Active Simulation Playback
+        isPlaying: false,
+        playbackRate: 1.0,
+        playCursorTime: 0,
+        currentSim: null,
+        ghostTrails: []
+      };
+
+      // Load saved stats safely
+      try {
+        const saved = localStorage.getItem('wc_freekick_lab_stats_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (typeof parsed.shots === 'number') state.shots = parsed.shots;
+          if (typeof parsed.goals === 'number') state.goals = parsed.goals;
+          if (typeof parsed.cornerHits === 'number') state.cornerHits = parsed.cornerHits;
+          if (typeof parsed.maxSpeedKmh === 'number') state.maxSpeedKmh = parsed.maxSpeedKmh;
+        }
+      } catch (e) {
+        // Ignore storage restrictions in sandboxed iframe
+      }
+
+      function saveStats() {
+        try {
+          localStorage.setItem('wc_freekick_lab_stats_v1', JSON.stringify({
+            shots: state.shots,
+            goals: state.goals,
+            cornerHits: state.cornerHits,
+            maxSpeedKmh: state.maxSpeedKmh
+          }));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      // =========================================================================
+      // 3. SYNTHESIZED WEB AUDIO SOUND ENGINE (Zero External Audio Files)
+      // =========================================================================
+      const SoundFX = {
+        ctx: null,
+        ensure() {
+          if (!state.soundOn) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        kick(v0Ms, spinRpm) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          // Deep viscoelastic leather/panel thump
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const baseFreq = 115 + Math.min(55, v0Ms * 1.4);
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.13);
+          gain.gain.setValueAtTime(Math.min(0.85, 0.3 + v0Ms / 45), now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+
+          // High-frequency brush snap proportional to tangential spin
+          const bufSize = Math.floor(ctx.sampleRate * 0.07);
+          const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 900 + Math.min(1800, spinRpm * 1.8);
+          const nGain = ctx.createGain();
+          nGain.gain.value = 0.22;
+          noise.connect(filter).connect(nGain).connect(ctx.destination);
+          noise.start(now);
+        },
+        postClang() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [520, 785, 1190].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.26 / (idx + 1), now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.56);
+          });
+        },
+        goalCheer(isCorner) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          // Net swish + stadium crowd swell
+          const dur = isCorner ? 1.1 : 0.85;
+          const bufSize = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            const env = Math.sin(Math.PI * Math.min(1, i / (bufSize * 0.35))) * Math.exp(-i / (bufSize * 0.7));
+            ch[i] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'bandpass';
+          lp.frequency.value = 620;
+          lp.Q.value = 0.7;
+          const g = ctx.createGain();
+          g.gain.value = 0.32;
+          src.connect(lp).connect(g).connect(ctx.destination);
+          src.start(now);
+
+          // Rising chime for top-corner hit
+          if (isCorner) {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+              const o = ctx.createOscillator();
+              const og = ctx.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(f, now + idx * 0.06);
+              og.gain.setValueAtTime(0.14, now + idx * 0.06);
+              og.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.35);
+              o.connect(og).connect(ctx.destination);
+              o.start(now + idx * 0.06);
+              o.stop(now + idx * 0.06 + 0.36);
+            });
+          }
+        },
+        thud() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(85, now);
+          o.frequency.exponentialRampToValueAtTime(32, now + 0.09);
+          g.gain.setValueAtTime(0.25, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          o.connect(g).connect(ctx.destination);
+          o.start(now);
+          o.stop(now + 0.11);
+        }
+      };
+
+      // =========================================================================
+      // 4. 3D VECTOR HELPERS & RIGID-BODY + FLUID MECHANICS SOLVER (RK4)
+      // =========================================================================
+      // Physics Frame (Right-handed):
+      //   x >= 0: distance out from goal line (goal line is x = 0; shooting goes towards -x)
+      //   y: lateral coordinate (+y is kicker's right, -y is kicker's left; posts at y = ±3.72 m)
+      //   z >= 0: vertical height above pitch (ground z = 0, crossbar bottom z = 2.44 m)
+      const V3 = {
+        add: (a, b) => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z }),
+        sub: (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }),
+        scale: (a, s) => ({ x: a.x * s, y: a.y * s, z: a.z * s }),
+        dot: (a, b) => a.x * b.x + a.y * b.y + a.z * b.z,
+        cross: (a, b) => ({
+          x: a.y * b.z - a.z * b.y,
+          y: a.z * b.x - a.x * b.z,
+          z: a.x * b.y - a.y * b.x
+        }),
+        len: (a) => Math.hypot(a.x, a.y, a.z),
+        norm: (a) => {
+          const L = Math.hypot(a.x, a.y, a.z);
+          return L > 1e-9 ? { x: a.x / L, y: a.y / L, z: a.z / L } : { x: 0, y: 0, z: 0 };
+        }
+      };
+
+      function getGoalAimBaseAngleRad() {
+        // Direct horizontal azimuth from (spotX, spotY) to goal center (0, 0):
+        // Forward vector from spot to (0,0) is (-spotX, -spotY, 0)
+        // Since base forward u_fwd(psi) = (-cos(psi), sin(psi), 0),
+        // targeting (0,0) corresponds to psi_goal = atan2(-spotY, spotX)
+        return Math.atan2(-state.spotY, state.spotX);
+      }
+
+      /**
+       * Stage A: 3D Rigid-Body Eccentric Impact Solver (Stronge / Goldsmith Oblique Impact)
+       * Computes initial ball translational velocity v0, angular velocity omega0, and impact impulse J.
+       */
+      function computeRigidBodyImpact() {
+        const ball = BALL_MODELS[state.ballKey];
+        const m = ball.mass;
+        const R = ball.diameter * 0.5;
+        const I = (2.0 / 3.0) * m * R * R; // Pressurized thin spherical shell moment of inertia
+
+        // Clamp eccentric offset inside 0.88 * R
+        let ex = state.exCm * 0.01;
+        let ey = state.eyCm * 0.01;
+        const eRad = Math.hypot(ex, ey);
+        const maxE = 0.88 * R;
+        if (eRad > maxE) {
+          ex *= maxE / eRad;
+          ey *= maxE / eRad;
+        }
+        const ezBack = Math.sqrt(Math.max(1e-6, R * R - ex * ex - ey * ey));
+
+        // Local kicker aiming frame relative to ball-to-goal centerline
+        const psiGoal = getGoalAimBaseAngleRad();
+        const psi = psiGoal + (state.aimDeg * Math.PI) / 180.0;
+
+        // Horizontal forward unit vector toward aimed azimuth
+        const uFwd = { x: -Math.cos(psi), y: Math.sin(psi), z: 0 };
+        // Kicker's right-hand horizontal unit vector: uFwd × k_up = (sin(psi), cos(psi), 0)
+        const uRight = { x: Math.sin(psi), y: Math.cos(psi), z: 0 };
+        const uUp = { x: 0, y: 0, z: 1 };
+
+        // Contact vector r_c from ball center to impact point on rear hemisphere
+        const rc = {
+          x: -ezBack * uFwd.x + ex * uRight.x,
+          y: -ezBack * uFwd.y + ex * uRight.y,
+          z: ey
+        };
+
+        // Inward unit normal at contact point (pointing from contact surface into ball center)
+        const nIn = V3.scale(rc, -1.0 / R);
+
+        // Foot approach velocity vector V_foot incorporating vertical swing loft and tangential brush/wrap angle
+        const loftRad = (state.loftDeg * Math.PI) / 180.0;
+        const brushRad = (state.brushDeg * Math.PI) / 180.0;
+
+        // Base swing vector in (uFwd, uUp) plane, plus tangential wrap around struck side (-sign(ex)) and vertical brush
+        const horizWrap = Math.abs(ex) > 0.004 ? (-Math.sign(ex) * Math.max(0, brushRad) * 0.55) : 0;
+        const rawSwingDir = V3.norm({
+          x: Math.cos(loftRad + brushRad * 0.55) * Math.cos(horizWrap) * uFwd.x + Math.sin(horizWrap) * uRight.x,
+          y: Math.cos(loftRad + brushRad * 0.55) * Math.cos(horizWrap) * uFwd.y + Math.sin(horizWrap) * uRight.y,
+          z: Math.sin(loftRad + brushRad * 0.55)
+        });
+        const vFoot = V3.scale(rawSwingDir, state.footSpeed);
+
+        // Relative velocity at contact point (ball initially stationary)
+        const vnRel = Math.max(1.5, V3.dot(vFoot, nIn));
+        const vtVec = V3.sub(vFoot, V3.scale(nIn, V3.dot(vFoot, nIn)));
+        const vtMag = V3.len(vtVec);
+
+        // Effective normal and tangential masses for rigid-body eccentric impact
+        const mEffN = 1.0 / (1.0 / m + 1.0 / FOOT_EFF_MASS);
+        const mEffT = 1.0 / (1.0 / m + 1.0 / FOOT_EFF_MASS + (R * R) / I); // 1/m + R^2/I = 5/(2m)
+
+        const eNormal = 0.68;      // Viscoelastic boot-ball normal COR (Asai et al. 2002)
+        const eTangential = 0.26;  // Tangential elastic compliance recovery
+
+        const Jn = (1.0 + eNormal) * mEffN * vnRel;
+        const jtStickMag = (1.0 + eTangential) * mEffT * vtMag;
+        const jtMax = state.muFoot * Jn; // Coulomb friction cone limit
+        const jtMag = Math.min(jtStickMag, jtMax);
+        const Jt = vtMag > 1e-7 ? V3.scale(vtVec, jtMag / vtMag) : { x: 0, y: 0, z: 0 };
+
+        // Total impulse vector J imparted to ball
+        const J = V3.add(V3.scale(nIn, Jn), Jt);
+        const v0 = V3.scale(J, 1.0 / m);
+        const omega0 = V3.scale(V3.cross(rc, Jt), 1.0 / I);
+
+        // Contact duration ~ 0.009 s (9 ms) -> Peak impact force F_peak ≈ (π/2) * |J| / dt_c
+        const jTotal = V3.len(J);
+        const peakForceN = (Math.PI * 0.5 * jTotal) / 0.009;
+
+        return {
+          v0,
+          omega0,
+          rc,
+          nIn,
+          Jn,
+          Jt,
+          peakForceN,
+          uFwd,
+          uRight,
+          R,
+          m,
+          I
+        };
+      }
+
+      /**
+       * Computes defensive wall geometry in physics frame (x, y, z) enforcing IFAB Law 13.
+       */
+      function getWallGeometry() {
+        const minLegal = PITCH.minWallDist;
+        const distToOrigin = Math.hypot(state.spotX, state.spotY);
+        const maxDist = Math.max(minLegal, distToOrigin - 0.8);
+        const wallDist = Math.min(maxDist, Math.max(minLegal, state.wallDist));
+
+        // Unit direction from ball spot (spotX, spotY) toward goal center (0, 0)
+        const dirToGoal = V3.norm({ x: -state.spotX, y: -state.spotY, z: 0 });
+        // Rightward perpendicular unit vector from kicker's perspective: dirToGoal × k_up
+        const perpRight = { x: dirToGoal.y, y: -dirToGoal.x, z: 0 };
+
+        const baseCenter = {
+          x: state.spotX + dirToGoal.x * wallDist,
+          y: state.spotY + dirToGoal.y * wallDist
+        };
+
+        const playerSpacing = 0.52; // Shoulder-to-shoulder width (m)
+        const players = [];
+        const n = Math.max(0, Math.min(7, Math.round(state.wallCount)));
+
+        for (let i = 0; i < n; i++) {
+          const localOffset = (i - (n - 1) * 0.5) * playerSpacing + state.wallShift;
+          players.push({
+            x: baseCenter.x + perpRight.x * localOffset,
+            y: baseCenter.y + perpRight.y * localOffset,
+            halfWidth: 0.25,
+            halfDepth: 0.17,
+            baseHeight: state.wallHeight
+          });
+        }
+
+        // Optional "Drafter" (lying defender behind the wall to block under-the-wall low shots)
+        let drafter = null;
+        if (state.wallAction === 'jump_drafter' && n >= 2) {
+          const behindX = baseCenter.x + dirToGoal.x * 0.55 + perpRight.x * state.wallShift;
+          const behindY = baseCenter.y + dirToGoal.y * 0.55 + perpRight.y * state.wallShift;
+          drafter = {
+            x: behindX,
+            y: behindY,
+            dirRight: perpRight,
+            dirFwd: dirToGoal,
+            halfLen: 0.88,
+            halfDepth: 0.22,
+            height: 0.34
+          };
+        }
+
+        return {
+          wallDist,
+          baseCenter,
+          dirToGoal,
+          perpRight,
+          players,
+          drafter
+        };
+      }
+
+      /**
+       * Newtonian wall vertical jump offset z_jump(t) (exact parabolic free-fall trajectory)
+       */
+      function getWallJumpOffset(t) {
+        if (state.wallAction === 'stand') return 0.0;
+        const tDelay = 0.11; // Neuromuscular reaction after kick start
+        if (t <= tDelay) return 0.0;
+        const hMax = 0.42;   // 42 cm vertical jump
+        const vJump0 = Math.sqrt(2.0 * GRAVITY * hMax);
+        const tHang = (2.0 * vJump0) / GRAVITY; // ~0.585 s
+        const tau = t - tDelay;
+        if (tau >= tHang) return 0.0;
+        return Math.max(0, vJump0 * tau - 0.5 * GRAVITY * tau * tau);
+      }
+
+      /**
+       * Aerodynamic Coefficients & 3D Force Evaluation at Instantaneous State
+       */
+      function computeAeroForces(vel, omega, t, ball, knuckleSeed, disableAeroMode) {
+        if (disableAeroMode === 'vacuum') {
+          return {
+            fDrag: { x: 0, y: 0, z: 0 },
+            fMagnus: { x: 0, y: 0, z: 0 },
+            fKnuckle: { x: 0, y: 0, z: 0 },
+            fGrav: { x: 0, y: 0, z: -ball.mass * GRAVITY },
+            torque: { x: 0, y: 0, z: 0 },
+            Re: 0,
+            Sp: 0,
+            cd: 0,
+            cl: 0,
+            airSpeed: V3.len(vel)
+          };
+        }
+
+        const R = ball.diameter * 0.5;
+        const A = Math.PI * R * R;
+        const rho = state.airRho;
+        const nu = state.airNu;
+
+        // Wind velocity vector: windDirDeg = 0° blows toward goal (-x); 90° blows to kicker's right (+y)
+        const wRad = (state.windDirDeg * Math.PI) / 180.0;
+        const vWind = {
+          x: -state.windSpeed * Math.cos(wRad),
+          y: state.windSpeed * Math.sin(wRad),
+          z: 0
+        };
+
+        const vRel = V3.sub(vel, vWind);
+        const U = V3.len(vRel);
+        const uSafe = Math.max(1e-5, U);
+        const omegaMag = V3.len(omega);
+
+        const Re = (U * ball.diameter) / nu;
+        const Sp = (omegaMag * R) / uSafe;
+
+        // 1. Goff-Carré Drag Crisis Curve + Spin-Induced Drag Increment
+        const cd0 = ball.cdSuper + (ball.cdSub - ball.cdSuper) / (1.0 + Math.exp((Re - ball.reCrit) / ball.reWidth));
+        const spinDragInc = 0.42 * Math.pow(Math.min(1.2, Sp), 1.25);
+        const cd = cd0 + spinDragInc;
+
+        const dynPressArea = 0.5 * rho * A * U * U;
+        const fDrag = U > 1e-4 ? V3.scale(vRel, (-0.5 * rho * A * cd * U)) : { x: 0, y: 0, z: 0 };
+
+        // 2. 3D Magnus Lift Force along (omega × vRel)
+        let fMagnus = { x: 0, y: 0, z: 0 };
+        let cl = 0;
+        if (disableAeroMode !== 'no_magnus' && U > 0.2 && omegaMag > 0.05) {
+          const crossWV = V3.cross(omega, vRel);
+          const crossLen = V3.len(crossWV);
+          if (crossLen > 1e-6) {
+            const spPerp = (crossLen * R) / (uSafe * uSafe);
+            // Boundary layer factor: slightly reduced lift deep in laminar subcritical regime (Goff & Carré 2010)
+            const blFactor = 0.68 + 0.32 / (1.0 + Math.exp(-(Re - ball.reCrit * 0.72) / 2.8e4));
+            cl = ball.clMax * (1.0 - Math.exp(-spPerp / 0.21)) * blFactor;
+            const eMag = V3.scale(crossWV, 1.0 / crossLen);
+            fMagnus = V3.scale(eMag, dynPressArea * cl);
+          }
+        }
+
+        // 3. Unsteady Wake Vortex-Shedding Force for Knuckleballs (Hong & Asai 2014: f ~ 3.5 Hz, St ~ 0.033)
+        let fKnuckle = { x: 0, y: 0, z: 0 };
+        if (disableAeroMode === 'full' && state.enableKnuckle && U > 6.5) {
+          // Exponentially suppressed when spin phase-averages out panel seam wake asymmetry (Sp > 0.05)
+          const spinSuppression = Math.exp(-Math.pow(Sp / 0.045, 2));
+          // Stronger unsteady shedding near and above critical Re
+          const reActivation = 1.0 / (1.0 + Math.exp(-(Re - 1.15e5) / 2.5e4));
+          if (spinSuppression > 0.02) {
+            // Strouhal shedding phase integral approximation: St = f * D / U ≈ 0.032 -> 2π f ≈ 0.91 * U rad/s
+            const omegaVortex = (2.0 * Math.PI * 0.032 * U) / ball.diameter;
+            const ph1 = knuckleSeed.p1 + omegaVortex * t;
+            const ph2 = knuckleSeed.p2 + omegaVortex * 1.618 * t;
+
+            const cY = ball.knuckleAmp * spinSuppression * reActivation *
+              (0.68 * Math.sin(ph1) + 0.32 * Math.cos(ph2 * 0.85));
+            const cZ = ball.knuckleAmp * spinSuppression * reActivation *
+              (0.62 * Math.cos(ph1 * 1.13 + 0.7) + 0.38 * Math.sin(ph2));
+
+            // Construct orthonormal lateral & vertical basis perpendicular to vRel
+            const fwd = V3.scale(vRel, 1.0 / uSafe);
+            let lat = V3.cross(fwd, { x: 0, y: 0, z: 1 });
+            if (V3.len(lat) < 1e-4) lat = { x: 0, y: 1, z: 0 };
+            lat = V3.norm(lat);
+            const upPerp = V3.norm(V3.cross(lat, fwd));
+
+            fKnuckle = V3.add(
+              V3.scale(lat, dynPressArea * cY),
+              V3.scale(upPerp, dynPressArea * cZ)
+            );
+          }
+        }
+
+        // 4. Buoyancy-corrected Gravity
+        const vol = (4.0 / 3.0) * Math.PI * R * R * R;
+        const fGrav = { x: 0, y: 0, z: -(ball.mass - rho * vol) * GRAVITY };
+
+        // 5. Aerodynamic Viscous & Pressure Spin-Decay Torque
+        const cmDecay = 0.022;
+        const torqueScale = -0.5 * rho * Math.pow(R, 5) * cmDecay * omegaMag;
+        const torque = V3.scale(omega, torqueScale);
+
+        return {
+          fDrag,
+          fMagnus,
+          fKnuckle,
+          fGrav,
+          torque,
+          Re,
+          Sp,
+          cd,
+          cl,
+          airSpeed: U
+        };
+      }
+
+      /**
+       * Closest distance between point P and 3D line segment AB (for cylindrical 12cm posts & crossbar)
+       */
+      function closestPointOnSegment(p, a, b) {
+        const ab = V3.sub(b, a);
+        const ap = V3.sub(p, a);
+        const ab2 = V3.dot(ab, ab);
+        const t = ab2 > 1e-9 ? Math.max(0, Math.min(1, V3.dot(ap, ab) / ab2)) : 0;
+        return V3.add(a, V3.scale(ab, t));
+      }
+
+      /**
+       * Stage B: Full 6-DOF Classical 4th-Order Runge-Kutta (RK4) Trajectory Solver (dt = 0.001 s)
+       */
+      function solveFullTrajectory(disableAeroMode = 'full', fixedKnuckleSeed = null) {
+        const impact = computeRigidBodyImpact();
+        const ball = BALL_MODELS[state.ballKey];
+        const R = impact.R;
+        const m = impact.m;
+        const I = impact.I;
+        const wall = getWallGeometry();
+
+        const knuckleSeed = fixedKnuckleSeed || {
+          p1: ((Math.abs(state.spotX * 13.7 + state.spotY * 7.3 + state.footSpeed * 3.1)) % 6.283),
+          p2: ((Math.abs(state.loftDeg * 5.9 + state.aimDeg * 2.7 + 1.9)) % 6.283)
+        };
+
+        const dt = 0.001; // 1 ms RK4 time step (1000 Hz)
+        const maxTime = 3.6;
+        const maxSteps = Math.floor(maxTime / dt);
+
+        let pos = { x: state.spotX, y: state.spotY, z: R };
+        let vel = { ...impact.v0 };
+        let omega = { ...impact.omega0 };
+
+        // Goal cylindrical frame segments (inside width 7.32m, inside height 2.44m, post radius 0.06m)
+        const postY = PITCH.goalWidth * 0.5 + PITCH.postRadius; // 3.66 + 0.06 = 3.72 m
+        const barZ = PITCH.goalHeight + PITCH.postRadius;       // 2.44 + 0.06 = 2.50 m
+        const goalSegments = [
+          { a: { x: 0, y: -postY, z: 0 }, b: { x: 0, y: -postY, z: barZ }, name: '左立柱' },
+          { a: { x: 0, y: postY, z: 0 },  b: { x: 0, y: postY, z: barZ },  name: '右立柱' },
+          { a: { x: 0, y: -postY, z: barZ }, b: { x: 0, y: postY, z: barZ }, name: '横梁' }
+        ];
+
+        // AI Goalkeeper initial state (positioned guarding far side opposite the wall)
+        const keeperInitY = wall.players.length > 0
+          ? Math.max(-2.4, Math.min(2.4, -Math.sign(state.wallShift || -0.5) * 1.35))
+          : 0.0;
+        let keeperY = keeperInitY;
+        let keeperZ = 0.0;
+
+        const frames = [];
+        let outcome = null; // { type: 'goal'|'post_out'|'wall'|'saved'|'miss', title, detail, time, isCorner }
+        let hitPostOnce = false;
+        let postHitName = '';
+        let enteredGoalMouth = false;
+        let wallClearanceZ = null;
+        let goalLinePos = null;
+        let maxLateralCurl = 0;
+
+        // Straight horizontal initial tangent unit vector for measuring aerodynamic lateral deflection
+        const initHorizLen = Math.hypot(impact.v0.x, impact.v0.y);
+        const initHorizDir = initHorizLen > 1e-5
+          ? { x: impact.v0.x / initHorizLen, y: impact.v0.y / initHorizLen }
+          : { x: -1, y: 0 };
+
+        function derivatives(p, v, w, timeVal) {
+          const aero = computeAeroForces(v, w, timeVal, ball, knuckleSeed, disableAeroMode);
+          const fTot = {
+            x: aero.fDrag.x + aero.fMagnus.x + aero.fKnuckle.x + aero.fGrav.x,
+            y: aero.fDrag.y + aero.fMagnus.y + aero.fKnuckle.y + aero.fGrav.y,
+            z: aero.fDrag.z + aero.fMagnus.z + aero.fKnuckle.z + aero.fGrav.z
+          };
+          return {
+            dp: v,
+            dv: V3.scale(fTot, 1.0 / m),
+            dw: V3.scale(aero.torque, 1.0 / I),
+            aero
+          };
+        }
+
+        // Record t = 0 frame
+        const aero0 = computeAeroForces(vel, omega, 0, ball, knuckleSeed, disableAeroMode);
+        frames.push({
+          t: 0,
+          pos: { ...pos },
+          vel: { ...vel },
+          omega: { ...omega },
+          Re: aero0.Re,
+          Sp: aero0.Sp,
+          cd: aero0.cd,
+          cl: aero0.cl,
+          fDrag: aero0.fDrag,
+          fMagnus: aero0.fMagnus,
+          fKnuckle: aero0.fKnuckle,
+          fGrav: aero0.fGrav,
+          wallJumpZ: 0,
+          keeperY,
+          keeperZ
+        });
+
+        for (let step = 1; step <= maxSteps; step++) {
+          const tPrev = (step - 1) * dt;
+          const tCurr = step * dt;
+          const prevPos = { ...pos };
+
+          // 4th-Order Runge-Kutta Integration Step
+          const k1 = derivatives(pos, vel, omega, tPrev);
+
+          const p2 = V3.add(pos, V3.scale(k1.dp, 0.5 * dt));
+          const v2 = V3.add(vel, V3.scale(k1.dv, 0.5 * dt));
+          const w2 = V3.add(omega, V3.scale(k1.dw, 0.5 * dt));
+          const k2 = derivatives(p2, v2, w2, tPrev + 0.5 * dt);
+
+          const p3 = V3.add(pos, V3.scale(k2.dp, 0.5 * dt));
+          const v3 = V3.add(vel, V3.scale(k2.dv, 0.5 * dt));
+          const w3 = V3.add(omega, V3.scale(k2.dw, 0.5 * dt));
+          const k3 = derivatives(p3, v3, w3, tPrev + 0.5 * dt);
+
+          const p4 = V3.add(pos, V3.scale(k3.dp, dt));
+          const v4 = V3.add(vel, V3.scale(k3.dv, dt));
+          const w4 = V3.add(omega, V3.scale(k3.dw, dt));
+          const k4 = derivatives(p4, v4, w4, tCurr);
+
+          pos = {
+            x: pos.x + (dt / 6.0) * (k1.dp.x + 2 * k2.dp.x + 2 * k3.dp.x + k4.dp.x),
+            y: pos.y + (dt / 6.0) * (k1.dp.y + 2 * k2.dp.y + 2 * k3.dp.y + k4.dp.y),
+            z: pos.z + (dt / 6.0) * (k1.dp.z + 2 * k2.dp.z + 2 * k3.dp.z + k4.dp.z)
+          };
+          vel = {
+            x: vel.x + (dt / 6.0) * (k1.dv.x + 2 * k2.dv.x + 2 * k3.dv.x + k4.dv.x),
+            y: vel.y + (dt / 6.0) * (k1.dv.y + 2 * k2.dv.y + 2 * k3.dv.y + k4.dv.y),
+            z: vel.z + (dt / 6.0) * (k1.dv.z + 2 * k2.dv.z + 2 * k3.dv.z + k4.dv.z)
+          };
+          omega = {
+            x: omega.x + (dt / 6.0) * (k1.dw.x + 2 * k2.dw.x + 2 * k3.dw.x + k4.dw.x),
+            y: omega.y + (dt / 6.0) * (k1.dw.y + 2 * k2.dw.y + 2 * k3.dw.y + k4.dw.y),
+            z: omega.z + (dt / 6.0) * (k1.dw.z + 2 * k2.dw.z + 2 * k3.dw.z + k4.dw.z)
+          };
+
+          const wallJumpZ = getWallJumpOffset(tCurr);
+
+          // Update AI Goalkeeper movement
+          if (state.keeperMode === 'ai' && tCurr > 0.16 && pos.x > -0.2) {
+            const tRem = Math.max(0.08, pos.x / Math.max(4.0, -vel.x));
+            const predY = Math.max(-3.55, Math.min(3.55, pos.y + vel.y * Math.min(0.65, tRem)));
+            const predZ = Math.max(0.0, Math.min(2.35, pos.z + vel.z * Math.min(0.45, tRem) - 0.5 * GRAVITY * Math.pow(Math.min(0.45, tRem), 2)));
+            const maxDiveSpeedY = 5.4; // m/s athletic dive speed
+            const dy = predY - keeperY;
+            if (Math.abs(dy) > 0.01) {
+              keeperY += Math.sign(dy) * Math.min(Math.abs(dy), maxDiveSpeedY * dt);
+            }
+            if (predZ > 1.35 && pos.x < 9.0) {
+              keeperZ = Math.min(0.55, keeperZ + 2.2 * dt);
+            } else {
+              keeperZ = Math.max(0, keeperZ - 1.8 * dt);
+            }
+          }
+
+          // Track max lateral aerodynamic curl perpendicular to initial launch plane
+          if (pos.x >= 0 && !hitPostOnce) {
+            const dispX = pos.x - state.spotX;
+            const dispY = pos.y - state.spotY;
+            const latErr = -dispX * initHorizDir.y + dispY * initHorizDir.x;
+            if (Math.abs(latErr) > Math.abs(maxLateralCurl)) {
+              maxLateralCurl = latErr;
+            }
+          }
+
+          // Check wall plane crossing for clearance metric
+          const prevDistBall = Math.hypot(prevPos.x - state.spotX, prevPos.y - state.spotY);
+          const currDistBall = Math.hypot(pos.x - state.spotX, pos.y - state.spotY);
+          if (wallClearanceZ === null && prevDistBall < wall.wallDist && currDistBall >= wall.wallDist) {
+            wallClearanceZ = pos.z;
+          }
+
+          // 1. Ground Turf Frictional Bounce (z <= R)
+          if (pos.z < R) {
+            pos.z = R;
+            if (vel.z < 0) {
+              const vn = -vel.z;
+              const eTurf = 0.63;
+              const muTurf = 0.42;
+              vel.z = vn * eTurf;
+
+              // Tangential slip speed at bottom contact point r_b = (0, 0, -R): v_slip = v_horiz + omega × r_b
+              const rBottom = { x: 0, y: 0, z: -R };
+              const vContact = V3.add({ x: vel.x, y: vel.y, z: 0 }, V3.cross(omega, rBottom));
+              const slipMag = Math.hypot(vContact.x, vContact.y);
+              if (slipMag > 1e-5) {
+                const jnGround = m * (1 + eTurf) * vn;
+                const jtStick = (2.0 / 5.0) * m * slipMag;
+                const jtGround = Math.min(jtStick, muTurf * jnGround);
+                const impulseT = { x: (-vContact.x / slipMag) * jtGround, y: (-vContact.y / slipMag) * jtGround, z: 0 };
+                vel.x += impulseT.x / m;
+                vel.y += impulseT.y / m;
+                const dOmega = V3.scale(V3.cross(rBottom, impulseT), 1.0 / I);
+                omega = V3.add(omega, dOmega);
+              }
+              // Rolling turf drag when nearly grounded
+              if (vel.z < 0.25) {
+                vel.x *= 0.996;
+                vel.y *= 0.996;
+              }
+            }
+          }
+
+          // Only perform obstacle/goal collisions on full simulation (not vacuum reference curve)
+          if (disableAeroMode === 'full') {
+            // 2. Defensive Wall Collision
+            for (let pIdx = 0; pIdx < wall.players.length; pIdx++) {
+              const wp = wall.players[pIdx];
+              const zMin = wallJumpZ;
+              const zMax = wallJumpZ + wp.baseHeight;
+              if (pos.z + R > zMin && pos.z - R < zMax) {
+                const dx = pos.x - wp.x;
+                const dy = pos.y - wp.y;
+                // Project into wall local normal & tangent coordinates
+                const nProj = dx * wall.dirToGoal.x + dy * wall.dirToGoal.y;
+                const tProj = dx * wall.perpRight.x + dy * wall.perpRight.y;
+                if (Math.abs(nProj) < wp.halfDepth + R && Math.abs(tProj) < wp.halfWidth + R * 0.85) {
+                  // Rebound off defender body (soft inelastic body absorption e = 0.32)
+                  const signN = nProj >= 0 ? 1 : -1;
+                  const pushOut = (wp.halfDepth + R) - Math.abs(nProj);
+                  pos.x += wall.dirToGoal.x * signN * pushOut;
+                  pos.y += wall.dirToGoal.y * signN * pushOut;
+                  const vDotN = vel.x * wall.dirToGoal.x + vel.y * wall.dirToGoal.y;
+                  vel.x -= 1.32 * vDotN * wall.dirToGoal.x;
+                  vel.y -= 1.32 * vDotN * wall.dirToGoal.y;
+                  vel.z *= 0.65;
+                  omega = V3.scale(omega, 0.5);
+                  if (!outcome) {
+                    outcome = {
+                      type: 'wall',
+                      title: '被人墙封堵！',
+                      detail: `球在距门 ${pos.x.toFixed(1)}m 处击中第 ${pIdx + 1} 名人墙球员 (高度 ${pos.z.toFixed(2)}m)`,
+                      time: tCurr,
+                      isCorner: false
+                    };
+                  }
+                }
+              }
+            }
+
+            // Optional Lying Drafter Collision
+            if (wall.drafter) {
+              const dr = wall.drafter;
+              if (pos.z - R < dr.height) {
+                const dx = pos.x - dr.x;
+                const dy = pos.y - dr.y;
+                const nProj = dx * dr.dirFwd.x + dy * dr.dirFwd.y;
+                const tProj = dx * dr.dirRight.x + dy * dr.dirRight.y;
+                if (Math.abs(nProj) < dr.halfDepth + R && Math.abs(tProj) < dr.halfLen + R) {
+                  const vDotN = vel.x * dr.dirFwd.x + vel.y * dr.dirFwd.y;
+                  vel.x -= 1.28 * vDotN * dr.dirFwd.x;
+                  vel.y -= 1.28 * vDotN * dr.dirFwd.y;
+                  vel.z = Math.abs(vel.z) * 0.4 + 1.2;
+                  if (!outcome) {
+                    outcome = {
+                      type: 'wall',
+                      title: '贴地斩被卧草球员挡出！',
+                      detail: '防守方人墙后方的卧草球员成功拦截了贴地球',
+                      time: tCurr,
+                      isCorner: false
+                    };
+                  }
+                }
+              }
+            }
+
+            // 3. Goalkeeper Collision (at x ≈ 0.35 m)
+            if (state.keeperMode !== 'none' && Math.abs(pos.x - 0.35) < R + 0.18) {
+              const reachHalfY = state.keeperMode === 'ai' ? 0.88 : 0.42;
+              const keeperTop = keeperZ + 1.92;
+              if (Math.abs(pos.y - keeperY) < reachHalfY + R * 0.7 && pos.z < keeperTop + R * 0.5 && pos.z + R > keeperZ) {
+                vel.x = Math.abs(vel.x) * 0.42 + 1.5;
+                vel.y += Math.sign(pos.y - keeperY || 1) * 3.5;
+                vel.z = Math.max(vel.z * 0.5, 1.8);
+                if (!outcome) {
+                  outcome = {
+                    type: 'saved',
+                    title: '被门将神勇扑出！',
+                    detail: `门将在 y=${pos.y.toFixed(2)}m, 高度 ${pos.z.toFixed(2)}m 处将球挡出`,
+                    time: tCurr,
+                    isCorner: false
+                  };
+                }
+              }
+            }
+
+            // 4. Cylindrical Goalposts & Crossbar 3D Exact Collision (Diameter = 12 cm -> Radius = 6 cm)
+            const collRad = R + PITCH.postRadius;
+            for (let gIdx = 0; gIdx < goalSegments.length; gIdx++) {
+              const seg = goalSegments[gIdx];
+              const cp = closestPointOnSegment(pos, seg.a, seg.b);
+              const diff = V3.sub(pos, cp);
+              const dist = V3.len(diff);
+              if (dist < collRad && dist > 1e-7) {
+                const nColl = V3.scale(diff, 1.0 / dist);
+                pos = V3.add(cp, V3.scale(nColl, collRad + 0.001));
+                const vNormal = V3.dot(vel, nColl);
+                if (vNormal < 0) {
+                  const ePost = 0.80; // Aluminum goalpost restitution
+                  vel = V3.sub(vel, V3.scale(nColl, (1.0 + ePost) * vNormal));
+                  // Tangential friction spin change on post strike
+                  const vtPost = V3.sub(vel, V3.scale(nColl, V3.dot(vel, nColl)));
+                  omega = V3.add(V3.scale(omega, 0.75), V3.scale(V3.cross(V3.scale(nColl, -R), vtPost), 0.18 / (R * R)));
+                  hitPostOnce = true;
+                  postHitName = seg.name;
+                }
+              }
+            }
+
+            // 5. Goal Mouth Plane Crossing (x = 0) & IFAB Law 10 Whole-Ball Goal Detection
+            if (prevPos.x > 0 && pos.x <= 0) {
+              const frac = prevPos.x / Math.max(1e-7, prevPos.x - pos.x);
+              const crossY = prevPos.y + frac * (pos.y - prevPos.y);
+              const crossZ = prevPos.z + frac * (pos.z - prevPos.z);
+              if (!goalLinePos) {
+                goalLinePos = { y: crossY, z: crossZ, speedKmh: V3.len(vel) * 3.6 };
+              }
+              if (Math.abs(crossY) <= PITCH.goalWidth * 0.5 && crossZ <= PITCH.goalHeight) {
+                enteredGoalMouth = true;
+              } else if (!outcome) {
+                const reason = hitPostOnce
+                  ? `击中${postHitName}外侧弹出底线！`
+                  : (crossZ > PITCH.goalHeight
+                      ? `高出横梁 ${(crossZ - PITCH.goalHeight).toFixed(2)}m`
+                      : `偏出立柱 ${(Math.abs(crossY) - PITCH.goalWidth * 0.5).toFixed(2)}m`);
+                outcome = {
+                  type: hitPostOnce ? 'post_out' : 'miss',
+                  title: hitPostOnce ? `中${postHitName}弹出！` : '射门偏出球门',
+                  detail: `门线平面位置: y=${crossY.toFixed(2)}m, z=${crossZ.toFixed(2)}m (${reason})`,
+                  time: tCurr,
+                  isCorner: false,
+                  hitPost: hitPostOnce
+                };
+              }
+            }
+
+            // IFAB Law 10: Goal scored when WHOLE ball passes back edge of 12cm goal line: x <= -(0.06 + R)
+            if (enteredGoalMouth && pos.x <= -(PITCH.lineWidth * 0.5 + R)) {
+              if (!outcome || outcome.type !== 'goal') {
+                const gy = goalLinePos ? goalLinePos.y : pos.y;
+                const gz = goalLinePos ? goalLinePos.z : pos.z;
+                // Check Top-Corner Target Zones (centers at y = ±2.88m, z = 1.82m, radius 0.62m)
+                const dLeftCorner = Math.hypot(gy - (-2.88), gz - 1.82);
+                const dRightCorner = Math.hypot(gy - 2.88, gz - 1.82);
+                const isCorner = Math.min(dLeftCorner, dRightCorner) <= 0.65;
+                const speedAtGoal = goalLinePos ? goalLinePos.speedKmh : V3.len(vel) * 3.6;
+
+                outcome = {
+                  type: 'goal',
+                  title: isCorner
+                    ? (hitPostOnce ? `十分角理论死角 · 击中${postHitName}内侧入网！` : '十分角世界波 · 命中理论死角！')
+                    : (hitPostOnce ? `打中${postHitName}内侧弹入球网！` : 'GOAL! 破门得分！'),
+                  detail: `入网点 y=${gy.toFixed(2)}m, 高度 z=${gz.toFixed(2)}m | 到门球速 ${speedAtGoal.toFixed(1)} km/h | 弧线偏移 ${Math.abs(maxLateralCurl).toFixed(2)}m`,
+                  time: tCurr,
+                  isCorner,
+                  hitPost: hitPostOnce
+                };
+              }
+            }
+
+            // 6. Goal Net Containment & Energy Damping (inside goal box x in [-goalDepth, 0])
+            if (enteredGoalMouth && pos.x < 0) {
+              // Back net at x = -PITCH.goalDepth + R
+              if (pos.x < -PITCH.goalDepth + R) {
+                pos.x = -PITCH.goalDepth + R;
+                vel.x = -vel.x * 0.16;
+                vel.y *= 0.55;
+                vel.z *= 0.55;
+                omega = V3.scale(omega, 0.4);
+              }
+              // Side nets inside goal
+              const netHalfW = PITCH.goalWidth * 0.5 - R;
+              if (Math.abs(pos.y) > netHalfW) {
+                pos.y = Math.sign(pos.y) * netHalfW;
+                vel.y = -vel.y * 0.18;
+                vel.x *= 0.6;
+              }
+              // Roof net inside goal
+              if (pos.z > PITCH.goalHeight - R) {
+                pos.z = PITCH.goalHeight - R;
+                vel.z = -Math.abs(vel.z) * 0.18;
+              }
+            } else if (!enteredGoalMouth && pos.x < 0 && pos.x > -PITCH.goalDepth) {
+              // Ball went outside goalposts; prevent entering through side net from outside
+              const extSide = PITCH.goalWidth * 0.5 + PITCH.postDiameter + R;
+              if (Math.abs(pos.y) < extSide && pos.z < PITCH.goalHeight + R) {
+                pos.y = Math.sign(pos.y || 1) * extSide;
+                vel.y = Math.sign(pos.y) * Math.abs(vel.y) * 0.25;
+              }
+            }
+          }
+
+          // Record frame every 4 ms (250 Hz playback array) or on key step
+          if (step % 4 === 0 || step === maxSteps) {
+            const aeroSnap = k1.aero;
+            frames.push({
+              t: tCurr,
+              pos: { ...pos },
+              vel: { ...vel },
+              omega: { ...omega },
+              Re: aeroSnap.Re,
+              Sp: aeroSnap.Sp,
+              cd: aeroSnap.cd,
+              cl: aeroSnap.cl,
+              fDrag: aeroSnap.fDrag,
+              fMagnus: aeroSnap.fMagnus,
+              fKnuckle: aeroSnap.fKnuckle,
+              fGrav: aeroSnap.fGrav,
+              wallJumpZ,
+              keeperY,
+              keeperZ
+            });
+          }
+
+          // Early stopping conditions when ball comes to rest or flies far past endline
+          const speedNow = V3.len(vel);
+          if ((pos.x < -5.5) || (Math.abs(pos.y) > 37.0) || (tCurr > 0.5 && speedNow < 0.45 && pos.z <= R + 0.02)) {
+            if (!outcome && disableAeroMode === 'full') {
+              outcome = {
+                type: hitPostOnce ? 'post_out' : 'miss',
+                title: hitPostOnce ? `击中${postHitName}未进！` : '未命中球门范围',
+                detail: `足球在 x=${pos.x.toFixed(1)}m, y=${pos.y.toFixed(1)}m 处停止/出界`,
+                time: tCurr,
+                isCorner: false,
+                hitPost: hitPostOnce
+              };
+            }
+            break;
+          }
+          // After scoring and settling in net for 0.65 s, stop recording
+          if (outcome && outcome.type === 'goal' && (tCurr - outcome.time) > 0.65) {
+            break;
+          }
+        }
+
+        if (!outcome && disableAeroMode === 'full') {
+          outcome = {
+            type: 'miss',
+            title: '球速耗尽未达球门',
+            detail: '建议增大摆腿速度或调高摆腿仰角',
+            time: frames[frames.length - 1].t,
+            isCorner: false
+          };
+        }
+
+        return {
+          impact,
+          ball,
+          frames,
+          outcome,
+          hitPostOnce,
+          wallClearanceZ,
+          goalLinePos,
+          maxLateralCurl,
+          knuckleSeed
+        };
+      }
+
+      // =========================================================================
+      // 5. THREE.JS 3D WORLD CUP STADIUM, GOAL, WALL & VECTOR RENDERER
+      // =========================================================================
+      // Coordinate Mapping (det = +1 right-handed cyclic permutation):
+      //   Physics (x, y, z) ---> Three.js (X = y, Y = z, Z = x)
+      function physToThree(p) {
+        return new THREE.Vector3(p.y, p.z, p.x);
+      }
+
+      let scene, camera, renderer;
+      let ballMesh, sprayArcLine, attackerZoneLine;
+      let swingArrow, launchTangentArrow;
+      let forceArrows = {};
+      let wallGroup, keeperGroup, targetRingsGroup;
+      let activeTrailMesh = null;
+      let previewTrailLine = null;
+      let baselineNoSpinLine = null;
+      let baselineVacuumLine = null;
+      let ghostGroup;
+
+      // Custom camera orbit / top-down ball dragging state
+      const camOrbit = {
+        yawOffset: 0,
+        pitchOffset: 0,
+        zoomDist: 1.0,
+        isDraggingOrbit: false,
+        isDraggingSpot: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      function createSoccerBallTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, 512, 256);
+
+        // Bold high-contrast geometric panels so 3D spin axis & rotation speed are unmistakably visible
+        ctx.fillStyle = '#0f172a';
+        const spots = [
+          [64, 64, 34], [192, 64, 34], [320, 64, 34], [448, 64, 34],
+          [128, 192, 34], [256, 192, 34], [384, 192, 34], [0, 192, 34], [512, 192, 34]
+        ];
+        spots.forEach(([cx, cy, r]) => {
+          ctx.beginPath();
+          for (let k = 0; k < 5; k++) {
+            const ang = (k * 2 * Math.PI) / 5 - Math.PI / 2;
+            const px = cx + r * Math.cos(ang);
+            const py = cy + r * Math.sin(ang);
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Emerald/Cyan World Cup accent bands
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(0, 128);
+        ctx.lineTo(512, 128);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3;
+        for (let x = 0; x <= 512; x += 64) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + 32, 256);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        return tex;
+      }
+
+      function createTurfTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        const stripes = 14;
+        const sh = c.height / stripes;
+        for (let i = 0; i < stripes; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#14532d' : '#166534';
+          ctx.fillRect(0, i * sh, c.width, sh);
+        }
+        // Subtle grass blade grain
+        for (let i = 0; i < 4500; i++) {
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.035)';
+          ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1, 2);
+        return tex;
+      }
+
+      function initThreeScene() {
+        const container = document.getElementById('viewportContainer');
+        const canvas = document.getElementById('pitch3DCanvas');
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x060c18);
+        scene.fog = new THREE.FogExp2(0x060c18, 0.0068);
+
+        camera = new THREE.PerspectiveCamera(46, container.clientWidth / container.clientHeight, 0.1, 260);
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        // Stadium Floodlights
+        const hemi = new THREE.HemisphereLight(0xdbeafe, 0x0f291e, 0.68);
+        scene.add(hemi);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.92);
+        dirLight.position.set(18, 36, 28);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        dirLight.shadow.camera.near = 5;
+        dirLight.shadow.camera.far = 110;
+        dirLight.shadow.camera.left = -36;
+        dirLight.shadow.camera.right = 36;
+        dirLight.shadow.camera.top = 45;
+        dirLight.shadow.camera.bottom = -10;
+        scene.add(dirLight);
+
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.25);
+        rimLight.position.set(-25, 20, -15);
+        scene.add(rimLight);
+
+        buildWorldCupPitch();
+        buildOfficialGoal();
+        buildStadiumBackdrop();
+
+        // Soccer Ball Mesh (R = 0.1098 m)
+        const ballGeo = new THREE.SphereGeometry(0.1098, 32, 32);
+        const ballMat = new THREE.MeshStandardMaterial({
+          map: createSoccerBallTexture(),
+          roughness: 0.35,
+          metalness: 0.05
+        });
+        ballMesh = new THREE.Mesh(ballGeo, ballMat);
+        ballMesh.castShadow = true;
+        scene.add(ballMesh);
+
+        // Groups for dynamic entities
+        wallGroup = new THREE.Group();
+        scene.add(wallGroup);
+
+        keeperGroup = new THREE.Group();
+        scene.add(keeperGroup);
+        buildKeeperMesh();
+
+        targetRingsGroup = new THREE.Group();
+        scene.add(targetRingsGroup);
+        buildCornerTargetRings();
+
+        ghostGroup = new THREE.Group();
+        scene.add(ghostGroup);
+
+        // Aiming & Initial Launch Tangent Arrows on Pitch
+        swingArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(), 3.2, 0x34d399, 0.42, 0.22);
+        launchTangentArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(), 2.6, 0x38bdf8, 0.34, 0.18);
+        scene.add(swingArrow);
+        scene.add(launchTangentArrow);
+
+        // 3D Instantaneous Aerodynamic Force Arrows attached to Ball
+        forceArrows.drag = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(), 1, 0xf59e0b, 0.22, 0.14);
+        forceArrows.magnus = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, 0xf43f5e, 0.22, 0.14);
+        forceArrows.knuckle = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1, 0xa78bfa, 0.22, 0.14);
+        forceArrows.grav = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(), 1, 0xcbd5e1, 0.20, 0.12);
+        Object.values(forceArrows).forEach(arr => {
+          arr.visible = false;
+          scene.add(arr);
+        });
+
+        setupViewportPointerControls(canvas);
+        window.addEventListener('resize', onWindowResize);
+      }
+
+      /**
+       * Builds exact 105m × 68m FIFA World Cup pitch markings (IFAB Law 1: 12cm line width)
+       */
+      function buildWorldCupPitch() {
+        // Extended turf apron around 105 x 68 pitch
+        const turfGeo = new THREE.PlaneGeometry(82, 122);
+        const turfMat = new THREE.MeshStandardMaterial({
+          map: createTurfTexture(),
+          roughness: 0.88,
+          metalness: 0.0
+        });
+        const turf = new THREE.Mesh(turfGeo, turfMat);
+        turf.rotation.x = -Math.PI / 2;
+        turf.position.set(0, 0, 52.5);
+        turf.receiveShadow = true;
+        scene.add(turf);
+
+        const lineMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide });
+        const lw = PITCH.lineWidth; // 0.12 m
+
+        function addPitchLineRect(xMin, xMax, yMin, yMax) {
+          // Physics (x, y) -> Three (X=y, Y=0.006, Z=x)
+          const segments = [
+            // Bottom edge at x = xMin
+            { cx: (yMin + yMax) * 0.5, cz: xMin, w: (yMax - yMin) + lw, d: lw },
+            // Top edge at x = xMax
+            { cx: (yMin + yMax) * 0.5, cz: xMax, w: (yMax - yMin) + lw, d: lw },
+            // Left edge at y = yMin
+            { cx: yMin, cz: (xMin + xMax) * 0.5, w: lw, d: (xMax - xMin) },
+            // Right edge at y = yMax
+            { cx: yMax, cz: (xMin + xMax) * 0.5, w: lw, d: (xMax - xMin) }
+          ];
+          segments.forEach(s => {
+            const g = new THREE.PlaneGeometry(s.w, s.d);
+            const m = new THREE.Mesh(g, lineMat);
+            m.rotation.x = -Math.PI / 2;
+            m.position.set(s.cx, 0.006, s.cz);
+            scene.add(m);
+          });
+        }
+
+        // Outer Pitch Boundary: 105.0m × 68.0m
+        addPitchLineRect(0, PITCH.length, -PITCH.width * 0.5, PITCH.width * 0.5);
+        // Halfway line at x = 52.5m
+        const halfGeo = new THREE.PlaneGeometry(PITCH.width, lw);
+        const halfMesh = new THREE.Mesh(halfGeo, lineMat);
+        halfMesh.rotation.x = -Math.PI / 2;
+        halfMesh.position.set(0, 0.006, 52.5);
+        scene.add(halfMesh);
+
+        // Penalty Area: 40.32m × 16.50m
+        addPitchLineRect(0, PITCH.penaltyAreaDepth, -PITCH.penaltyAreaWidth * 0.5, PITCH.penaltyAreaWidth * 0.5);
+        // Goal Area: 18.32m × 5.50m
+        addPitchLineRect(0, PITCH.goalAreaDepth, -PITCH.goalAreaWidth * 0.5, PITCH.goalAreaWidth * 0.5);
+
+        // Penalty Spot (x = 11.00m, y = 0, radius 0.11m)
+        const pSpot = new THREE.Mesh(new THREE.CircleGeometry(0.12, 24), lineMat);
+        pSpot.rotation.x = -Math.PI / 2;
+        pSpot.position.set(0, 0.007, PITCH.penaltySpot);
+        scene.add(pSpot);
+
+        // Penalty Arc: radius 9.15m from (11.0, 0), strictly outside x >= 16.5m
+        // cos(thetaMax) = (16.5 - 11.0) / 9.15 = 5.5 / 9.15 -> thetaMax = acos(5.5/9.15)
+        const thetaMax = Math.acos((PITCH.penaltyAreaDepth - PITCH.penaltySpot) / PITCH.arcRadius);
+        const arcPts = [];
+        for (let i = 0; i <= 48; i++) {
+          const ang = -thetaMax + (2 * thetaMax * i) / 48;
+          const px = PITCH.penaltySpot + PITCH.arcRadius * Math.cos(ang);
+          const py = PITCH.arcRadius * Math.sin(ang);
+          arcPts.push(new THREE.Vector3(py, 0.008, px));
+        }
+        const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPts);
+        scene.add(new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: 0xf8fafc, linewidth: 2 })));
+
+        // Center Circle (x = 52.5m, R = 9.15m)
+        const ccGeo = new THREE.RingGeometry(PITCH.arcRadius - lw * 0.5, PITCH.arcRadius + lw * 0.5, 64);
+        const ccMesh = new THREE.Mesh(ccGeo, lineMat);
+        ccMesh.rotation.x = -Math.PI / 2;
+        ccMesh.position.set(0, 0.006, 52.5);
+        scene.add(ccMesh);
+
+        // Corner Arcs (R = 1.0m at y = ±34m, x = 0) and Corner Flagposts (>= 1.5m high)
+        [-34, 34].forEach(cy => {
+          const startA = cy < 0 ? 0 : Math.PI * 0.5;
+          const caGeo = new THREE.RingGeometry(1.0 - lw * 0.5, 1.0 + lw * 0.5, 24, 1, startA, Math.PI * 0.5);
+          const ca = new THREE.Mesh(caGeo, lineMat);
+          ca.rotation.x = -Math.PI / 2;
+          ca.position.set(cy, 0.007, 0);
+          scene.add(ca);
+
+          const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.02, 0.02, 1.55, 8),
+            new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+          );
+          pole.position.set(cy, 0.775, 0);
+          scene.add(pole);
+        });
+      }
+
+      /**
+       * Builds official 7.32m × 2.44m Goal with 12cm white cylindrical posts, crossbar, stanchions & net
+       */
+      function buildOfficialGoal() {
+        const goalGroup = new THREE.Group();
+        const postMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.22,
+          metalness: 0.25
+        });
+
+        const rPost = PITCH.postRadius; // 0.06 m (diameter 0.12 m)
+        const postX3 = PITCH.goalWidth * 0.5 + rPost; // 3.72 m
+        const barY3 = PITCH.goalHeight + rPost;       // 2.50 m
+
+        // Left & Right Vertical Goalposts
+        [-postX3, postX3].forEach(x3 => {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(rPost, rPost, barY3, 24), postMat);
+          post.position.set(x3, barY3 * 0.5, 0);
+          post.castShadow = true;
+          goalGroup.add(post);
+
+          // Top corner joint sphere
+          const joint = new THREE.Mesh(new THREE.SphereGeometry(rPost, 16, 16), postMat);
+          joint.position.set(x3, barY3, 0);
+          goalGroup.add(joint);
+        });
+
+        // Horizontal Crossbar
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(rPost, rPost, postX3 * 2, 24), postMat);
+        bar.rotation.z = Math.PI / 2;
+        bar.position.set(0, barY3, 0);
+        bar.castShadow = true;
+        goalGroup.add(bar);
+
+        // Back Stanchions & Ground Frame (z3 = -PITCH.goalDepth)
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5 });
+        const depth = PITCH.goalDepth;
+        [-postX3, postX3].forEach(x3 => {
+          const bottomBar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, depth, 10), frameMat);
+          bottomBar.rotation.x = Math.PI / 2;
+          bottomBar.position.set(x3, 0.025, -depth * 0.5);
+          goalGroup.add(bottomBar);
+
+          const backPost = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, barY3, 10), frameMat);
+          backPost.position.set(x3, barY3 * 0.5, -depth);
+          goalGroup.add(backPost);
+
+          const topSupport = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, depth, 10), frameMat);
+          topSupport.rotation.x = Math.PI / 2;
+          topSupport.position.set(x3, barY3, -depth * 0.5);
+          goalGroup.add(topSupport);
+        });
+        const backBottomCross = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, postX3 * 2, 10), frameMat);
+        backBottomCross.rotation.z = Math.PI / 2;
+        backBottomCross.position.set(0, 0.025, -depth);
+        goalGroup.add(backBottomCross);
+
+        // Hex/Grid Goal Net Mesh Lines
+        const netPts = [];
+        const step = 0.22;
+        // Back net (Z = -depth)
+        for (let x = -postX3; x <= postX3 + 0.01; x += step) {
+          netPts.push(new THREE.Vector3(x, 0, -depth), new THREE.Vector3(x, barY3, -depth));
+        }
+        for (let y = 0; y <= barY3 + 0.01; y += step) {
+          netPts.push(new THREE.Vector3(-postX3, y, -depth), new THREE.Vector3(postX3, y, -depth));
+        }
+        // Left & Right side nets
+        [-postX3, postX3].forEach(sx => {
+          for (let z = -depth; z <= 0.01; z += step) {
+            netPts.push(new THREE.Vector3(sx, 0, z), new THREE.Vector3(sx, barY3, z));
+          }
+          for (let y = 0; y <= barY3 + 0.01; y += step) {
+            netPts.push(new THREE.Vector3(sx, y, -depth), new THREE.Vector3(sx, y, 0));
+          }
+        });
+        // Top roof net
+        for (let x = -postX3; x <= postX3 + 0.01; x += step) {
+          netPts.push(new THREE.Vector3(x, barY3, -depth), new THREE.Vector3(x, barY3, 0));
+        }
+        for (let z = -depth; z <= 0.01; z += step) {
+          netPts.push(new THREE.Vector3(-postX3, barY3, z), new THREE.Vector3(postX3, barY3, z));
+        }
+        const netGeo = new THREE.BufferGeometry().setFromPoints(netPts);
+        const netLines = new THREE.LineSegments(
+          netGeo,
+          new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.26 })
+        );
+        goalGroup.add(netLines);
+
+        scene.add(goalGroup);
+      }
+
+      function buildStadiumBackdrop() {
+        // Subtle low-profile LED ad boards & stadium tiers behind goal for depth perception
+        const boardMat = new THREE.MeshStandardMaterial({
+          color: 0x0f172a,
+          emissive: 0x064e3b,
+          emissiveIntensity: 0.35,
+          roughness: 0.6
+        });
+        const backBoard = new THREE.Mesh(new THREE.BoxGeometry(72, 1.05, 0.25), boardMat);
+        backBoard.position.set(0, 0.525, -5.2);
+        scene.add(backBoard);
+
+        // Tiered stadium stands silhouette
+        const standMat = new THREE.MeshStandardMaterial({ color: 0x0b1324, roughness: 0.95 });
+        for (let tier = 0; tier < 4; tier++) {
+          const st = new THREE.Mesh(new THREE.BoxGeometry(84, 2.2, 3.2), standMat);
+          st.position.set(0, 1.5 + tier * 2.1, -8.5 - tier * 3.0);
+          scene.add(st);
+        }
+      }
+
+      function buildCornerTargetRings() {
+        while (targetRingsGroup.children.length) targetRingsGroup.remove(targetRingsGroup.children[0]);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xf59e0b,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.78
+        });
+        const innerMat = new THREE.MeshBasicMaterial({
+          color: 0xf59e0b,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.14
+        });
+        [-2.88, 2.88].forEach(yPos => {
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.50, 0.60, 32), ringMat);
+          ring.position.set(yPos, 1.82, -0.02);
+          targetRingsGroup.add(ring);
+
+          const bull = new THREE.Mesh(new THREE.CircleGeometry(0.50, 32), innerMat);
+          bull.position.set(yPos, 1.82, -0.02);
+          targetRingsGroup.add(bull);
+        });
+        targetRingsGroup.visible = state.showTargets;
+      }
+
+      function buildKeeperMesh() {
+        while (keeperGroup.children.length) keeperGroup.remove(keeperGroup.children[0]);
+        const jerseyMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 });
+        const shortsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.6 });
+
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.64, 0.24), jerseyMat);
+        torso.position.y = 1.18;
+        torso.castShadow = true;
+        keeperGroup.add(torso);
+
+        // Outstretched arms ready to parry
+        const arms = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.14, 0.14), jerseyMat);
+        arms.position.y = 1.38;
+        arms.castShadow = true;
+        keeperGroup.add(arms);
+
+        const shorts = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.32, 0.22), shortsMat);
+        shorts.position.y = 0.72;
+        keeperGroup.add(shorts);
+
+        [-0.13, 0.13].forEach(lx => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.065, 0.58, 10), shortsMat);
+          leg.position.set(lx, 0.29, 0);
+          keeperGroup.add(leg);
+        });
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 16, 16), skinMat);
+        head.position.y = 1.66;
+        keeperGroup.add(head);
+      }
+
+      /**
+       * Rebuilds 3D defensive wall meshes, referee 9.15m vanishing spray arc, and 1m IFAB exclusion zone
+       */
+      function rebuildWallAndSprayMeshes(wallJumpZ = 0) {
+        while (wallGroup.children.length) wallGroup.remove(wallGroup.children[0]);
+        const wall = getWallGeometry();
+
+        const kitMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.55 });
+        const shortsMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xe0ac69, roughness: 0.6 });
+
+        // Facing angle toward ball in Three.js XZ plane
+        const angleToBall = Math.atan2(-wall.dirToGoal.y, -wall.dirToGoal.x);
+
+        wall.players.forEach(wp => {
+          const pGroup = new THREE.Group();
+          const scaleH = wp.baseHeight / 1.85;
+
+          const legs = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.78 * scaleH, 0.20), shortsMat);
+          legs.position.y = 0.39 * scaleH;
+          legs.castShadow = true;
+          pGroup.add(legs);
+
+          const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.68 * scaleH, 0.24), kitMat);
+          torso.position.y = 1.12 * scaleH;
+          torso.castShadow = true;
+          pGroup.add(torso);
+
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.12 * scaleH, 14, 14), skinMat);
+          head.position.y = 1.62 * scaleH;
+          head.castShadow = true;
+          pGroup.add(head);
+
+          pGroup.position.set(wp.y, wallJumpZ, wp.x);
+          pGroup.rotation.y = angleToBall;
+          wallGroup.add(pGroup);
+        });
+
+        // Optional lying "drafter" defender behind the wall
+        if (wall.drafter) {
+          const dr = wall.drafter;
+          const drGroup = new THREE.Group();
+          const body = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.30, 0.34), kitMat);
+          body.position.y = 0.16;
+          body.castShadow = true;
+          drGroup.add(body);
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), skinMat);
+          head.position.set(0.86, 0.20, 0);
+          drGroup.add(head);
+          drGroup.position.set(dr.y, 0, dr.x);
+          drGroup.rotation.y = angleToBall;
+          wallGroup.add(drGroup);
+        }
+
+        // Referee's 9.15m (10 yds) Vanishing Foam Spray Arc around Ball toward Goal
+        if (sprayArcLine) scene.remove(sprayArcLine);
+        const sprayPts = [];
+        const baseAz = Math.atan2(-state.spotY, -state.spotX);
+        for (let i = -24; i <= 24; i++) {
+          const a = baseAz + (i / 24) * 0.55;
+          const sx = state.spotX + PITCH.minWallDist * Math.cos(a);
+          const sy = state.spotY + PITCH.minWallDist * Math.sin(a);
+          if (sx >= -0.2) {
+            sprayPts.push(new THREE.Vector3(sy, 0.015, sx));
+          }
+        }
+        if (sprayPts.length > 1) {
+          const sGeo = new THREE.BufferGeometry().setFromPoints(sprayPts);
+          sprayArcLine = new THREE.Line(
+            sGeo,
+            new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.72 })
+          );
+          scene.add(sprayArcLine);
+        }
+
+        // IFAB Law 13: >=3 defenders wall -> 1.0m attacker exclusion buffer ring
+        if (attackerZoneLine) {
+          scene.remove(attackerZoneLine);
+          attackerZoneLine = null;
+        }
+        if (wall.players.length >= 3) {
+          const halfSpan = (wall.players.length * 0.52) * 0.5 + 1.0;
+          const halfDepth = 1.0;
+          const cornersLocal = [
+            [-halfSpan, -halfDepth],
+            [halfSpan, -halfDepth],
+            [halfSpan, halfDepth],
+            [-halfSpan, halfDepth],
+            [-halfSpan, -halfDepth]
+          ];
+          const cCenterX = wall.baseCenter.x + wall.perpRight.x * state.wallShift;
+          const cCenterY = wall.baseCenter.y + wall.perpRight.y * state.wallShift;
+          const zonePts = cornersLocal.map(([lt, ln]) => {
+            const wx = cCenterX + wall.perpRight.x * lt + wall.dirToGoal.x * ln;
+            const wy = cCenterY + wall.perpRight.y * lt + wall.dirToGoal.y * ln;
+            return new THREE.Vector3(wy, 0.014, wx);
+          });
+          const zGeo = new THREE.BufferGeometry().setFromPoints(zonePts);
+          attackerZoneLine = new THREE.Line(
+            zGeo,
+            new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.35, gapSize: 0.25, transparent: true, opacity: 0.55 })
+          );
+          attackerZoneLine.computeLineDistances();
+          scene.add(attackerZoneLine);
+        }
+      }
+
+      /**
+       * Color-maps instantaneous Reynolds number relative to ball's critical Re_c
+       */
+      function reynoldsToColor(Re, reCrit) {
+        if (Re > reCrit + 2.2e4) {
+          // Supercritical turbulent low-drag regime -> Cyan/Sky
+          return new THREE.Color(0x38bdf8);
+        } else if (Re > reCrit - 2.2e4) {
+          // Drag crisis transition zone -> Amber
+          const frac = (Re - (reCrit - 2.2e4)) / 4.4e4;
+          return new THREE.Color(0xf43f5e).lerp(new THREE.Color(0xf59e0b), 0.5).lerp(new THREE.Color(0x38bdf8), Math.max(0, Math.min(1, frac)));
+        }
+        // Subcritical laminar high-drag regime -> Rose
+        return new THREE.Color(0xf43f5e);
+      }
+
+      function buildTrajectoryTube(frames, ballModel, maxFrameIdx, opacity = 0.95, radius = 0.042) {
+        const count = Math.min(frames.length, maxFrameIdx + 1);
+        if (count < 2) return null;
+        const pts = [];
+        for (let i = 0; i < count; i++) {
+          pts.push(physToThree(frames[i].pos));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const segs = Math.min(220, Math.max(12, count * 2));
+        const geo = new THREE.TubeGeometry(curve, segs, radius, 8, false);
+
+        // Vertex color per Reynolds regime
+        const posAttr = geo.attributes.position;
+        const colors = new Float32Array(posAttr.count * 3);
+        for (let i = 0; i < posAttr.count; i++) {
+          const ringIdx = Math.min(count - 1, Math.floor((i / posAttr.count) * count));
+          const col = reynoldsToColor(frames[ringIdx].Re, ballModel.reCrit);
+          colors[i * 3] = col.r;
+          colors[i * 3 + 1] = col.g;
+          colors[i * 3 + 2] = col.b;
+        }
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const mat = new THREE.MeshBasicMaterial({
+          vertexColors: true,
+          transparent: opacity < 1.0,
+          opacity
+        });
+        return new THREE.Mesh(geo, mat);
+      }
+
+      function updateCameraTransform(focusPosPhys = null) {
+        const ballP = focusPosPhys || { x: state.spotX, y: state.spotY, z: 0.11 };
+        const dist = Math.hypot(state.spotX, state.spotY);
+        const dirToGoal = V3.norm({ x: -state.spotX, y: -state.spotY, z: 0 });
+
+        let camPhys, lookPhys;
+
+        if (state.cameraMode === 'kicker') {
+          const backDist = 4.6 * camOrbit.zoomDist;
+          const baseYaw = Math.atan2(dirToGoal.y, dirToGoal.x) + camOrbit.yawOffset;
+          camPhys = {
+            x: state.spotX - Math.cos(baseYaw) * backDist,
+            y: state.spotY - Math.sin(baseYaw) * backDist,
+            z: Math.max(0.45, 1.58 + camOrbit.pitchOffset * 3.0)
+          };
+          lookPhys = {
+            x: 0,
+            y: state.spotY * 0.18,
+            z: 1.35
+          };
+        } else if (state.cameraMode === 'follow') {
+          const bDist = 4.2 * camOrbit.zoomDist;
+          camPhys = {
+            x: ballP.x - dirToGoal.x * bDist,
+            y: ballP.y - dirToGoal.y * bDist,
+            z: Math.max(0.6, ballP.z + 1.35 + camOrbit.pitchOffset * 2.5)
+          };
+          lookPhys = {
+            x: Math.min(ballP.x - 2.0, 0),
+            y: ballP.y * 0.5,
+            z: Math.max(1.0, ballP.z * 0.8)
+          };
+        } else if (state.cameraMode === 'side') {
+          const sideSign = state.spotY >= 0 ? 1 : -1;
+          camPhys = {
+            x: state.spotX * 0.48,
+            y: sideSign * (Math.max(16, dist * 0.78) * camOrbit.zoomDist),
+            z: Math.max(1.2, 3.2 + camOrbit.pitchOffset * 6.0)
+          };
+          lookPhys = {
+            x: state.spotX * 0.42,
+            y: state.spotY * 0.35,
+            z: 1.45
+          };
+        } else if (state.cameraMode === 'top') {
+          camPhys = {
+            x: Math.max(11, state.spotX * 0.52),
+            y: state.spotY * 0.35,
+            z: Math.max(20, (state.spotX + 12) * 1.08 * camOrbit.zoomDist)
+          };
+          lookPhys = {
+            x: Math.max(9, state.spotX * 0.48) - 0.01,
+            y: state.spotY * 0.35,
+            z: 0
+          };
+        } else {
+          // 'keeper' / Behind Goal view
+          camPhys = {
+            x: -4.2 * camOrbit.zoomDist,
+            y: camOrbit.yawOffset * 5.0,
+            z: Math.max(0.8, 2.05 + camOrbit.pitchOffset * 2.5)
+          };
+          lookPhys = {
+            x: state.spotX * 0.65,
+            y: state.spotY * 0.65,
+            z: 1.25
+          };
+        }
+
+        camera.position.copy(physToThree(camPhys));
+        camera.lookAt(physToThree(lookPhys));
+      }
+
+      // =========================================================================
+      // 6. 2D INTERACTIVE BALL REAR-HEMISPHERE CONTACT PAD
+      // =========================================================================
+      function renderStrikePad() {
+        const canvas = document.getElementById('strikePadCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        const ballModel = BALL_MODELS[state.ballKey];
+        const rCm = (ballModel.diameter * 0.5) * 100; // ~10.98 cm
+        const pxPerCm = (W * 0.41) / rCm;
+        const rPx = rCm * pxPerCm;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Background grid
+        ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+        ctx.lineWidth = 1;
+        for (let g = -10; g <= 10; g += 2.5) {
+          const gx = cx + g * pxPerCm;
+          const gy = cy - g * pxPerCm;
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // 3D Shaded Soccer Ball Rear Hemisphere
+        const grad = ctx.createRadialGradient(cx - rPx * 0.25, cy - rPx * 0.25, rPx * 0.1, cx, cy, rPx);
+        grad.addColorStop(0, '#f8fafc');
+        grad.addColorStop(0.72, '#cbd5e1');
+        grad.addColorStop(1, '#475569');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle pentagon pattern on rear hemisphere
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.20)';
+        const drawPent = (px, py, rad) => {
+          ctx.beginPath();
+          for (let i = 0; i < 5; i++) {
+            const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+            const x = px + rad * Math.cos(a);
+            const y = py + rad * Math.sin(a);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fill();
+        };
+        drawPent(cx, cy, rPx * 0.25);
+        drawPent(cx - rPx * 0.55, cy - rPx * 0.35, rPx * 0.18);
+        drawPent(cx + rPx * 0.55, cy - rPx * 0.35, rPx * 0.18);
+        drawPent(cx - rPx * 0.45, cy + rPx * 0.48, rPx * 0.18);
+        drawPent(cx + rPx * 0.45, cy + rPx * 0.48, rPx * 0.18);
+
+        // Allowed strike limit circle (0.88 R)
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rPx * 0.88, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Center axes
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.5)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx - rPx, cy); ctx.lineTo(cx + rPx, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, cy - rPx); ctx.lineTo(cx, cy + rPx); ctx.stroke();
+
+        // Contact point marker
+        const ptX = cx + state.exCm * pxPerCm;
+        const ptY = cy - state.eyCm * pxPerCm;
+
+        // Induced Spin Axis Preview Line (from live rigid-body impact solver)
+        const impact = computeRigidBodyImpact();
+        // Project omega0 onto kicker's (uRight, uUp) view plane
+        const omRight = V3.dot(impact.omega0, impact.uRight);
+        const omUp = impact.omega0.z;
+        const omPlaneMag = Math.hypot(omRight, omUp);
+        if (omPlaneMag > 1.5) {
+          const ux = omRight / omPlaneMag;
+          const uy = -omUp / omPlaneMag; // Canvas Y is downward
+          ctx.strokeStyle = '#ec4899';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(cx - ux * rPx * 0.72, cy - uy * rPx * 0.72);
+          ctx.lineTo(cx + ux * rPx * 0.72, cy + uy * rPx * 0.72);
+          ctx.stroke();
+        }
+
+        // Tangential impulse brush vector from contact point
+        const jtRight = V3.dot(impact.Jt, impact.uRight);
+        const jtUp = impact.Jt.z;
+        const jtPlane = Math.hypot(jtRight, jtUp);
+        if (jtPlane > 0.08) {
+          const bScale = Math.min(44, jtPlane * 12);
+          const bx = ptX + (jtRight / jtPlane) * bScale;
+          const by = ptY - (jtUp / jtPlane) * bScale;
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(ptX, ptY);
+          ctx.lineTo(bx, by);
+          ctx.stroke();
+        }
+
+        // Outer glow & red contact reticle
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.28)';
+        ctx.beginPath();
+        ctx.arc(ptX, ptY, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f43f5e';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(ptX, ptY, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Corner labels
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.fillText('左外脚背', 6, 14);
+        ctx.fillText('右内脚背', W - 48, 14);
+        ctx.fillText(`(${state.exCm.toFixed(1)}, ${state.eyCm.toFixed(1)}) cm`, 6, H - 6);
+      }
+
+      // =========================================================================
+      // 7. CHART.JS FLUID MECHANICS TELEMETRY
+      // =========================================================================
+      let telemChart = null;
+
+      function initTelemetryChart() {
+        const ctx = document.getElementById('telemetryChart').getContext('2d');
+        telemChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: [],
+            datasets: []
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 180 },
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 11 } }
+              },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.94)',
+                borderColor: 'rgba(148, 163, 184, 0.25)',
+                borderWidth: 1
+              }
+            },
+            scales: {
+              x: {
+                title: { display: true, text: '飞行时间 t (s)', color: '#94a3b8', font: { size: 11 } },
+                ticks: { color: '#94a3b8', maxTicksLimit: 9, font: { size: 10 } },
+                grid: { color: 'rgba(51, 65, 85, 0.3)' }
+              },
+              y: {
+                ticks: { color: '#cbd5e1', font: { size: 10 } },
+                grid: { color: 'rgba(51, 65, 85, 0.3)' }
+              },
+              y1: {
+                position: 'right',
+                display: false,
+                ticks: { color: '#38bdf8', font: { size: 10 } },
+                grid: { drawOnChartArea: false }
+              }
+            }
+          }
+        });
+      }
+
+      function updateTelemetryDisplay(simResult) {
+        if (!simResult) return;
+        const { impact, ball, frames, wallClearanceZ, goalLinePos, maxLateralCurl } = simResult;
+        const v0Ms = V3.len(impact.v0);
+        const v0Kmh = v0Ms * 3.6;
+        const om0Rad = V3.len(impact.omega0);
+        const om0Rpm = (om0Rad * 60.0) / (2.0 * Math.PI);
+
+        const horizMs = Math.hypot(impact.v0.x, impact.v0.y);
+        const launchElevDeg = (Math.atan2(impact.v0.z, Math.max(1e-6, horizMs)) * 180) / Math.PI;
+        const psiGoal = getGoalAimBaseAngleRad();
+        const actualAz = Math.atan2(impact.v0.y, -impact.v0.x);
+        const launchAzOffsetDeg = ((actualAz - psiGoal) * 180) / Math.PI;
+
+        // Decompose spin into side-spin (omega_z) and top/back-spin (omega · uRight)
+        const sideSpinRpm = (impact.omega0.z * 60) / (2 * Math.PI);
+        const vertSpinRpm = (V3.dot(impact.omega0, impact.uRight) * 60) / (2 * Math.PI); // + backspin, - topspin
+
+        const f0 = frames[0];
+        document.getElementById('kpiLaunchVel').textContent = `${v0Kmh.toFixed(1)} km/h (${v0Ms.toFixed(1)} m/s)`;
+        document.getElementById('kpiLaunchAngles').textContent = `仰角 ${launchElevDeg.toFixed(1)}° | 偏门心 ${launchAzOffsetDeg >= 0 ? '+' : ''}${launchAzOffsetDeg.toFixed(1)}°`;
+        document.getElementById('kpiLaunchSpin').textContent = `${Math.round(om0Rpm)} rpm (${om0Rad.toFixed(1)} rad/s)`;
+        document.getElementById('kpiSpinComponents').textContent =
+          `${sideSpinRpm >= 0 ? '左弧' : '右弧'} ${Math.abs(Math.round(sideSpinRpm))} | ${vertSpinRpm >= 0 ? '下旋' : '上旋'} ${Math.abs(Math.round(vertSpinRpm))}`;
+        document.getElementById('kpiReSp').textContent = `Re ${(f0.Re / 1e5).toFixed(2)}×10⁵ | Sp ${f0.Sp.toFixed(3)}`;
+        document.getElementById('kpiCrisisNote').textContent = `${ball.name} 临界 Re_c = ${(ball.reCrit / 1e5).toFixed(2)}×10⁵`;
+        document.getElementById('kpiDeflection').textContent = `Δy = ${maxLateralCurl >= 0 ? '+' : ''}${maxLateralCurl.toFixed(2)} m`;
+
+        const wStr = wallClearanceZ !== null ? `${wallClearanceZ.toFixed(2)}m` : '--';
+        const gStr = goalLinePos !== null ? `${goalLinePos.z.toFixed(2)}m` : '--';
+        document.getElementById('kpiClearance').textContent = `过墙高 ${wStr} | 到门高 ${gStr}`;
+
+        // Update Chart.js dataset according to active tab
+        if (!telemChart || state.activeTelemTab === 'theory') return;
+
+        // Downsample smoothly for clean chart rendering
+        const stride = Math.max(1, Math.floor(frames.length / 90));
+        const sampled = frames.filter((_, idx) => idx % stride === 0 || idx === frames.length - 1);
+        const labels = sampled.map(f => f.t.toFixed(2));
+
+        if (state.activeTelemTab === 're') {
+          telemChart.options.scales.y.title = { display: true, text: '雷诺数 Re (×10⁵)', color: '#38bdf8', font: { size: 11 } };
+          telemChart.options.scales.y1.display = true;
+          telemChart.options.scales.y1.title = { display: true, text: '空速 U (m/s)', color: '#34d399', font: { size: 11 } };
+          telemChart.data.labels = labels;
+          telemChart.data.datasets = [
+            {
+              label: '瞬时雷诺数 Re (×10⁵)',
+              data: sampled.map(f => +(f.Re / 1e5).toFixed(3)),
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.12)',
+              fill: true,
+              tension: 0.25,
+              pointRadius: 0,
+              borderWidth: 2,
+              yAxisID: 'y'
+            },
+            {
+              label: `阻力危机阈值 Re_c (${(ball.reCrit / 1e5).toFixed(2)}×10⁵)`,
+              data: sampled.map(() => +(ball.reCrit / 1e5).toFixed(3)),
+              borderColor: '#f59e0b',
+              borderDash: [6, 4],
+              pointRadius: 0,
+              borderWidth: 1.6,
+              fill: false,
+              yAxisID: 'y'
+            },
+            {
+              label: '相对空速 U (m/s)',
+              data: sampled.map(f => +V3.len(f.vel).toFixed(2)),
+              borderColor: '#34d399',
+              pointRadius: 0,
+              borderWidth: 1.8,
+              tension: 0.25,
+              fill: false,
+              yAxisID: 'y1'
+            }
+          ];
+        } else if (state.activeTelemTab === 'coeff') {
+          telemChart.options.scales.y.title = { display: true, text: '无量纲气动系数', color: '#cbd5e1', font: { size: 11 } };
+          telemChart.options.scales.y1.display = false;
+          telemChart.data.labels = labels;
+          telemChart.data.datasets = [
+            {
+              label: '阻力系数 C_D(Re, Sp)',
+              data: sampled.map(f => +f.cd.toFixed(3)),
+              borderColor: '#f59e0b',
+              pointRadius: 0,
+              borderWidth: 2,
+              tension: 0.25
+            },
+            {
+              label: 'Magnus 升力系数 C_L(Sp_⊥, Re)',
+              data: sampled.map(f => +f.cl.toFixed(3)),
+              borderColor: '#f43f5e',
+              pointRadius: 0,
+              borderWidth: 2,
+              tension: 0.25
+            },
+            {
+              label: '旋转参数 Sp = ωR/U',
+              data: sampled.map(f => +f.Sp.toFixed(3)),
+              borderColor: '#a78bfa',
+              borderDash: [4, 3],
+              pointRadius: 0,
+              borderWidth: 1.8,
+              tension: 0.25
+            }
+          ];
+        } else if (state.activeTelemTab === 'forces') {
+          telemChart.options.scales.y.title = { display: true, text: '气动力大小 (N)', color: '#cbd5e1', font: { size: 11 } };
+          telemChart.options.scales.y1.display = false;
+          telemChart.data.labels = labels;
+          telemChart.data.datasets = [
+            {
+              label: '空气阻力 |F_D| (N)',
+              data: sampled.map(f => +V3.len(f.fDrag).toFixed(2)),
+              borderColor: '#f59e0b',
+              pointRadius: 0,
+              borderWidth: 2,
+              tension: 0.25
+            },
+            {
+              label: 'Magnus 弧线升力 |F_M| (N)',
+              data: sampled.map(f => +V3.len(f.fMagnus).toFixed(2)),
+              borderColor: '#f43f5e',
+              pointRadius: 0,
+              borderWidth: 2,
+              tension: 0.25
+            },
+            {
+              label: '非定常涡脱力 |F_K| (N, 蝴蝶球)',
+              data: sampled.map(f => +V3.len(f.fKnuckle).toFixed(2)),
+              borderColor: '#a78bfa',
+              pointRadius: 0,
+              borderWidth: 2,
+              tension: 0.25
+            },
+            {
+              label: '球体重力 mg (N)',
+              data: sampled.map(f => +Math.abs(f.fGrav.z).toFixed(2)),
+              borderColor: '#64748b',
+              borderDash: [4, 4],
+              pointRadius: 0,
+              borderWidth: 1.3
+            }
+          ];
+        }
+        telemChart.update();
+      }
+
+      // =========================================================================
+      // 8. SCENE REFRESH, PREVIEW, BASELINES & PLAYBACK ENGINE
+      // =========================================================================
+      function updateHUDFrame(frame, ballModel) {
+        const vMs = V3.len(frame.vel);
+        const vKmh = vMs * 3.6;
+        const omRad = V3.len(frame.omega);
+        const omRpm = (omRad * 60) / (2 * Math.PI);
+
+        document.getElementById('hudSpeedKmh').textContent = vKmh.toFixed(1);
+        document.getElementById('hudSpeedMs').textContent = vMs.toFixed(1);
+        document.getElementById('hudSpinRpm').textContent = Math.round(omRpm);
+        document.getElementById('hudSpinRad').textContent = omRad.toFixed(1);
+        document.getElementById('hudRe').textContent = (frame.Re / 1e5).toFixed(2);
+        document.getElementById('hudSp').textContent = frame.Sp.toFixed(3);
+
+        const badge = document.getElementById('hudRegimeBadge');
+        if (vMs < 0.3) {
+          badge.textContent = '静止待发';
+          badge.className = 'px-1.5 py-0.2 rounded text-[10px] font-semibold bg-slate-800 text-slate-300';
+        } else if (frame.Sp < 0.055 && frame.Re > 1.2e5 && state.enableKnuckle) {
+          badge.textContent = '超临界 · 低旋尾流涡脱(蝴蝶球)';
+          badge.className = 'px-1.5 py-0.2 rounded text-[10px] font-semibold bg-violet-500/25 text-violet-300 border border-violet-400/40';
+        } else if (frame.Re > ballModel.reCrit + 2.0e4) {
+          badge.textContent = '超临界湍流边界层 (低阻区)';
+          badge.className = 'px-1.5 py-0.2 rounded text-[10px] font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/40';
+        } else if (frame.Re > ballModel.reCrit - 2.0e4) {
+          badge.textContent = '阻力危机转捩区 (急剧掉速!)';
+          badge.className = 'px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-500/25 text-amber-300 border border-amber-400/40';
+        } else {
+          badge.textContent = '亚临界层流分离 (高阻区)';
+          badge.className = 'px-1.5 py-0.2 rounded text-[10px] font-semibold bg-rose-500/25 text-rose-300 border border-rose-400/40';
+        }
+      }
+
+      function update3DForceArrows(frame) {
+        const show = state.showVectors && state.isPlaying;
+        Object.values(forceArrows).forEach(a => { a.visible = false; });
+        if (!show) return;
+
+        const origin = physToThree(frame.pos);
+        const scaleN = 0.26; // meters per Newton
+
+        const setArr = (arrow, fPhys) => {
+          const mag = V3.len(fPhys);
+          if (mag < 0.12) {
+            arrow.visible = false;
+            return;
+          }
+          const dir3 = physToThree(fPhys).normalize();
+          arrow.position.copy(origin);
+          arrow.setDirection(dir3);
+          arrow.setLength(Math.min(2.6, mag * scaleN), 0.22, 0.13);
+          arrow.visible = true;
+        };
+
+        setArr(forceArrows.drag, frame.fDrag);
+        setArr(forceArrows.magnus, frame.fMagnus);
+        setArr(forceArrows.knuckle, frame.fKnuckle);
+        setArr(forceArrows.grav, frame.fGrav);
+      }
+
+      /**
+       * Enforces IFAB direct free-kick spot rule (must be outside penalty box x > 16.5 when |y| <= 20.16)
+       */
+      function enforceLegalSpot() {
+        const inBoxWidth = Math.abs(state.spotY) <= PITCH.penaltyAreaWidth * 0.5 + 0.15;
+        const hintEl = document.getElementById('spotRuleHint');
+        if (inBoxWidth && state.spotX < 16.6) {
+          state.spotX = 16.6;
+          document.getElementById('numSpotX').value = '16.6';
+          document.getElementById('rngSpotX').value = '16.6';
+          hintEl.textContent = '已自动贴合大禁区线外沿 (16.6m)：禁区内直接任意球犯规将判罚点球。';
+        } else {
+          const distGoal = Math.hypot(state.spotX, state.spotY);
+          hintEl.textContent = `当前球位距门心 ${distGoal.toFixed(1)}m | 裁判喷雾圆弧已标定 9.15m (10码) 最小人墙退距。`;
+        }
+
+        // Enforce wall distance >= 9.15 m and <= distGoal - 0.8 m
+        const maxWallD = Math.max(PITCH.minWallDist, Math.hypot(state.spotX, state.spotY) - 0.8);
+        document.getElementById('rngWallDist').max = maxWallD.toFixed(2);
+        document.getElementById('numWallDist').max = maxWallD.toFixed(2);
+        if (state.wallDist < PITCH.minWallDist) state.wallDist = PITCH.minWallDist;
+        if (state.wallDist > maxWallD) state.wallDist = +maxWallD.toFixed(2);
+        document.getElementById('numWallDist').value = state.wallDist.toFixed(2);
+        document.getElementById('rngWallDist').value = state.wallDist.toFixed(2);
+
+        const wallRuleEl = document.getElementById('ifabWallRuleNote');
+        if (state.wallCount >= 3) {
+          wallRuleEl.textContent = `IFAB 第13章：当前 ${state.wallCount} 人墙 (≥3人)，开球前攻方球员须距人墙 ≥1.0m（蓝色虚线框）。`;
+        } else {
+          wallRuleEl.textContent = `IFAB 第13章：当前 ${state.wallCount} 人墙 (<3人)，不触发攻方 1.0m 禁入区限制。`;
+        }
+      }
+
+      /**
+       * Refreshes pre-kick static scene, strike pad, sidebar estimates, and optional wind-tunnel live preview
+       */
+      function refreshPreKickState() {
+        enforceLegalSpot();
+        renderStrikePad();
+
+        const impact = computeRigidBodyImpact();
+        const ballModel = BALL_MODELS[state.ballKey];
+        const v0Kmh = V3.len(impact.v0) * 3.6;
+        const om0Rpm = (V3.len(impact.omega0) * 60) / (2 * Math.PI);
+        const sp0 = (V3.len(impact.omega0) * impact.R) / Math.max(0.1, V3.len(impact.v0));
+
+        document.getElementById('lblPeakForce').textContent = `峰值冲击力 ≈${Math.round(impact.peakForceN)} N`;
+        document.getElementById('sidebarBallBadge').textContent = ballModel.name;
+        document.getElementById('preV0').textContent = v0Kmh.toFixed(1);
+        document.getElementById('preRpm').textContent = Math.round(om0Rpm);
+        document.getElementById('preSp').textContent = sp0.toFixed(3);
+        document.getElementById('ballAeroDesc').textContent = ballModel.desc;
+
+        if (!state.isPlaying) {
+          ballMesh.position.copy(physToThree({ x: state.spotX, y: state.spotY, z: impact.R }));
+          rebuildWallAndSprayMeshes(0);
+
+          // Position Goalkeeper
+          if (state.keeperMode === 'none') {
+            keeperGroup.visible = false;
+          } else {
+            keeperGroup.visible = true;
+            const wall = getWallGeometry();
+            const ky = wall.players.length > 0
+              ? Math.max(-2.4, Math.min(2.4, -Math.sign(state.wallShift || -0.5) * 1.35))
+              : 0.0;
+            keeperGroup.position.set(ky, 0, 0.35);
+          }
+
+          // Update Foot Swing Direction Arrow & Initial Velocity Tangent Arrow
+          const start3 = physToThree({ x: state.spotX, y: state.spotY, z: impact.R });
+          const loftRad = (state.loftDeg * Math.PI) / 180;
+          const swingVecPhys = {
+            x: impact.uFwd.x * Math.cos(loftRad),
+            y: impact.uFwd.y * Math.cos(loftRad),
+            z: Math.sin(loftRad)
+          };
+          swingArrow.position.copy(start3);
+          swingArrow.setDirection(physToThree(swingVecPhys).normalize());
+          swingArrow.setLength(2.9, 0.36, 0.18);
+          swingArrow.visible = true;
+
+          launchTangentArrow.position.copy(start3);
+          launchTangentArrow.setDirection(physToThree(impact.v0).normalize());
+          launchTangentArrow.setLength(2.3, 0.30, 0.16);
+          launchTangentArrow.visible = true;
+
+          // Live Wind-Tunnel RK4 Preview Curve (if enabled)
+          if (previewTrailLine) {
+            scene.remove(previewTrailLine);
+            previewTrailLine.geometry.dispose();
+            previewTrailLine = null;
+          }
+          if (state.livePreview) {
+            const sim = solveFullTrajectory('full');
+            const pts = sim.frames.map(f => physToThree(f.pos));
+            const pGeo = new THREE.BufferGeometry().setFromPoints(pts);
+            previewTrailLine = new THREE.Line(
+              pGeo,
+              new THREE.LineDashedMaterial({ color: 0x34d399, dashSize: 0.4, gapSize: 0.22 })
+            );
+            previewTrailLine.computeLineDistances();
+            scene.add(previewTrailLine);
+            updateTelemetryDisplay(sim);
+          } else if (!state.currentSim) {
+            // Compute initial analytical telemetry preview so charts/cards are immediately informative on open
+            const initSim = solveFullTrajectory('full');
+            updateTelemetryDisplay(initSim);
+          }
+
+          updateBaselineCurves();
+          updateCameraTransform();
+        }
+      }
+
+      function updateBaselineCurves() {
+        if (baselineNoSpinLine) {
+          scene.remove(baselineNoSpinLine);
+          baselineNoSpinLine.geometry.dispose();
+          baselineNoSpinLine = null;
+        }
+        if (baselineVacuumLine) {
+          scene.remove(baselineVacuumLine);
+          baselineVacuumLine.geometry.dispose();
+          baselineVacuumLine = null;
+        }
+        if (!state.showBaseline) return;
+
+        // 1. Drag-only (Zero Magnus / Zero Knuckle) curve in Amber dashed
+        const noMagSim = solveFullTrajectory('no_magnus');
+        const pts1 = noMagSim.frames.map(f => physToThree(f.pos));
+        const g1 = new THREE.BufferGeometry().setFromPoints(pts1);
+        baselineNoSpinLine = new THREE.Line(
+          g1,
+          new THREE.LineDashedMaterial({ color: 0xfbbf24, dashSize: 0.35, gapSize: 0.25, transparent: true, opacity: 0.75 })
+        );
+        baselineNoSpinLine.computeLineDistances();
+        scene.add(baselineNoSpinLine);
+
+        // 2. Pure Vacuum Gravity Parabolic Trajectory in Slate dashed
+        const vacSim = solveFullTrajectory('vacuum');
+        const pts2 = vacSim.frames.map(f => physToThree(f.pos));
+        const g2 = new THREE.BufferGeometry().setFromPoints(pts2);
+        baselineVacuumLine = new THREE.Line(
+          g2,
+          new THREE.LineDashedMaterial({ color: 0x94a3b8, dashSize: 0.25, gapSize: 0.25, transparent: true, opacity: 0.55 })
+        );
+        baselineVacuumLine.computeLineDistances();
+        scene.add(baselineVacuumLine);
+      }
+
+      function showOutcomeBanner(outcome) {
+        const banner = document.getElementById('shotBanner');
+        const titleEl = document.getElementById('shotBannerTitle');
+        const subEl = document.getElementById('shotBannerSub');
+        if (!outcome) {
+          banner.classList.add('hidden');
+          return;
+        }
+        titleEl.textContent = outcome.title;
+        subEl.textContent = outcome.detail;
+
+        if (outcome.type === 'goal') {
+          banner.className = 'absolute top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-4 py-2 rounded-xl border backdrop-blur-md shadow-2xl text-center bg-emerald-950/85 border-emerald-400/70 text-emerald-200';
+        } else if (outcome.type === 'post_out') {
+          banner.className = 'absolute top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-4 py-2 rounded-xl border backdrop-blur-md shadow-2xl text-center bg-amber-950/85 border-amber-400/70 text-amber-200';
+        } else {
+          banner.className = 'absolute top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-4 py-2 rounded-xl border backdrop-blur-md shadow-2xl text-center bg-slate-900/90 border-rose-400/60 text-rose-200';
+        }
+      }
+
+      function updateScoreboardUI() {
+        document.getElementById('statGoals').textContent = state.goals;
+        document.getElementById('statShots').textContent = state.shots;
+        document.getElementById('statCorners').textContent = state.cornerHits;
+        document.getElementById('statMaxSpeed').textContent = state.maxSpeedKmh.toFixed(1);
+        document.getElementById('ghostCountLabel').textContent = state.ghostTrails.length;
+      }
+
+      function archiveCurrentTrailToGhosts() {
+        if (!activeTrailMesh) return;
+        if (state.keepGhosts && state.currentSim) {
+          // Convert previous active tube into translucent ghost line
+          const pts = state.currentSim.frames.map(f => physToThree(f.pos));
+          const gGeo = new THREE.BufferGeometry().setFromPoints(pts);
+          const col = state.currentSim.outcome && state.currentSim.outcome.type === 'goal' ? 0x34d399 : 0x64748b;
+          const gLine = new THREE.Line(
+            gGeo,
+            new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.36 })
+          );
+          ghostGroup.add(gLine);
+          state.ghostTrails.push(gLine);
+          if (state.ghostTrails.length > 8) {
+            const oldest = state.ghostTrails.shift();
+            ghostGroup.remove(oldest);
+            oldest.geometry.dispose();
+          }
+        }
+        scene.remove(activeTrailMesh);
+        activeTrailMesh.geometry.dispose();
+        activeTrailMesh = null;
+        updateScoreboardUI();
+      }
+
+      function triggerKick(rate = 1.0, replayExisting = false) {
+        if (replayExisting && state.currentSim) {
+          if (activeTrailMesh) {
+            scene.remove(activeTrailMesh);
+            activeTrailMesh.geometry.dispose();
+            activeTrailMesh = null;
+          }
+          state.playbackRate = rate;
+          state.playCursorTime = 0;
+          state.isPlaying = true;
+          state.outcomeAnnounced = false;
+          state.postSoundPlayed = false;
+          document.getElementById('shotBanner').classList.add('hidden');
+          swingArrow.visible = false;
+          launchTangentArrow.visible = false;
+          return;
+        }
+
+        archiveCurrentTrailToGhosts();
+        if (previewTrailLine) {
+          scene.remove(previewTrailLine);
+          previewTrailLine.geometry.dispose();
+          previewTrailLine = null;
+        }
+
+        const sim = solveFullTrajectory('full');
+        state.currentSim = sim;
+        state.playbackRate = rate;
+        state.playCursorTime = 0;
+        state.isPlaying = true;
+        state.outcomeAnnounced = false;
+        state.postSoundPlayed = false;
+
+        // Kick Audio
+        const v0Ms = V3.len(sim.impact.v0);
+        const v0Kmh = v0Ms * 3.6;
+        const rpm0 = (V3.len(sim.impact.omega0) * 60) / (2 * Math.PI);
+        SoundFX.kick(v0Ms, rpm0);
+
+        // Update Stats
+        state.shots += 1;
+        if (v0Kmh > state.maxSpeedKmh) state.maxSpeedKmh = v0Kmh;
+        if (sim.outcome && sim.outcome.type === 'goal') {
+          state.goals += 1;
+          if (sim.outcome.isCorner) state.cornerHits += 1;
+        }
+        saveStats();
+        updateScoreboardUI();
+        updateBaselineCurves();
+        updateTelemetryDisplay(sim);
+
+        document.getElementById('shotBanner').classList.add('hidden');
+        swingArrow.visible = false;
+        launchTangentArrow.visible = false;
+      }
+
+      // Main 60fps Render & Physics Playback Loop
+      let lastAnimTs = performance.now();
+
+      function animateLoop(nowTs) {
+        requestAnimationFrame(animateLoop);
+        const wallDt = Math.min(0.05, (nowTs - lastAnimTs) * 0.001);
+        lastAnimTs = nowTs;
+
+        if (state.isPlaying && state.currentSim) {
+          const sim = state.currentSim;
+          const frames = sim.frames;
+          state.playCursorTime += wallDt * state.playbackRate;
+
+          // Find current frame index
+          let idx = frames.length - 1;
+          for (let i = 0; i < frames.length; i++) {
+            if (frames[i].t >= state.playCursorTime) {
+              idx = i;
+              break;
+            }
+          }
+          const frame = frames[idx];
+
+          // Move & Spin 3D Ball
+          ballMesh.position.copy(physToThree(frame.pos));
+          const om3 = physToThree(frame.omega);
+          const omLen = om3.length();
+          if (omLen > 0.01) {
+            ballMesh.rotateOnWorldAxis(om3.normalize(), omLen * wallDt * state.playbackRate);
+          }
+
+          // Animate Wall Jump & Goalkeeper Dive
+          wallGroup.children.forEach((child, cIdx) => {
+            if (cIdx < state.wallCount) {
+              child.position.y = frame.wallJumpZ;
+            }
+          });
+          if (state.keeperMode !== 'none') {
+            keeperGroup.visible = true;
+            keeperGroup.position.set(frame.keeperY, frame.keeperZ, 0.35);
+          }
+
+          // Grow 3D Reynolds-colored trajectory ribbon
+          if (activeTrailMesh) {
+            scene.remove(activeTrailMesh);
+            activeTrailMesh.geometry.dispose();
+            activeTrailMesh = null;
+          }
+          activeTrailMesh = buildTrajectoryTube(frames, sim.ball, idx, 0.94, 0.040);
+          if (activeTrailMesh) scene.add(activeTrailMesh);
+
+          // Live HUD & 3D Aerodynamic Force Vectors
+          updateHUDFrame(frame, sim.ball);
+          update3DForceArrows(frame);
+
+          if (state.cameraMode === 'follow') {
+            updateCameraTransform(frame.pos);
+          }
+
+          // Trigger Impact / Outcome Sound & Banner at exact outcome time
+          if (sim.hitPostOnce && !state.postSoundPlayed && frame.pos.x <= 0.15) {
+            state.postSoundPlayed = true;
+            SoundFX.postClang();
+          }
+          if (sim.outcome && !state.outcomeAnnounced && state.playCursorTime >= sim.outcome.time) {
+            state.outcomeAnnounced = true;
+            showOutcomeBanner(sim.outcome);
+            if (sim.outcome.type === 'goal') {
+              SoundFX.goalCheer(sim.outcome.isCorner);
+            } else if (sim.outcome.type === 'wall' || sim.outcome.type === 'saved') {
+              SoundFX.thud();
+            }
+          }
+
+          // End of trajectory playback
+          if (idx >= frames.length - 1) {
+            state.isPlaying = false;
+            update3DForceArrows(frame);
+            if (sim.outcome && !state.outcomeAnnounced) {
+              showOutcomeBanner(sim.outcome);
+            }
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // =========================================================================
+      // 9. UI EVENT LISTENERS & INTERACTIVE CONTROLS WIRING
+      // =========================================================================
+      function bindSliderAndNumber(numId, rngId, stateProp, onChangeFn) {
+        const numEl = document.getElementById(numId);
+        const rngEl = document.getElementById(rngId);
+        const handler = (rawVal) => {
+          const v = parseFloat(rawVal);
+          if (Number.isNaN(v)) return;
+          const min = parseFloat(rngEl.min);
+          const max = parseFloat(rngEl.max);
+          const clamped = Math.max(min, Math.min(max, v));
+          state[stateProp] = clamped;
+          numEl.value = clamped;
+          rngEl.value = clamped;
+          if (onChangeFn) onChangeFn(clamped);
+          refreshPreKickState();
+        };
+        rngEl.addEventListener('input', (e) => handler(e.target.value));
+        numEl.addEventListener('input', (e) => handler(e.target.value));
+      }
+
+      function setupStrikePadInteraction() {
+        const pad = document.getElementById('strikePadCanvas');
+        let dragging = false;
+
+        const updateFromPointer = (clientX, clientY) => {
+          const rect = pad.getBoundingClientRect();
+          const scaleX = pad.width / rect.width;
+          const scaleY = pad.height / rect.height;
+          const px = (clientX - rect.left) * scaleX;
+          const py = (clientY - rect.top) * scaleY;
+
+          const cx = pad.width * 0.5;
+          const cy = pad.height * 0.5;
+          const ballModel = BALL_MODELS[state.ballKey];
+          const rCm = (ballModel.diameter * 0.5) * 100;
+          const pxPerCm = (pad.width * 0.41) / rCm;
+
+          let ex = (px - cx) / pxPerCm;
+          let ey = -(py - cy) / pxPerCm;
+          const maxCm = rCm * 0.87;
+          const rad = Math.hypot(ex, ey);
+          if (rad > maxCm) {
+            ex *= maxCm / rad;
+            ey *= maxCm / rad;
+          }
+          state.exCm = +ex.toFixed(1);
+          state.eyCm = +ey.toFixed(1);
+          document.getElementById('numEx').value = state.exCm;
+          document.getElementById('rngEx').value = state.exCm;
+          document.getElementById('numEy').value = state.eyCm;
+          document.getElementById('rngEy').value = state.eyCm;
+          clearActivePresetHighlight('.tech-preset');
+          refreshPreKickState();
+        };
+
+        pad.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          pad.setPointerCapture(e.pointerId);
+          updateFromPointer(e.clientX, e.clientY);
+        });
+        pad.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          updateFromPointer(e.clientX, e.clientY);
+        });
+        const stopDrag = () => { dragging = false; };
+        pad.addEventListener('pointerup', stopDrag);
+        pad.addEventListener('pointercancel', stopDrag);
+      }
+
+      function setupViewportPointerControls(canvas) {
+        const raycaster = new THREE.Raycaster();
+        const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
+        canvas.addEventListener('pointerdown', (e) => {
+          camOrbit.lastX = e.clientX;
+          camOrbit.lastY = e.clientY;
+
+          // In Top-Down tactical view, clicking near the ball drags the free-kick spot directly on the pitch!
+          if (state.cameraMode === 'top' && !state.isPlaying) {
+            const rect = canvas.getBoundingClientRect();
+            const ndc = new THREE.Vector2(
+              ((e.clientX - rect.left) / rect.width) * 2 - 1,
+              -((e.clientY - rect.top) / rect.height) * 2 + 1
+            );
+            raycaster.setFromCamera(ndc, camera);
+            const hit = new THREE.Vector3();
+            if (raycaster.ray.intersectPlane(groundPlane, hit)) {
+              // Three (X=y, Z=x)
+              const dBall = Math.hypot(hit.z - state.spotX, hit.x - state.spotY);
+              if (dBall < 3.5) {
+                camOrbit.isDraggingSpot = true;
+                canvas.setPointerCapture(e.pointerId);
+                return;
+              }
+            }
+          }
+          camOrbit.isDraggingOrbit = true;
+          canvas.setPointerCapture(e.pointerId);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (camOrbit.isDraggingSpot && !state.isPlaying) {
+            const rect = canvas.getBoundingClientRect();
+            const ndc = new THREE.Vector2(
+              ((e.clientX - rect.left) / rect.width) * 2 - 1,
+              -((e.clientY - rect.top) / rect.height) * 2 + 1
+            );
+            raycaster.setFromCamera(ndc, camera);
+            const hit = new THREE.Vector3();
+            if (raycaster.ray.intersectPlane(groundPlane, hit)) {
+              state.spotX = +Math.max(8.0, Math.min(42.0, hit.z)).toFixed(1);
+              state.spotY = +Math.max(-30.0, Math.min(30.0, hit.x)).toFixed(1);
+              document.getElementById('numSpotX').value = state.spotX;
+              document.getElementById('rngSpotX').value = state.spotX;
+              document.getElementById('numSpotY').value = state.spotY;
+              document.getElementById('rngSpotY').value = state.spotY;
+              clearActivePresetHighlight('.spot-preset');
+              refreshPreKickState();
+            }
+            return;
+          }
+
+          if (camOrbit.isDraggingOrbit) {
+            const dx = e.clientX - camOrbit.lastX;
+            const dy = e.clientY - camOrbit.lastY;
+            camOrbit.lastX = e.clientX;
+            camOrbit.lastY = e.clientY;
+            camOrbit.yawOffset = Math.max(-0.85, Math.min(0.85, camOrbit.yawOffset - dx * 0.0045));
+            camOrbit.pitchOffset = Math.max(-0.35, Math.min(0.95, camOrbit.pitchOffset + dy * 0.0035));
+            if (!state.isPlaying) updateCameraTransform();
+          }
+        });
+
+        const endPtr = () => {
+          camOrbit.isDraggingOrbit = false;
+          camOrbit.isDraggingSpot = false;
+        };
+        canvas.addEventListener('pointerup', endPtr);
+        canvas.addEventListener('pointercancel', endPtr);
+
+        canvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          camOrbit.zoomDist = Math.max(0.55, Math.min(1.85, camOrbit.zoomDist + e.deltaY * 0.0008));
+          if (!state.isPlaying) updateCameraTransform();
+        }, { passive: false });
+      }
+
+      function clearActivePresetHighlight(selector) {
+        document.querySelectorAll(selector).forEach(b => b.classList.remove('preset-btn-active'));
+      }
+
+      function applyTechniquePreset(key) {
+        const p = TECHNIQUE_PRESETS[key];
+        if (!p) return;
+        state.exCm = p.exCm;
+        state.eyCm = p.eyCm;
+        state.footSpeed = p.footSpeed;
+        state.aimDeg = p.aimDeg;
+        state.loftDeg = p.loftDeg;
+        state.brushDeg = p.brushDeg;
+        state.muFoot = p.muFoot;
+
+        const sync = (nId, rId, val) => {
+          document.getElementById(nId).value = val;
+          document.getElementById(rId).value = val;
+        };
+        sync('numEx', 'rngEx', p.exCm);
+        sync('numEy', 'rngEy', p.eyCm);
+        sync('numFootSpeed', 'rngFootSpeed', p.footSpeed);
+        sync('numAimDeg', 'rngAimDeg', p.aimDeg);
+        sync('numLoftDeg', 'rngLoftDeg', p.loftDeg);
+        sync('numBrushDeg', 'rngBrushDeg', p.brushDeg);
+        sync('numMuFoot', 'rngMuFoot', p.muFoot);
+
+        clearActivePresetHighlight('.tech-preset');
+        const btn = document.querySelector(`.tech-preset[data-tech="${key}"]`);
+        if (btn) btn.classList.add('preset-btn-active');
+        refreshPreKickState();
+      }
+
+      function autoAlignWallNearPost() {
+        // Aligns near-side edge of wall to guard the near goalpost (+0.25m overlap)
+        const nearSign = state.spotY >= 0 ? 1 : -1;
+        state.wallShift = +(nearSign * 0.65).toFixed(1);
+        document.getElementById('numWallShift').value = state.wallShift;
+        document.getElementById('rngWallShift').value = state.wallShift;
+        refreshPreKickState();
+      }
+
+      function onWindowResize() {
+        const container = document.getElementById('viewportContainer');
+        if (!container || !renderer || !camera) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      }
+
+      function updateWindDescription() {
+        const d = ((state.windDirDeg % 360) + 360) % 360;
+        let label = '朝门顺风';
+        if (d >= 45 && d < 135) label = '吹向右路横风';
+        else if (d >= 135 && d < 225) label = '迎面逆风';
+        else if (d >= 225 && d < 315) label = '吹向左路横风';
+        document.getElementById('lblWindDesc').textContent = `[${label}]`;
+      }
+
+      function initAllControls() {
+        // Panel Tab Switching
+        document.querySelectorAll('.ctrl-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.ctrl-tab').forEach(b => {
+              b.classList.remove('tab-btn-active');
+              b.classList.add('text-slate-300');
+            });
+            btn.classList.add('tab-btn-active');
+            btn.classList.remove('text-slate-300');
+            const target = btn.getAttribute('data-panel');
+            document.querySelectorAll('.ctrl-panel').forEach(p => {
+              if (p.id === `panel-${target}`) {
+                p.classList.remove('hidden');
+                p.classList.add('flex');
+              } else {
+                p.classList.add('hidden');
+                p.classList.remove('flex');
+              }
+            });
+          });
+        });
+
+        // Telemetry Tab Switching
+        document.querySelectorAll('.telem-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.telem-tab').forEach(b => b.classList.remove('tab-btn-active'));
+            btn.classList.add('tab-btn-active');
+            const tab = btn.getAttribute('data-telem');
+            state.activeTelemTab = tab;
+            const chartWrap = document.getElementById('telemChartWrap');
+            const theoryWrap = document.getElementById('telemTheoryWrap');
+            if (tab === 'theory') {
+              chartWrap.classList.add('hidden');
+              theoryWrap.classList.remove('hidden');
+            } else {
+              chartWrap.classList.remove('hidden');
+              theoryWrap.classList.add('hidden');
+              updateTelemetryDisplay(state.currentSim || solveFullTrajectory('full'));
+            }
+          });
+        });
+
+        // Camera Switcher
+        document.querySelectorAll('.cam-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('cam-btn-active'));
+            btn.classList.add('cam-btn-active');
+            state.cameraMode = btn.getAttribute('data-cam');
+            camOrbit.yawOffset = 0;
+            camOrbit.pitchOffset = 0;
+            camOrbit.zoomDist = 1.0;
+            const hint = document.getElementById('viewportHint');
+            hint.textContent = state.cameraMode === 'top'
+              ? '俯视战术模式：可直接拖动球场上的足球改变主罚位置 · 空格键射门'
+              : '鼠标拖拽旋转微调视角 · 滚轮缩放 · 空格键直接射门';
+            updateCameraTransform();
+          });
+        });
+
+        // Technique Presets
+        document.querySelectorAll('.tech-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyTechniquePreset(btn.getAttribute('data-tech'));
+          });
+        });
+
+        // Spot Presets
+        document.querySelectorAll('.spot-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-spot');
+            const sp = SPOT_PRESETS[key];
+            if (!sp) return;
+            state.spotX = sp.x;
+            state.spotY = sp.y;
+            document.getElementById('numSpotX').value = sp.x;
+            document.getElementById('rngSpotX').value = sp.x;
+            document.getElementById('numSpotY').value = sp.y;
+            document.getElementById('rngSpotY').value = sp.y;
+
+            clearActivePresetHighlight('.spot-preset');
+            btn.classList.add('preset-btn-active');
+            autoAlignWallNearPost();
+            applyTechniquePreset(sp.tech);
+            state.aimDeg = sp.aim;
+            document.getElementById('numAimDeg').value = sp.aim;
+            document.getElementById('rngAimDeg').value = sp.aim;
+            if (typeof sp.footSpeed === 'number') {
+              state.footSpeed = sp.footSpeed;
+              document.getElementById('numFootSpeed').value = sp.footSpeed;
+              document.getElementById('rngFootSpeed').value = sp.footSpeed;
+            }
+            if (typeof sp.loftDeg === 'number') {
+              state.loftDeg = sp.loftDeg;
+              document.getElementById('numLoftDeg').value = sp.loftDeg;
+              document.getElementById('rngLoftDeg').value = sp.loftDeg;
+            }
+            refreshPreKickState();
+          });
+        });
+
+        // Sliders & Numeric Inputs Binding
+        bindSliderAndNumber('numEx', 'rngEx', 'exCm', () => clearActivePresetHighlight('.tech-preset'));
+        bindSliderAndNumber('numEy', 'rngEy', 'eyCm', () => clearActivePresetHighlight('.tech-preset'));
+        bindSliderAndNumber('numFootSpeed', 'rngFootSpeed', 'footSpeed');
+        bindSliderAndNumber('numAimDeg', 'rngAimDeg', 'aimDeg');
+        bindSliderAndNumber('numLoftDeg', 'rngLoftDeg', 'loftDeg');
+        bindSliderAndNumber('numBrushDeg', 'rngBrushDeg', 'brushDeg');
+        bindSliderAndNumber('numMuFoot', 'rngMuFoot', 'muFoot');
+
+        bindSliderAndNumber('numSpotX', 'rngSpotX', 'spotX', () => clearActivePresetHighlight('.spot-preset'));
+        bindSliderAndNumber('numSpotY', 'rngSpotY', 'spotY', () => clearActivePresetHighlight('.spot-preset'));
+        bindSliderAndNumber('numWallCount', 'rngWallCount', 'wallCount');
+        bindSliderAndNumber('numWallDist', 'rngWallDist', 'wallDist');
+        bindSliderAndNumber('numWallShift', 'rngWallShift', 'wallShift');
+        bindSliderAndNumber('numWallHeight', 'rngWallHeight', 'wallHeight');
+
+        bindSliderAndNumber('numAirRho', 'rngAirRho', 'airRho', () => {
+          document.getElementById('selStadiumEnv').value = 'custom';
+        });
+        bindSliderAndNumber('numWindSpeed', 'rngWindSpeed', 'windSpeed');
+        bindSliderAndNumber('numWindDir', 'rngWindDir', 'windDirDeg', updateWindDescription);
+
+        // Center Contact Button
+        document.getElementById('btnCenterContact').addEventListener('click', () => {
+          state.exCm = 0.0;
+          state.eyCm = 0.0;
+          document.getElementById('numEx').value = 0;
+          document.getElementById('rngEx').value = 0;
+          document.getElementById('numEy').value = 0;
+          document.getElementById('rngEy').value = 0;
+          clearActivePresetHighlight('.tech-preset');
+          refreshPreKickState();
+        });
+
+        // Auto Wall Button & Dropdowns
+        document.getElementById('btnAutoWall').addEventListener('click', autoAlignWallNearPost);
+        document.getElementById('selWallAction').addEventListener('change', (e) => {
+          state.wallAction = e.target.value;
+          refreshPreKickState();
+        });
+        document.getElementById('selKeeperMode').addEventListener('change', (e) => {
+          state.keeperMode = e.target.value;
+          refreshPreKickState();
+        });
+
+        // Ball Model & Atmosphere Selectors
+        document.getElementById('selBallModel').addEventListener('change', (e) => {
+          state.ballKey = e.target.value;
+          refreshPreKickState();
+        });
+        document.getElementById('selStadiumEnv').addEventListener('change', (e) => {
+          const k = e.target.value;
+          state.envKey = k;
+          if (STADIUM_ENVS[k]) {
+            state.airRho = STADIUM_ENVS[k].rho;
+            state.airNu = STADIUM_ENVS[k].nu;
+            document.getElementById('numAirRho').value = state.airRho;
+            document.getElementById('rngAirRho').value = state.airRho;
+          }
+          refreshPreKickState();
+        });
+        document.getElementById('chkKnuckleWake').addEventListener('change', (e) => {
+          state.enableKnuckle = e.target.checked;
+          refreshPreKickState();
+        });
+        document.getElementById('chkKeepGhosts').addEventListener('change', (e) => {
+          state.keepGhosts = e.target.checked;
+        });
+
+        // Header Toggle Buttons
+        const btnPreview = document.getElementById('btnTogglePreview');
+        btnPreview.addEventListener('click', () => {
+          state.livePreview = !state.livePreview;
+          btnPreview.textContent = `风洞预览: ${state.livePreview ? '开' : '关'}`;
+          btnPreview.className = state.livePreview
+            ? 'text-xs px-2.5 py-1.5 rounded-lg border border-emerald-400 bg-emerald-500/20 text-emerald-300 transition'
+            : 'text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-emerald-400/60 transition';
+          refreshPreKickState();
+        });
+
+        const btnVec = document.getElementById('btnToggleVectors');
+        btnVec.addEventListener('click', () => {
+          state.showVectors = !state.showVectors;
+          btnVec.textContent = `3D力矢量: ${state.showVectors ? '开' : '关'}`;
+          btnVec.className = state.showVectors
+            ? 'text-xs px-2.5 py-1.5 rounded-lg border border-sky-500/50 bg-sky-500/15 text-sky-300 transition'
+            : 'text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 transition';
+          document.getElementById('vectorLegend').style.display = state.showVectors ? '' : 'none';
+          if (!state.showVectors) Object.values(forceArrows).forEach(a => { a.visible = false; });
+        });
+
+        const btnBase = document.getElementById('btnToggleBaseline');
+        btnBase.addEventListener('click', () => {
+          state.showBaseline = !state.showBaseline;
+          btnBase.textContent = `基准对比: ${state.showBaseline ? '开' : '关'}`;
+          btnBase.className = state.showBaseline
+            ? 'text-xs px-2.5 py-1.5 rounded-lg border border-amber-400 bg-amber-500/20 text-amber-300 transition'
+            : 'text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-amber-400/60 transition';
+          updateBaselineCurves();
+        });
+
+        const btnTarg = document.getElementById('btnToggleTargets');
+        btnTarg.addEventListener('click', () => {
+          state.showTargets = !state.showTargets;
+          btnTarg.textContent = `死角靶环: ${state.showTargets ? '开' : '关'}`;
+          btnTarg.className = state.showTargets
+            ? 'text-xs px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 transition'
+            : 'text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 transition';
+          targetRingsGroup.visible = state.showTargets;
+        });
+
+        const btnSnd = document.getElementById('btnToggleSound');
+        btnSnd.addEventListener('click', () => {
+          state.soundOn = !state.soundOn;
+          btnSnd.textContent = `音效: ${state.soundOn ? '开' : '关'}`;
+          btnSnd.className = state.soundOn
+            ? 'text-xs px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 transition'
+            : 'text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-400 transition';
+        });
+
+        // Action Toolbar Buttons
+        document.getElementById('btnShoot').addEventListener('click', () => triggerKick(1.0, false));
+        document.getElementById('btnSlowReplay').addEventListener('click', () => {
+          if (state.currentSim) {
+            triggerKick(0.25, true);
+          } else {
+            triggerKick(0.25, false);
+          }
+        });
+        document.getElementById('btnResetBall').addEventListener('click', () => {
+          state.isPlaying = false;
+          archiveCurrentTrailToGhosts();
+          Object.values(forceArrows).forEach(a => { a.visible = false; });
+          document.getElementById('shotBanner').classList.add('hidden');
+          const bModel = BALL_MODELS[state.ballKey];
+          updateHUDFrame({ vel: { x: 0, y: 0, z: 0 }, omega: { x: 0, y: 0, z: 0 }, Re: 0, Sp: 0 }, bModel);
+          refreshPreKickState();
+        });
+        document.getElementById('btnClearGhosts').addEventListener('click', () => {
+          state.ghostTrails.forEach(g => {
+            ghostGroup.remove(g);
+            g.geometry.dispose();
+          });
+          state.ghostTrails = [];
+          if (!state.isPlaying && activeTrailMesh) {
+            scene.remove(activeTrailMesh);
+            activeTrailMesh.geometry.dispose();
+            activeTrailMesh = null;
+          }
+          document.getElementById('shotBanner').classList.add('hidden');
+          updateScoreboardUI();
+        });
+
+        // Keyboard Shortcuts (Space to shoot, R to reset, Left/Right arrows to nudge aim)
+        window.addEventListener('keydown', (e) => {
+          if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+          if (e.code === 'Space') {
+            e.preventDefault();
+            triggerKick(1.0, false);
+          } else if (e.code === 'KeyR') {
+            document.getElementById('btnResetBall').click();
+          } else if (e.code === 'ArrowLeft') {
+            state.aimDeg = Math.max(-38, +(state.aimDeg - 0.5).toFixed(1));
+            document.getElementById('numAimDeg').value = state.aimDeg;
+            document.getElementById('rngAimDeg').value = state.aimDeg;
+            refreshPreKickState();
+          } else if (e.code === 'ArrowRight') {
+            state.aimDeg = Math.min(38, +(state.aimDeg + 0.5).toFixed(1));
+            document.getElementById('numAimDeg').value = state.aimDeg;
+            document.getElementById('rngAimDeg').value = state.aimDeg;
+            refreshPreKickState();
+          }
+        });
+
+        setupStrikePadInteraction();
+      }
+
+      // =========================================================================
+      // 10. BOOTSTRAP ON LOAD
+      // =========================================================================
+      window.addEventListener('load', () => {
+        initThreeScene();
+        initTelemetryChart();
+        initAllControls();
+        updateWindDescription();
+        updateScoreboardUI();
+        refreshPreKickState();
+        lastAnimTs = performance.now();
+        requestAnimationFrame(animateLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
