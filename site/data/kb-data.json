@@ -11664,11 +11664,11 @@
       "filename": "Kunlun-07.html",
       "file_ext": "html",
       "file_category": "model_test",
-      "tested_model": "GPT-6.2 Astra",
-      "test_note": "",
+      "tested_model": "GPT-6.3 Astra",
+      "test_note": "零精修一次直出的单文件 Three.js 3D 行星发动机实测（支持多视角、焰流控制、结构分层拆解与素模视图）",
       "file_size": 5038742,
       "pages": 0,
-      "excerpt": "昆仑 / KUNLUN 07"
+      "excerpt": "零精修一次直出的单文件 Three.js 3D 行星发动机实测（支持多视角、焰流控制、结构分层拆解与素模视图）"
     },
     {
       "id": "res-002",
@@ -11682,11 +11682,11 @@
       "filename": "MirrorLake.html",
       "file_ext": "html",
       "file_category": "model_test",
-      "tested_model": "GLM-5.4",
-      "test_note": "这是ai？[晕]",
+      "tested_model": "GPT-6.3 Astra",
+      "test_note": "纯代码一次直出 264 万三角面单文件 3D 湖谷实测（支持湖畔/临水/云端/浅滩四视角与实时风力调节）",
       "file_size": 17478100,
       "pages": 0,
-      "excerpt": "这是ai？[晕]"
+      "excerpt": "纯代码一次直出 264 万三角面单文件 3D 湖谷实测（支持湖畔/临水/云端/浅滩四视角与实时风力调节）"
     },
     {
       "id": "res-003",
@@ -11700,11 +11700,11 @@
       "filename": "Eclipse.html",
       "file_ext": "html",
       "file_category": "model_test",
-      "tested_model": "",
-      "test_note": "基本可以直接发布了",
+      "tested_model": "GPT-6.3 Astra",
+      "test_note": "极简提示词零精修一次直出的单文件 3D 动作 Boss 战实测（含多档画质、音效、自由拍照视角与移动端适配）",
       "file_size": 2915213,
       "pages": 0,
-      "excerpt": "基本可以直接发布了"
+      "excerpt": "极简提示词零精修一次直出的单文件 3D 动作 Boss 战实测（含多档画质、音效、自由拍照视角与移动端适配）"
     },
     {
       "id": "res-004",
