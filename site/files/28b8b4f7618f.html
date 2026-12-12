@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CET-6 考前预测卷 · 三小时急救版</title>
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf9; --ink:#1b1916; --ink2:#4c4740; --ink3:#8b8378;
+  --line:#e2dbcf; --line2:#efe9dd; --accent:#a8342a; --accent-soft:#f7e9e6;
+  --teal:#1d6a63; --teal-soft:#e4f0ee; --ok:#1c7a4b; --ok-soft:#e6f3ea;
+  --bad:#b03a2e; --bad-soft:#fbeae8; --amber:#a9761a; --amber-soft:#fbf1dd;
+  --shadow:0 1px 2px rgba(60,50,40,.06),0 8px 24px -12px rgba(60,50,40,.18);
+  --en:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  --zh:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--zh);
+  font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:288px 1fr;min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,#fffdf9,#f9f5ec);
+  border-right:1px solid var(--line);padding:22px 18px 18px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.main{min-width:0;padding:0 0 120px}
+.wrap{max-width:820px;margin:0 auto;padding:0 40px}
+
+/* ---------- sidebar ---------- */
+.brand{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:600}
+.brand b{display:block;font-size:19px;letter-spacing:0;color:var(--ink);margin-top:4px;font-weight:700}
+.brand span{display:block;font-size:11.5px;color:var(--ink3);letter-spacing:.06em;margin-top:2px}
+
+.timer-box{
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow);
+}
+.timer{font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;letter-spacing:.02em;font-family:var(--en)}
+.timer.warn{color:var(--bad)}
+.timer-sub{font-size:11px;color:var(--ink3);text-align:right;line-height:1.4}
+.btn{
+  border-radius:9px;padding:9px 16px;font-size:13.5px;font-weight:600;
+  background:var(--accent);color:#fff;transition:.18s;white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{background:#f2ece1;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.block{width:100%;display:block;text-align:center}
+
+.navlist{display:flex;flex-direction:column;gap:2px}
+.navlist a{
+  display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink2);
+  font-size:13px;padding:7px 10px;border-radius:8px;transition:.15s;
+}
+.navlist a:hover{background:#f1ebe0;color:var(--ink)}
+.navlist a .dot{width:5px;height:5px;border-radius:50%;background:var(--line);flex:none}
+.navlist a.done .dot{background:var(--ok)}
+.navlist a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.navlist a.active .dot{background:var(--accent)}
+.nav-group{font-size:10.5px;letter-spacing:.16em;color:var(--ink3);margin:12px 0 4px 10px;font-weight:600}
+
+.cardgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cardgrid button{
+  aspect-ratio:1;border-radius:6px;font-size:11.5px;font-variant-numeric:tabular-nums;
+  background:#fff;border:1px solid var(--line);color:var(--ink3);transition:.12s;font-weight:600;
+}
+.cardgrid button:hover{border-color:var(--accent);color:var(--accent)}
+.cardgrid button.filled{background:var(--ink);border-color:var(--ink);color:#fff}
+.cardgrid button.cur{outline:2px solid var(--accent);outline-offset:1px}
+.cardgrid button.g-ok{background:var(--ok-soft);border-color:#b9dcc6;color:var(--ok)}
+.cardgrid button.g-bad{background:var(--bad-soft);border-color:#eec4be;color:var(--bad)}
+.side-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.side-hint{font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.5}
+
+/* ---------- head ---------- */
+.paper-head{padding:46px 0 26px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.paper-head .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--accent);font-weight:600}
+.paper-head h1{
+  font-family:var(--en);font-size:34px;line-height:1.25;margin:10px 0 8px;font-weight:600;letter-spacing:-.01em;
+}
+.paper-head h1 small{display:block;font-family:var(--zh);font-size:14px;font-weight:400;color:var(--ink2);letter-spacing:0;margin-top:10px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{
+  font-size:11.5px;padding:4px 10px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--ink2);
+}
+.chip.hot{background:var(--accent-soft);border-color:#edd4d0;color:var(--accent)}
+
+/* ---------- section ---------- */
+.sec{padding:38px 0 10px;border-top:1px solid var(--line2);scroll-margin-top:16px}
+.sec:first-of-type{border-top:none}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-no{
+  font-family:var(--en);font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:600;
+}
+.sec-title{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em}
+.sec-score{font-size:11.5px;color:var(--ink3);border-left:2px solid var(--line);padding-left:10px}
+.directions{
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0 22px;
+  font-size:13px;color:var(--ink2);line-height:1.75;
+}
+.directions b{color:var(--ink)}
+.directions .en{font-family:var(--en);font-size:13.5px}
+
+.prose{font-family:var(--en);font-size:17px;line-height:1.95;color:#232019}
+.prose p{margin:0 0 14px}
+.prose .para-label{font-weight:700;color:var(--accent);margin-right:8px;font-size:15px}
+.zh-prose{font-size:15.5px;line-height:2.05;color:#232019;text-indent:2em}
+.zh-prose p{margin:0 0 6px}
+
+.track{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  margin:0 0 18px;box-shadow:var(--shadow);
+}
+.track-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.track-title{font-size:13px;font-weight:700;letter-spacing:.02em;flex:1;min-width:120px}
+.track-title span{font-weight:400;color:var(--ink3);font-size:12px;margin-left:6px}
+.play{
+  display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:#fff;
+  border-radius:100px;padding:7px 16px 7px 13px;font-size:12.5px;font-weight:600;transition:.16s;
+}
+.play:hover{filter:brightness(1.1)}
+.play.playing{background:var(--accent)}
+.play .ico{font-size:11px;letter-spacing:-1px}
+.track-opts{display:flex;gap:6px;align-items:center;margin-left:auto}
+.mini{font-size:11.5px;color:var(--ink3);border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:#fff}
+.mini:hover{color:var(--ink);border-color:var(--ink3)}
+.transcript{
+  display:none;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  font-family:var(--en);font-size:14px;line-height:1.9;color:var(--ink2);
+}
+.transcript.open{display:block}
+.transcript .sp{font-weight:700;color:var(--teal);font-family:var(--zh);font-size:11.5px;letter-spacing:.04em}
+.tip-warn{font-size:11.5px;color:var(--amber);margin-top:8px}
+
+/* ---------- questions ---------- */
+.q{margin:0 0 22px;padding:0 0 20px;border-bottom:1px dashed var(--line2);scroll-margin-top:20px}
+.q:last-child{border-bottom:none}
+.q-stem{display:flex;gap:12px;margin-bottom:10px}
+.q-no{
+  flex:none;width:30px;height:22px;border-radius:5px;background:#efe8da;color:var(--ink2);
+  font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  margin-top:4px;font-variant-numeric:tabular-nums;
+}
+.q.complete .q-no{background:var(--ink);color:#fff}
+.q-text{font-size:15px;line-height:1.7;color:var(--ink)}
+.q-text.en{font-family:var(--en);font-size:16px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-left:42px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 12px;border-radius:9px;
+  border:1px solid transparent;background:#fff;transition:.14s;font-size:14.5px;line-height:1.65;
+  width:100%;color:var(--ink2);border-color:var(--line);
+}
+.opt:hover{border-color:#cfc6b5;background:#fffdfa}
+.opt .k{
+  flex:none;width:21px;height:21px;border-radius:5px;background:#f2ecdf;color:var(--ink2);
+  font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.opt .t{font-family:var(--en);font-size:15.5px}
+.opt.sel{border-color:var(--ink);background:#f6f2e9}
+.opt.sel .k{background:var(--ink);color:#fff}
+.opt.right{border-color:#a9d3ba;background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:#eec0b9;background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.miss{border-color:#a9d3ba;background:#f4faf6;border-style:dashed}
+.opt:disabled{cursor:default}
+
+.cloze-bar{
+  display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;margin:0 0 20px;
+}
+.cloze-bar .h{font-size:11px;color:var(--ink3);width:100%;margin-bottom:2px;letter-spacing:.08em}
+.cloze-bar .w{font-size:12.5px;padding:2px 8px;border-radius:5px;background:#f5f0e5;color:var(--ink2);font-family:var(--en)}
+.cloze-bar .w.used{opacity:.32;text-decoration:line-through}
+.blank{
+  display:inline-block;min-width:76px;border-bottom:1.5px solid var(--ink3);color:var(--accent);
+  font-weight:700;text-align:center;font-family:var(--en);font-size:15px;padding:0 4px;
+}
+.gap{
+  display:inline-flex;align-items:center;justify-content:center;border-bottom:1.5px solid var(--ink3);margin:0 3px;min-width:30px;vertical-align:-2px;
+}
+.gap .num{font-size:10px;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}
+
+.para-item{
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:0 0 10px;
+  font-family:var(--en);font-size:15px;line-height:1.85;color:#2a2620;position:relative;
+}
+.para-item .pl{
+  font-family:var(--zh);font-weight:700;color:var(--accent);font-size:12px;background:var(--accent-soft);
+  border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:2px;
+}
+.para-item.hl{background:#fffaf0;border-color:#e8d9b8}
+
+.match-row{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:1px solid var(--line);
+  border-radius:9px;margin-bottom:7px;
+}
+.match-row .n{font-size:11.5px;font-weight:700;color:var(--ink3);width:24px;flex:none;font-variant-numeric:tabular-nums}
+.match-row .s{flex:1;font-family:var(--en);font-size:15px;line-height:1.6}
+.match-row select{
+  flex:none;width:64px;padding:6px 4px;border-radius:7px;border:1px solid var(--line);
+  background:#fffdf8;font-size:13px;font-family:var(--en);color:var(--ink);text-align:center;
+}
+.match-row select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+
+/* ---------- writing ---------- */
+.stem-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.stem-box .en{font-family:var(--en);font-size:16px;line-height:1.85}
+.stem-box ul{margin:10px 0 0;padding-left:20px;font-family:var(--en);font-size:15px;color:var(--ink2)}
+.stem-box li{margin-bottom:4px}
+textarea.editor{
+  width:100%;min-height:280px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;
+  font-family:var(--en);font-size:16px;line-height:2;color:var(--ink);background:#fff;resize:vertical;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.02);
+}
+textarea.editor:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.editor-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:8px}
+.editor-foot b{color:var(--ink);font-variant-numeric:tabular-nums}
+.editor-foot .over{color:var(--bad)}
+
+/* ---------- solutions ---------- */
+.sol{
+  margin-top:10px;margin-left:42px;border-radius:9px;background:var(--card);border:1px solid var(--line);
+  padding:12px 14px;font-size:13.5px;line-height:1.8;color:var(--ink2);display:none;
+}
+.sol.open{display:block}
+.sol .row{display:flex;gap:8px;margin-bottom:5px;align-items:baseline}
+.sol .lab{flex:none;font-size:10.5px;letter-spacing:.06em;padding:1px 7px;border-radius:4px;font-weight:600}
+.sol .lab.a{background:var(--ok-soft);color:var(--ok)}
+.sol .lab.y{background:var(--bad-soft);color:var(--bad)}
+.sol .lab.l{background:var(--teal-soft);color:var(--teal)}
+.sol .lab.w{background:var(--amber-soft);color:var(--amber)}
+.sol .en{font-family:var(--en);font-size:13.5px}
+.badge-ok{color:var(--ok);font-weight:700}
+.badge-bad{color:var(--bad);font-weight:700}
+
+/* ---------- report ---------- */
+.report{
+  background:linear-gradient(160deg,#fffdf9,#f7f1e4);border:1px solid var(--line);border-radius:16px;
+  padding:26px 28px;margin:30px 0;box-shadow:var(--shadow);display:none;
+}
+.report.open{display:block}
+.report h2{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+.report .sub{font-size:12.5px;color:var(--ink3);margin-bottom:20px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.score-cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.score-cell .k{font-size:11px;color:var(--ink3);letter-spacing:.04em}
+.score-cell .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;font-family:var(--en)}
+.score-cell .v small{font-size:12px;font-weight:400;color:var(--ink3)}
+.bar{height:6px;background:#eee7da;border-radius:100px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:100px;transition:width .6s}
+.bar i.low{background:var(--accent)}
+.self-eval{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.self-eval button{
+  font-size:12.5px;padding:6px 14px;border-radius:100px;border:1px solid var(--line);background:#fff;color:var(--ink2);
+}
+.self-eval button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- misc ---------- */
+.note{font-size:12.5px;color:var(--ink3);line-height:1.7}
+.answer-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:5px;margin-top:12px}
+.answer-key div{
+  font-size:11.5px;text-align:center;padding:5px 2px;border-radius:5px;background:#fff;border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;color:var(--ink2);
+}
+.answer-key div b{color:var(--accent);font-family:var(--en)}
+.sample{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:12px;display:none}
+.sample.open{display:block}
+.sample h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;color:var(--teal)}
+.sample p{font-family:var(--en);font-size:15.5px;line-height:1.9;margin:0 0 10px}
+.sample .zh{font-family:var(--zh);font-size:13.5px;color:var(--ink2);line-height:1.9;background:#fbf7ee;border-radius:8px;padding:12px 14px}
+.fab{
+  position:fixed;right:20px;bottom:20px;z-index:50;display:none;gap:8px;
+}
+.fab.show{display:flex}
+.fab button{border-radius:100px;padding:11px 18px;font-size:13px;font-weight:600;box-shadow:0 6px 20px -6px rgba(0,0,0,.3)}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+  padding:10px 20px;border-radius:100px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mob-bar{display:none}
+.scrim{display:none}
+.scrim.show{display:block;position:fixed;inset:0;background:rgba(30,26,20,.35);z-index:55}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;width:280px;z-index:60;transform:translateX(-100%);
+    transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.2);
+  }
+  .sidebar.open{transform:none}
+  .wrap{padding:0 20px}
+  .paper-head h1{font-size:26px}
+  .mob-bar{
+    display:flex;position:sticky;top:0;z-index:40;background:rgba(246,243,236,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px;gap:10px;align-items:center;
+  }
+  .mob-bar .t{font-size:13px;font-weight:700;flex:1}
+  .mob-bar .tm{font-variant-numeric:tabular-nums;font-size:14px;font-weight:700}
+  .opts,.sol{margin-left:0}
+  .scrim{position:fixed;inset:0;background:rgba(30,26,20,.35);z-index:55;display:none}
+  .scrim.show{display:block}
+}
+@media(max-width:760px){
+  .tbl{font-size:11.5px}
+  .tbl th,.tbl td{padding:7px 7px}
+  .tbl th:nth-child(2),.tbl td:nth-child(2){display:none}
+  .tbl th:nth-child(4),.tbl td:nth-child(4){width:96px}
+  .frame-row{grid-template-columns:1fr;gap:4px}
+  .frame-row .tag{padding-top:0}
+  .bank{gap:4px}
+  .match-row{flex-wrap:wrap}
+  .match-row .s{flex:1 1 180px;font-size:14px}
+  .para-item{font-size:14px;padding:12px 13px}
+  .prose{font-size:15.5px;line-height:1.85}
+  .q-text.en{font-size:15px}
+  .opt{font-size:14px;padding:8px 10px}
+  .opt .t{font-size:14.5px}
+}
+@media print{.sidebar,.mob-bar,.fab{display:none}.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:14px 0 6px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(60,50,40,.05)}
+.tbl th{background:#f2ecdf;text-align:left;padding:9px 10px;font-weight:600;color:var(--ink2);font-size:11.5px;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6;color:var(--ink2)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td b{color:var(--ink)}
+.pill{font-size:10.5px;padding:1px 7px;border-radius:100px;font-weight:600;white-space:nowrap}
+.pill.hi{background:var(--ok-soft);color:var(--ok)}
+.pill.mid{background:var(--amber-soft);color:var(--amber)}
+.pill.lo{background:#efefef;color:#888}
+.frame{display:grid;gap:8px;margin:14px 0}
+.frame-row{display:grid;grid-template-columns:74px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 14px;align-items:start}
+.frame-row .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);padding-top:2px}
+.frame-row .body{font-size:13.5px;line-height:1.8;color:var(--ink2)}
+.frame-row .body em{font-family:var(--en);font-style:normal;color:var(--ink);background:#f7f1e3;padding:0 3px;border-radius:3px}
+.chunks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.chunk{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 11px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
+.chunk span:last-child{font-family:var(--en);color:var(--ink);font-size:12.5px}
+.chunk span:first-child{color:var(--ink3);flex:none}
+@media(max-width:700px){.chunks{grid-template-columns:1fr}}
+.reason{background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:0 7px 7px 0;padding:9px 13px;font-size:12.5px;color:#6b4d12;line-height:1.75;margin:10px 0}
+.reason b{color:#4a340b}
+.reveal-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.step{counter-reset:s;margin:10px 0;padding:0;list-style:none}
+.step li{counter-increment:s;position:relative;padding-left:32px;margin-bottom:10px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.step li::before{content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+.bank .w{font-family:var(--en);font-size:13px;padding:2px 9px;border-radius:5px;background:#f5f0e5;color:var(--ink2)}
+.res{font-size:12px;font-weight:700;width:34px;text-align:center;flex:none}
+.hide{display:none}
+</style>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      CET-6 · 考前 3 小时
+      <b>预测卷 · 急救版</b>
+      <span>2026 年 12 月 · 周六下午场</span>
+    </div>
+
+    <div class="timer-box">
+      <div>
+        <div class="timer" id="timer">--:--</div>
+        <div class="timer-sub" id="timerSub">距开考</div>
+      </div>
+    </div>
+
+    <div class="navlist" id="navlist">
+      <a href="#basis"><span class="dot"></span>01 命题依据与把握度</a>
+      <a href="#writing"><span class="dot"></span>02 写作预测 + 可背范文</a>
+      <a href="#translation"><span class="dot"></span>03 翻译预测 + 词块</a>
+      <a href="#listening"><span class="dot"></span>04 听力现场动作</a>
+      <a href="#reading"><span class="dot"></span>05 阅读三题型打法</a>
+      <a href="#paper"><span class="dot"></span>06 精简预测卷（限时）</a>
+      <a href="#last"><span class="dot"></span>07 最后十分钟</a>
+    </div>
+
+    <div class="side-foot">
+      <button class="btn block" id="revealAll">显示全部答案与解析</button>
+      <div class="side-hint">先自己写，再点开。答案一开就没有练的意义了。</div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="mob-bar">
+      <button class="btn ghost" id="menuBtn" style="padding:6px 10px">☰</button>
+      <div class="t">六级预测卷 · 急救版</div>
+      <div class="tm" id="mobTimer">--:--</div>
+    </div>
+
+    <div class="wrap">
+      <header class="paper-head">
+        <div class="kicker">PREDICTED PAPER · CET-6 · DEC 2026</div>
+        <h1>六级考前预测卷
+          <small>按命题规律命制，每一项都标注了"为什么这么考"和命中把握度——把握度不是玄学，是把真题翻烂之后的概率判断。</small>
+        </h1>
+        <div class="meta-row">
+          <span class="chip hot" id="chipTime">距开考 --:--</span>
+          <span class="chip">写作 106.5</span>
+          <span class="chip">翻译 106.5</span>
+          <span class="chip">客观题 497</span>
+        </div>
+      </header>
+
+      <div class="directions">
+        <b>三小时怎么用（按收益排序，别按顺序做）：</b><br>
+        <b>0–50 分钟</b>　写作预测题 + 范文：把三段框架和 6 个句块念到能默写（这块 106.5 分，是唯一还能靠记忆提分的）。<br>
+        <b>50–110 分钟</b>　翻译词块 + 预测题手写一遍：翻译和写作同源，练一遍等于两头赚。<br>
+        <b>110–170 分钟</b>　精简预测卷限时做：只做阅读和翻译，练手感和时间分配。<br>
+        <b>剩下的时间</b>　听力动作清单 + 最后十分钟清单，路上看。<br>
+        <span class="note">别去背单词书了。三个小时背不进新词，但能把"已有词汇调出来用"这件事练熟。</span>
+      </div>
+      <!-- ============ 01 命题依据 ============ -->
+      <section class="sec" id="basis">
+        <div class="sec-head">
+          <div class="sec-no">PART 01</div>
+          <h2 class="sec-title">命题依据：六级到底"考什么"</h2>
+          <div class="sec-score">不是猜题面，是猜话题场</div>
+        </div>
+
+        <p style="font-size:14.5px;line-height:1.85;color:var(--ink2)">
+          先说清楚一件事。你问"综合所有英语大师的预测"，市面上那些预测卷其实都在做同一件事：把近五年的真题话题归类，找出重复出现的"话题场"，再往这个场里命题。真正稳定可预测的，从来不是某道题，而是<b>话题范围、文章结构、设问角度</b>这三样东西。所以下面每一项我都标了把握度——高把握的，是规律性极强、几乎年年如此的；中把握的，是方向对但具体落点可能换的。
+        </p>
+
+        <table class="tbl">
+          <thead>
+            <tr><th style="width:78px">板块</th><th style="width:60px">分值</th><th>命题规律（多年反复出现）</th><th style="width:150px">本次落点</th><th style="width:56px">把握</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>写作</b></td><td>106.5</td>
+              <td>三类轮换：名言评述、现象评论、（偶尔）图表。名言评述类近年回归频繁，因为它最好控制难度、最好评分。</td>
+              <td>一句关于"学习能力"的名言评述</td>
+              <td><span class="pill hi">高</span></td>
+            </tr>
+            <tr>
+              <td><b>翻译</b></td><td>106.5</td>
+              <td>中国传统文化与当代成就交替出题。文化类几乎必落在"非遗、传统技艺、生活方式、饮食"这几个筐里，因为词块稳定、便于统一评分。</td>
+              <td>茶文化 / 传统技艺</td>
+              <td><span class="pill hi">高</span></td>
+            </tr>
+            <tr>
+              <td><b>听力</b></td><td>248.5</td>
+              <td>Section C 三篇讲座，结构高度固定：<b>现象 → 研究/数据 → 结论或建议</b>。答案几乎都藏在转折词和数字后面。</td>
+              <td>转折与数字定位</td>
+              <td><span class="pill mid">中</span></td>
+            </tr>
+            <tr>
+              <td><b>选词填空</b></td><td>35.5</td>
+              <td>一篇说明文，10 空 15 词。词性判断可解掉 7 空以上，剩下靠搭配。</td>
+              <td>社会现象类说明文</td>
+              <td><span class="pill mid">中</span></td>
+            </tr>
+            <tr>
+              <td><b>长篇阅读</b></td><td>71</td>
+              <td>10 段 10 句，考察"定位"而非"理解"。专有名词、数字、极端词（only / all / never）是天然锚点。</td>
+              <td>职场与科技类</td>
+              <td><span class="pill hi">高</span></td>
+            </tr>
+            <tr>
+              <td><b>仔细阅读</b></td><td>142</td>
+              <td>题源为外刊科普与社科，设问以细节、推断、作者态度为主。五题里通常有两题能用"同义替换"直接对上原文。</td>
+              <td>心理学 / 认知类</td>
+              <td><span class="pill mid">中</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="reason">
+          <b>裸考过线，数学上是怎么成立的？</b>　425 分 ≈ 60%。听力 248.5 里裸考通常拿 120–150，阅读 248.5 里拿 140–160，写译 213 里拿 80–100——加起来 340–410，卡在线附近。所以策略只有一条：<b>把阅读从 150 拉到 185+，把写译从 80 拉到 105+</b>。这两件事，恰好都能在今天下午之前完成。听力提分周期太长，今天不投入。
+        </div>
+      </section>
+
+      <!-- ============ 02 写作 ============ -->
+      <section class="sec" id="writing">
+        <div class="sec-head">
+          <div class="sec-no">PART 02</div>
+          <h2 class="sec-title">写作预测：三道题，一篇范文背到能默写</h2>
+          <div class="sec-score">106.5 分 · 30 分钟 · 150–200 词</div>
+        </div>
+
+        <p style="font-size:14.5px;line-height:1.85;color:var(--ink2)">
+          先想一个问题：阅卷老师读一篇作文平均多久？几十秒。那么在几十秒里，他能判断的只有三件事——<b>结构清不清楚、句子像不像英语、有没有跑题</b>。这三件事全都不依赖你的思想深度，只依赖你手上有没有一套稳定的模板骨架。所以下面给你的是骨架，不是范文背诵。
+        </p>
+
+        <div class="stem-box">
+          <div class="note" style="margin-bottom:8px">预测题一　<span class="pill hi">把握 高</span>　名言评述类（主推）</div>
+          <div class="en">
+            <b>Directions:</b> For this part, you are allowed 30 minutes to write an essay commenting on the remark “The illiterate of the 21st century will not be those who cannot read and write, but those who cannot learn, unlearn, and relearn.” You should write at least 150 words but no more than 200 words.
+          </div>
+        </div>
+
+        <div class="stem-box" style="background:#fbf8f1">
+          <div class="note" style="margin-bottom:8px">预测题二　<span class="pill mid">把握 中高</span>　现象评论类</div>
+          <div class="en">
+            <b>Directions:</b> Write an essay on the impact of short videos on the way young people read and think. You should write at least 150 words but no more than 200 words.
+          </div>
+        </div>
+
+        <div class="stem-box" style="background:#fbf8f1">
+          <div class="note" style="margin-bottom:8px">预测题三　<span class="pill mid">把握 中</span>　品质能力类</div>
+          <div class="en">
+            <b>Directions:</b> Write an essay on the importance of self-discipline in an age of endless distraction. You should write at least 150 words but no more than 200 words.
+          </div>
+        </div>
+
+        <div class="reason">
+          <b>为什么押这三道？</b>　名言评述类的好处是"题干自带观点"，你不需要自己想立意，只要顺着名言展开——这正是命题人喜欢它的原因，评分标准最统一。而"学习 / 阅读 / 自制力"这三个话题，共享同一批词汇（attention, distraction, habit, acquire, adapt），也就是说：<b>一套素材可以覆盖三道题</b>。这是备考效率的关键，不是押中哪一道。
+        </div>
+
+        <h3 style="font-size:15px;margin:26px 0 4px">万能骨架：八句话，三个层次</h3>
+        <p class="note" style="margin:0 0 10px">把下面八句练到不用想就能写出来，任何议论文题目都能套。括号里是这道预测题的具体填法。</p>
+
+        <div class="frame">
+          <div class="frame-row">
+            <div class="tag">① 引入</div>
+            <div class="body"><em>The remark that … has never sounded more urgent than it does today.</em><br>（这句话的价值：直接复述题干，绝不会跑题，且句式高级。）</div>
+          </div>
+          <div class="frame-row">
+            <div class="tag">② 立场</div>
+            <div class="body"><em>I could not agree more.</em>　或　<em>In my view, this observation captures something essential about our time.</em></div>
+          </div>
+          <div class="frame-row">
+            <div class="tag">③ 理由一</div>
+            <div class="body"><em>To begin with, …</em>（用"事实在变快"作铺垫：知识会过期）</div>
+          </div>
+          <div class="frame-row">
+            <div class="tag">④ 理由二</div>
+            <div class="body"><em>Equally important is …</em>（用"放下的勇气"作第二层，注意这里 be 动词后用名词或动名词）</div>
+          </div>
+          <div class="frame-row">
+            <div class="tag">⑤ 让步</div>
+            <div class="body"><em>Admittedly, … Yet …</em>（一句话承认反面，立刻转回。这是拉开档次的地方，很多人不会写让步。）</div>
+          </div>
+          <div class="frame-row">
+            <div class="tag">⑥ 例证</div>
+            <div class="body"><em>A case in point is …</em>（不要编名人，编"身边人/常见场景"最安全）</div>
+          </div>
+          <div class="frame-row">
+            <div class="tag">⑦ 收束</div>
+            <div class="body"><em>In short, … guarantees nothing; … does.</em>（对称句，阅卷老师最喜欢，一句话看出语感。）</div>
+          </div>
+          <div class="frame-row">
+            <div class="tag">⑧ 升华</div>
+            <div class="body"><em>… is not a skill but an attitude.</em>（把具体话题拔到"态度/生活方式"，收尾有力。）</div>
+          </div>
+        </div>
+
+        <div class="reveal-bar">
+          <button class="btn" data-reveal="writing">显示参考范文（185 词）</button>
+          <span class="note">先自己写 30 分钟，再对照。</span>
+        </div>
+
+        <div class="sample" id="sample-writing">
+          <h4>MODEL ESSAY · 185 words</h4>
+          <p>Alvin Toffler's remark that the illiterate of the 21st century will be those who cannot learn, unlearn and relearn has never sounded more urgent than it does today. I could not agree more.</p>
+          <p>To begin with, the shelf life of knowledge has shrunk dramatically. A technique that was cutting-edge when I entered university may be obsolete by the time I graduate, so the ability to acquire new skills quickly matters far more than any single body of facts. Equally important is the courage to unlearn. We cling to familiar methods because they once worked, yet that very attachment turns into a cage when circumstances change; letting go of an outdated approach is often harder, and more valuable, than learning a new one. Admittedly, experience deserves respect. Yet in a world that shifts every few years, experience without revision becomes a liability.</p>
+          <p>In short, the diploma on the wall guarantees nothing; the willingness to keep revising ourselves does. Learning, unlearning and relearning are not three separate skills but one continuous attitude towards life.</p>
+          <div class="zh">
+            <b>逐段中文对照（看逻辑，别背中文）：</b><br>
+            托夫勒说 21 世纪的文盲不是不会读写的人，而是不会学习、不会放下、不会重新学习的人——这话在今天从没这么急迫。我完全同意。<br>
+            首先，知识的保质期大幅缩短了。入学时最前沿的技术，毕业时可能已经过时，所以快速获得新技能的能力，比任何一堆具体知识都重要。同样重要的是"放下"的勇气。我们抱着熟悉的方法不放，因为那曾经管用；可一旦环境变了，这份依恋就成了笼子——放开过时的做法，往往比学新的更难，也更值钱。诚然，经验值得尊重。但在一个几年就变一次的世界里，不肯修正的经验会变成负担。<br>
+            总之，墙上那张文凭什么也保证不了；愿意不断修正自己才保证得了。学习、放下、再学习，不是三种技能，而是一种持续的生活态度。
+          </div>
+        </div>
+
+        <h3 style="font-size:15px;margin:26px 0 8px">六个替换块：把"小学生英语"换成"六级英语"</h3>
+        <p class="note" style="margin:0 0 10px">同一篇作文，用左边和用右边，可能是 8 分和 12 分的差别。不用背新的，只换表达。</p>
+        <div class="chunks">
+          <div class="chunk"><span>很重要</span><span>be of vital importance / count</span></div>
+          <div class="chunk"><span>很多人认为</span><span>a growing number of people hold that</span></div>
+          <div class="chunk"><span>我认为</span><span>I am convinced that / in my view</span></div>
+          <div class="chunk"><span>因为</span><span>owing to / which explains why</span></div>
+          <div class="chunk"><span>比如</span><span>a case in point is / take … as an example</span></div>
+          <div class="chunk"><span>总之</span><span>in short / all things considered</span></div>
+          <div class="chunk"><span>越来越</span><span>increasingly / at an alarming rate</span></div>
+          <div class="chunk"><span>起作用</span><span>play a decisive role in</span></div>
+        </div>
+
+        <div class="reason">
+          <b>考场三条硬规则：</b>　① 词数卡在 170–195，写到 200 不扣分但容易出错。② 每段第一句必须是完整、正确、短的句子——阅卷老师先扫这三句。③ 不确定的长句立刻改短句，一个语法错误扣的分远多于一个简单句少得的分。
+        </div>
+      </section>
+      <!-- ============ 03 翻译 ============ -->
+      <section class="sec" id="translation">
+        <div class="sec-head">
+          <div class="sec-no">PART 03</div>
+          <h2 class="sec-title">翻译预测：文化类，得分点全在固定搭配</h2>
+          <div class="sec-score">106.5 分 · 30 分钟 · 140–160 字</div>
+        </div>
+
+        <p style="font-size:14.5px;line-height:1.85;color:var(--ink2)">
+          翻译和写作是同一个能力的两面，但评分方式完全不同：写作看整体印象，翻译是<b>按点给分</b>。一句中文里通常藏 2–3 个"得分点"，也就是固定搭配。翻对搭配，句子结构差点也拿得到分；搭配全错，句子再漂亮也是零。所以这一节只做一件事：把文化类的高频搭配，提前装进你手里。
+        </p>
+
+        <h3 style="font-size:15px;margin:24px 0 8px">文化类必备词块（今天只需要这些）</h3>
+        <div class="chunks">
+          <div class="chunk"><span>发源于 / 起源于</span><span>originate in / date back to</span></div>
+          <div class="chunk"><span>相传</span><span>it is said that / legend has it that</span></div>
+          <div class="chunk"><span>不仅是…更是</span><span>not merely … but</span></div>
+          <div class="chunk"><span>以茶待客</span><span>serve tea to guests</span></div>
+          <div class="chunk"><span>表达尊重</span><span>express respect</span></div>
+          <div class="chunk"><span>因地区而异</span><span>vary from region to region</span></div>
+          <div class="chunk"><span>擅长 / 以…著称</span><span>be known for / excel at</span></div>
+          <div class="chunk"><span>走向世界</span><span>make its way into the world</span></div>
+          <div class="chunk"><span>重要载体</span><span>an important vehicle for</span></div>
+          <div class="chunk"><span>代代相传</span><span>pass down from generation to generation</span></div>
+          <div class="chunk"><span>非物质文化遗产</span><span>intangible cultural heritage</span></div>
+          <div class="chunk"><span>精湛的技艺</span><span>exquisite craftsmanship</span></div>
+          <div class="chunk"><span>手工制作</span><span>handmade / made by hand</span></div>
+          <div class="chunk"><span>促进文化交流</span><span>promote cultural exchange</span></div>
+          <div class="chunk"><span>深受喜爱</span><span>be widely loved / enjoy popularity</span></div>
+          <div class="chunk"><span>象征着</span><span>symbolize / be a symbol of</span></div>
+        </div>
+
+        <div class="reason">
+          <b>为什么押"茶"这类题？</b>　文化类翻译有个隐藏规律：命题人要保证全国考生都能写、且评分能统一，所以选的话题一定具备<b>稳定的英文对应词</b>。茶、丝绸、瓷器、剪纸、书法、园林——这些东西在英文里早就有约定俗成的说法，不考验创造力，只考验你知不知道。这就是它能被"押"的原因。
+        </div>
+
+        <div class="stem-box">
+          <div class="note" style="margin-bottom:10px">预测题　<span class="pill hi">把握 高</span>　限时 15 分钟，手写</div>
+          <div class="zh-prose" style="text-indent:0">
+            <p>中国是茶的故乡。相传中国人饮茶的历史已有四千多年。茶不仅是一种饮品，更是一种生活方式。在中国，人们常常以茶待客，用一杯清茶表达尊重与友好。不同地区有着不同的饮茶习惯：广东人喜欢早茶，福建人擅长功夫茶。如今，中国茶已经走向世界，成为传播中国文化的重要载体。</p>
+          </div>
+        </div>
+
+        <div class="reveal-bar">
+          <button class="btn" data-reveal="trans">显示参考译文与得分点</button>
+          <span class="note">先写完再看，否则你不知道自己卡在哪。</span>
+        </div>
+
+        <div class="sample" id="sample-trans">
+          <h4>REFERENCE TRANSLATION</h4>
+          <p>China is the homeland of tea. It is said that the Chinese have been drinking tea for more than four thousand years. Tea is not merely a beverage but a way of life. In China, people often serve tea to their guests, expressing respect and goodwill with a cup of plain tea. Drinking habits vary from region to region: people in Guangdong enjoy morning tea, while those in Fujian are known for their skill in making Gongfu tea. Today, Chinese tea has made its way into the world and become an important vehicle for spreading Chinese culture.</p>
+          <div class="zh">
+            <b>九个得分点，逐一对上号：</b><br>
+            ① 故乡 homeland　② 相传 It is said that　③ 不仅…更是 not merely … but　④ 以茶待客 serve tea to guests　⑤ 尊重与友好 respect and goodwill　⑥ 因地区而异 vary from region to region　⑦ 擅长 be known for their skill in　⑧ 走向世界 make its way into the world　⑨ 重要载体 an important vehicle for<br><br>
+            <b>三个容易翻错的地方：</b><br>
+            · "饮茶的历史已有四千多年"——用现在完成进行时 <span style="font-family:var(--en)">have been drinking</span>，比 <span style="font-family:var(--en)">has a history of</span> 更像英语。<br>
+            · "清茶"不要硬译成 green tea（那是绿茶），用 <span style="font-family:var(--en)">plain tea</span> 更稳。<br>
+            · 冒号后面两个分句要用 <span style="font-family:var(--en)">while</span> 连接形成对照，这是加分句式。
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 听力 ============ -->
+      <section class="sec" id="listening">
+        <div class="sec-head">
+          <div class="sec-no">PART 04</div>
+          <h2 class="sec-title">听力：今天不练能力，只练动作</h2>
+          <div class="sec-score">248.5 分 · 30 分钟</div>
+        </div>
+
+        <p style="font-size:14.5px;line-height:1.85;color:var(--ink2)">
+          三小时能改变听力吗？不能。但能改变<b>你在听力播放时做的动作</b>，而动作对分数的影响，比词汇量大得多。想想看：同样听不懂的一段话，为什么有人能选对？因为他不是在"听懂"，他是在<b>对位</b>——用选项里的词去等原文里的同义替换。
+        </p>
+
+        <div class="reason">
+          <b>先算一笔账：</b>　Section C 三篇讲座，10 题，每题 14.2 分，共 142 分，占听力 57%。Section A 和 B 共 15 题，每题只有 7.1 分。这意味着<b>听力的一半以上押在最后那三篇讲座上</b>，而讲座恰好是结构最固定的部分。所以：前面听不懂不要慌，别在 A 部分反复纠结，把注意力留给 C。
+        </div>
+
+        <h3 style="font-size:15px;margin:24px 0 4px">Section C 讲座的固定骨架</h3>
+        <p class="note" style="margin:0 0 10px">三篇讲座几乎都是这个结构。知道结构，就等于知道答案在哪一句。</p>
+        <ol class="step">
+          <li><b>开场抛现象</b>：<span style="font-family:var(--en)">"We tend to assume that …"</span>　——这一句通常对应主旨题，别漏。</li>
+          <li><b>转折处出真观点</b>：<span style="font-family:var(--en)">but / however / in fact / surprisingly</span>　——<b>听到 but 立刻记笔记</b>，答案八成在 but 后面。</li>
+          <li><b>数据与研究</b>：数字、百分比、<span style="font-family:var(--en)">a study found / researchers at … discovered</span>　——细节题原地取材。</li>
+          <li><b>结论与建议</b>：<span style="font-family:var(--en)">so what should we do / the lesson is</span>　——最后一题几乎都在这。</li>
+        </ol>
+
+        <h3 style="font-size:15px;margin:24px 0 4px">播放前的 60 秒：预读选项</h3>
+        <ol class="step">
+          <li>只读选项的<b>不同部分</b>，相同部分划掉（四个选项都以 <span style="font-family:var(--en)">He</span> 开头，就别看 He）。</li>
+          <li>圈出选项里的<b>名词和数字</b>——这些词在原文里往往原样出现，是最好的定位锚。</li>
+          <li>判断题型：选项都是动词短语 → 问"做了什么"；都是形容词 → 问"态度/特点"；都是数字 → 提前准备好听数字。</li>
+          <li>看到 <span style="font-family:var(--en)">only / all / never / must</span> 这类绝对化词，先在心里打个问号，它们常是干扰项。</li>
+        </ol>
+
+        <h3 style="font-size:15px;margin:24px 0 8px">高频场景词（扫一遍，认识就行）</h3>
+        <div class="chunks">
+          <div class="chunk"><span>校园</span><span>seminar / deadline / extension / thesis</span></div>
+          <div class="chunk"><span>求职</span><span>internship / resume / candidate / salary</span></div>
+          <div class="chunk"><span>职场</span><span>workload / promotion / resign / colleague</span></div>
+          <div class="chunk"><span>租房</span><span>lease / deposit / landlord / utilities</span></div>
+          <div class="chunk"><span>科普</span><span>hypothesis / evidence / sample / finding</span></div>
+          <div class="chunk"><span>环保</span><span>emission / sustainable / conserve</span></div>
+          <div class="chunk"><span>心理</span><span>motivation / stress / well-being</span></div>
+          <div class="chunk"><span>科技</span><span>algorithm / device / automate</span></div>
+        </div>
+
+        <div class="reason">
+          <b>现场三条铁律：</b>　① 一题没听清，立刻放弃，跟上下一题——回头纠结是听力最大的失分原因。② 边听边在选项旁写一个字（人名首字母、数字），不要只在脑子里记。③ 实在没听到，选那个"最不像常识"的选项；六级听力的正确答案常常是原文的<b>同义改写</b>，而干扰项往往是"听起来很顺耳的常识"。
+        </div>
+      </section>
+
+      <!-- ============ 05 阅读 ============ -->
+      <section class="sec" id="reading">
+        <div class="sec-head">
+          <div class="sec-no">PART 05</div>
+          <h2 class="sec-title">阅读：三种题型，三套完全不同的打法</h2>
+          <div class="sec-score">248.5 分 · 40 分钟</div>
+        </div>
+
+        <p style="font-size:14.5px;line-height:1.85;color:var(--ink2)">
+          很多人阅读慢，不是读不懂，是<b>用同一种方法对付三种题</b>。选词填空考的是词性，长篇阅读考的是定位，仔细阅读考的是同义替换——三件事，三种动作。时间只有 40 分钟，先分好：<b>选词 8 分钟，长篇 12 分钟，仔细 20 分钟</b>。
+        </p>
+
+        <table class="tbl">
+          <thead><tr><th style="width:90px">题型</th><th style="width:60px">分值</th><th>核心动作</th><th style="width:80px">用时</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>选词填空</b></td><td>35.5</td>
+              <td>先给 15 个词标词性（n. / v. / adj. / adv.），再看每个空前后缺什么词性，把范围从 15 缩到 2–3 个，最后靠搭配定。词性判断能解掉 7 空以上。</td>
+              <td>8 分钟</td>
+            </tr>
+            <tr>
+              <td><b>长篇阅读</b></td><td>71</td>
+              <td>先读 10 个句子，圈出专有名词、数字、极端词；再扫每段首尾句。这一步是"找相同"，不是"读意思"。</td>
+              <td>12 分钟</td>
+            </tr>
+            <tr>
+              <td><b>仔细阅读</b></td><td>142</td>
+              <td>题干先行，回原文定位，找同义替换。两篇 10 题，分值最高，<b>时间不够就砍选词填空，保这里</b>。</td>
+              <td>20 分钟</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="reason">
+          <b>一个必须记住的规则：</b>　仔细阅读的题目顺序与原文顺序基本一致（题文同序）。所以第 1 题答案在文章前部，第 5 题在结尾。找不到就往下走，别回头翻——你回头翻的时候，时间已经没了。另外，长篇阅读的段落<b>可以重复选用</b>，官方指令写的是 <span style="font-family:var(--en)">"You may choose a paragraph more than once."</span> 别因为"这段用过了"就排除它。
+        </div>
+      </section>
+      <!-- ============ 06 精简预测卷 ============ -->
+      <section class="sec" id="paper">
+        <div class="sec-head">
+          <div class="sec-no">PART 06</div>
+          <h2 class="sec-title">精简预测卷：60 分钟，只练阅读与翻译</h2>
+          <div class="sec-score">限时做 · 做完再对答案</div>
+        </div>
+
+        <div class="directions">
+          <b>为什么是精简版，不是完整 130 分钟？</b>　因为现在做完整卷，你会在交卷前 40 分钟被迫停笔，练不到"时间压力下的判断"。所以这里保留最能提分的三块：选词填空（10 空）、长篇阅读（5 句匹配）、仔细阅读（5 题），配一道翻译。<b>限时：选词 8 分钟 + 长篇 10 分钟 + 仔细 12 分钟 + 翻译 15 分钟。</b>
+        </div>
+
+        <!-- ---- 选词填空 ---- -->
+        <h3 style="font-size:16px;margin:26px 0 6px">Section A　选词填空</h3>
+        <div class="note" style="margin-bottom:12px">
+          <b>Directions:</b> In this section, there is a passage with ten blanks. You are required to select one word for each blank from a list of choices given in a bank. Each choice can be used only once.
+        </div>
+
+        <div class="bank">
+          <span style="font-size:11px;color:var(--ink3);width:100%;margin-bottom:2px">WORD BANK</span>
+          <span class="w">A) linger</span><span class="w">B) neutral</span><span class="w">C) requires</span>
+          <span class="w">D) glamorous</span><span class="w">E) isolated</span><span class="w">F) unkind</span>
+          <span class="w">G) order</span><span class="w">H) reverse</span><span class="w">I) fund</span>
+          <span class="w">J) shift</span><span class="w">K) resist</span><span class="w">L) invisible</span>
+          <span class="w">M) connection</span><span class="w">N) decline</span><span class="w">O) argument</span>
+        </div>
+
+        <div class="prose" style="font-size:16px;margin-bottom:18px">
+          <p>For most of human history, people met face to face. Then cities grew, commutes lengthened, and the places where strangers could simply <span class="gap"><span class="num">26</span></span> became rare. Sociologists call them “third places” — neither home nor work, but a <span class="gap"><span class="num">27</span></span> ground where people encounter one another without an appointment.</p>
+          <p>Ray Oldenburg, who coined the term, argued that a healthy democracy <span class="gap"><span class="num">28</span></span> such spaces. A café, a barber shop, a public library: none of them is <span class="gap"><span class="num">29</span></span>, yet each teaches the small arts of tolerance and conversation. In his view, a neighbourhood without a third place is not a community but a collection of <span class="gap"><span class="num">30</span></span> households.</p>
+          <p>The past decade has been <span class="gap"><span class="num">31</span></span> to these spaces. Rising rents pushed many independent cafés out of business, and the pandemic taught millions of people to <span class="gap"><span class="num">32</span></span> everything from their sofas. Yet some cities are now trying to <span class="gap"><span class="num">33</span></span> the trend. They have begun to treat libraries as social infrastructure and to <span class="gap"><span class="num">34</span></span> them accordingly, funding reading rooms and free meeting spaces rather than only books. It is a modest <span class="gap"><span class="num">35</span></span>, but it recognises something important: a city is not made of buildings but of the encounters between them.</p>
+        </div>
+
+        <div id="cloze-rows">
+          <div class="match-row" data-q="26" data-a="A"><div class="n">26</div><div class="s">…where strangers could simply ___</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="27" data-a="B"><div class="n">27</div><div class="s">a ___ ground where people meet without an appointment</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="28" data-a="C"><div class="n">28</div><div class="s">a healthy democracy ___ such spaces</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="29" data-a="D"><div class="n">29</div><div class="s">none of them is ___, yet each teaches…</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="30" data-a="E"><div class="n">30</div><div class="s">a collection of ___ households</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="31" data-a="F"><div class="n">31</div><div class="s">The past decade has been ___ to these spaces</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="32" data-a="G"><div class="n">32</div><div class="s">taught people to ___ everything from their sofas</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="33" data-a="H"><div class="n">33</div><div class="s">trying to ___ the trend</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="34" data-a="I"><div class="n">34</div><div class="s">to treat libraries as infrastructure and to ___ them</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="35" data-a="J"><div class="n">35</div><div class="s">It is a modest ___, but it recognises…</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option></select><span class="res"></span></div>
+        </div>
+
+        <div class="reveal-bar"><button class="btn ghost" data-reveal="cloze">显示 26–35 答案解析</button></div>
+        <div class="sol" data-sol="cloze" style="margin-left:0">
+          <div class="row"><span class="lab a">答案</span><span>26-A 27-B 28-C 29-D 30-E　31-F 32-G 33-H 34-I 35-J</span></div>
+          <div class="row"><span class="lab l">思路</span><span>先标词性：动词 linger / requires / order / reverse / fund / resist（6 个），形容词 neutral / glamorous / isolated / unkind / invisible（5 个），名词 shift / connection / decline / argument（4 个）。<b>单靠词性就能定 8 个空</b>：26 情态动词后接原形 → 动词；27 冠词后形容词修饰 ground；28 主语第三人称单数 → 加 s 的动词；29 be 后形容词；30 形容词修饰 households；31 be 后形容词；32 to 后原形；33 to 后原形；34 to 后原形；35 形容词后名词。</span></div>
+          <div class="row"><span class="lab w">辨析</span><span>33 与 34 都是 to + 原形，剩 reverse / fund / resist 三个动词。前面说"咖啡馆倒闭、人躲在家里"，后面说"把图书馆当基础设施、建阅览室"，这是<b>扭转</b>而非<b>抵抗</b>，且 reverse the trend 是固定搭配 → 33-H；funding 是同位解释，说明钱花在哪 → 34-I。</span></div>
+          <div class="row"><span class="lab w">辨析</span><span>35 前有 modest 修饰，后接 but it recognises，需要一个"抽象的、程度不大的变化" → shift。decline 是"下降"，与后文"承认了重要的事"矛盾，是典型干扰项。</span></div>
+        </div>
+        <div class="reason">
+          <b>为什么这么考：</b>　选词填空的命题自由度最低——它必须选一篇"词性分布均衡"的说明文，才能让 15 个词都有唯一归属。所以这类题的话题永远是社会现象（社区、城市、工作方式），文体永远是说明+轻微议论，句子永远是陈述句。你今天不需要读懂全文，只需要在 8 分钟内完成"标词性 → 定词性 → 筛搭配"三步。
+        </div>
+
+        <!-- ---- 长篇阅读 ---- -->
+        <h3 style="font-size:16px;margin:34px 0 6px">Section B　长篇阅读（匹配）</h3>
+        <div class="note" style="margin-bottom:12px">
+          <b>Directions:</b> In this section, you are going to read a passage with six paragraphs. Five statements are given below. Identify the paragraph from which the information is derived. You may choose a paragraph more than once.
+        </div>
+
+        <div class="para-item"><span class="pl">A</span>In 2022, more than 3,300 employees at seventy British companies began a six-month trial of a four-day week. They worked one day less each week and received the same salary as before. Similar experiments have since been run in Iceland, Spain, Japan and Australia, and the results have been watched closely by governments as well as by firms.</div>
+        <div class="para-item"><span class="pl">B</span>The headline finding was reassuring for advocates: output did not fall. Companies reported stable or slightly higher revenue, and the number of staff who resigned dropped sharply. Employees, unsurprisingly, said they were happier and less exhausted. What surprised many observers was how little had to be changed to achieve this.</div>
+        <div class="para-item"><span class="pl">C</span>Why did productivity hold? The answer lay less in working harder than in wasting less. Teams compressed meetings, cut their length, and moved much routine communication into written form. Several firms reported that a single thirty-minute meeting replaced a week of scattered interruptions. Freed from the constant demand to respond, people finished in four days what had previously taken five.</div>
+        <div class="para-item"><span class="pl">D</span>Not every sector can absorb the change, however. Hospitals, restaurants and shops operate on fixed shifts that must be covered for as long as they are open; shortening one person's week usually means hiring someone else. The trial therefore tells us more about office work than about the economy as a whole, and its most enthusiastic supporters sometimes forget this.</div>
+        <div class="para-item"><span class="pl">E</span>One consequence was unexpected. In households where both partners took a shorter week, men took on a noticeably larger share of childcare and housework. Researchers suggest this is not because the reform was designed to promote equality, but because time, once available, had to be allocated — and the old allocation no longer fitted the new schedule.</div>
+        <div class="para-item"><span class="pl">F</span>Perhaps the most important lesson is conceptual. When employees were asked what had improved, they rarely mentioned the extra day itself. What they described was control: the ability to decide when to start, when to stop, and which hours to protect. The number of hours mattered less than the sense of owning them.</div>
+
+        <div style="margin-top:16px" id="match-rows">
+          <div class="match-row" data-q="36" data-a="C"><div class="n">36</div><div class="s">The rise in output came chiefly from removing meetings and constant interruptions.</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="37" data-a="D"><div class="n">37</div><div class="s">Some occupations are hard to fit into a shorter week because staffing must cover fixed opening hours.</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="38" data-a="E"><div class="n">38</div><div class="s">The reform changed how domestic work was divided between partners.</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="39" data-a="F"><div class="n">39</div><div class="s">For employees, having control over their own time mattered more than working fewer hours.</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="res"></span></div>
+          <div class="match-row" data-q="40" data-a="A"><div class="n">40</div><div class="s">The trial kept pay unchanged while reducing the number of working days.</div><select class="pk"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="res"></span></div>
+        </div>
+
+        <div class="reveal-bar"><button class="btn ghost" data-reveal="match">显示 36–40 答案解析</button></div>
+        <div class="sol" data-sol="match" style="margin-left:0">
+          <div class="row"><span class="lab a">答案</span><span>36-C　37-D　38-E　39-F　40-A</span></div>
+          <div class="row"><span class="lab l">定位</span><span>36 的 <b>removing meetings and interruptions</b> 对应 C 段 <span class="en">compressed meetings … replaced a week of scattered interruptions</span>；37 的 <b>fixed opening hours</b> 对应 D 段 <span class="en">fixed shifts that must be covered for as long as they are open</span>；38 的 <b>domestic work / divided between partners</b> 对应 E 段 <span class="en">childcare and housework … men took on a larger share</span>；39 的 <b>control over time</b> 对应 F 段 <span class="en">what they described was control</span>；40 的 <b>pay unchanged</b> 对应 A 段 <span class="en">received the same salary as before</span>。</span></div>
+          <div class="row"><span class="lab w">陷阱</span><span>B 段整段讲"产出没降、离职率下降"，非常吸引人，但没有一句话对应题干——它正是典型的"内容相关但无对应句"干扰段。<b>记住：匹配题只认"同一意思的不同说法"，相近话题不算。</b></span></div>
+        </div>
+        <div class="reason">
+          <b>为什么这么考：</b>　长篇阅读考的不是阅读，是<b>检索</b>。六段五句的对应关系是命题人预先设计好的：每句必须在原文找到一处"同义改写"，且只有一处。所以正确做法是拿句子里的名词去扫段落，而不是先读懂再找。40 题用 same salary，36 题用 interruptions——<b>名词就是坐标</b>。
+        </div>
+
+        <!-- ---- 仔细阅读 ---- -->
+        <h3 style="font-size:16px;margin:34px 0 6px">Section C　仔细阅读</h3>
+        <div class="note" style="margin-bottom:14px"><b>Directions:</b> Read the passage carefully and choose the best answer to each question.</div>
+
+        <div class="prose" style="font-size:16px">
+          <p>In 2014, two British researchers asked volunteers to spend fifteen minutes copying numbers out of a telephone directory — a task designed to be utterly pointless. A second group was given a mildly interesting reading task instead. Both groups were then asked to list as many uses as they could for a pair of plastic cups. The bored group produced far more ideas, and independent judges rated those ideas as more creative.</p>
+          <p>The result, published in a modest journal, has been quoted ever since. Its implication is uncomfortable: the state we spend so much effort eliminating may be quietly useful. Sandi Mann, one of the authors, argues that boredom is not the absence of stimulation. It is a signal — the mind's way of reporting that the present activity has stopped paying off. Like hunger, it is unpleasant precisely because it is meant to move us.</p>
+          <p>What the mind does next is the interesting part. When nothing outside holds our attention, attention turns inward. Neuroscientists call the resulting pattern the default mode network: a set of regions that become active during rest and that appear to be involved in memory, imagination and the linking of ideas that were previously unconnected. This is why a solution often arrives in the shower rather than at the desk.</p>
+          <p>The trouble is that modern life has removed the conditions for this. Whenever a queue forms or a train stalls, we reach for the phone. The gap is filled before the mind can notice it. “You never have to be bored,” Mann observes, “and therefore you never have to think.” The phone does not merely distract us; it quietly deletes the empty stretches in which thought used to happen.</p>
+          <p>None of this means we should go looking for boredom, still less impose it on children as a virtue. What it suggests is narrower and more practical: stop treating every unfilled moment as a problem requiring a solution. Let the walk be a walk. Leave the twenty minutes before a meeting alone. The discomfort is real, but it is the price of a mind with room to wander.</p>
+          <p>Sceptics will note that the research is young, the samples small and the effects modest, and they are right to say so. But the direction of the evidence is consistent, and it is hard to think of a cultural trend that has made us less likely to be alone with our own thoughts.</p>
+        </div>
+
+        <div class="q" data-q="41" data-a="B">
+          <div class="q-stem"><div class="q-no">41</div><div class="q-text">What did the 2014 experiment find?</div></div>
+          <div class="opts">
+            <button class="opt" data-k="A"><span class="k">A</span><span class="t">Repetitive work weakens people's motivation.</span></button>
+            <button class="opt" data-k="B"><span class="k">B</span><span class="t">Boredom may lead to more creative output.</span></button>
+            <button class="opt" data-k="C"><span class="k">C</span><span class="t">Creative people tolerate dull tasks better.</span></button>
+            <button class="opt" data-k="D"><span class="k">D</span><span class="t">Mild interest is more useful than total boredom.</span></button>
+          </div>
+          <div class="sol"><div class="row"><span class="lab a">答案 B</span><span>定位第 1 段末：<span class="en">The bored group produced far more ideas, and … rated those ideas as more creative.</span></span></div>
+          <div class="row"><span class="lab w">干扰项</span><span>D 用的是 "mildly interesting reading task"，那是第二组的待遇，不是结论；A、C 都是文中未提的因果倒置。</span></div></div>
+        </div>
+
+        <div class="q" data-q="42" data-a="A">
+          <div class="q-stem"><div class="q-no">42</div><div class="q-text">According to Sandi Mann, boredom functions as ____.</div></div>
+          <div class="opts">
+            <button class="opt" data-k="A"><span class="k">A</span><span class="t">a sign that an activity has stopped rewarding the mind</span></button>
+            <button class="opt" data-k="B"><span class="k">B</span><span class="t">a form of mental fatigue caused by noise</span></button>
+            <button class="opt" data-k="C"><span class="k">C</span><span class="t">a temporary failure of attention</span></button>
+            <button class="opt" data-k="D"><span class="k">D</span><span class="t">a personality trait shaped by upbringing</span></button>
+          </div>
+          <div class="sol"><div class="row"><span class="lab a">答案 A</span><span>第 2 段：<span class="en">It is a signal — the mind's way of reporting that the present activity has stopped paying off.</span>　"stopped paying off" = "stopped rewarding"，这是标准同义替换。</span></div>
+          <div class="row"><span class="lab w">干扰项</span><span>C 的 "failure of attention" 恰恰被原文否定——Mann 明确说 <span class="en">boredom is not the absence of stimulation</span>。凡出现原文明确否定的说法，直接排除。</span></div></div>
+        </div>
+
+        <div class="q" data-q="43" data-a="C">
+          <div class="q-stem"><div class="q-no">43</div><div class="q-text">Why does the author mention the shower and the desk?</div></div>
+          <div class="opts">
+            <button class="opt" data-k="A"><span class="k">A</span><span class="t">To argue that rest is more productive than work.</span></button>
+            <button class="opt" data-k="B"><span class="k">B</span><span class="t">To criticise the working conditions of researchers.</span></button>
+            <button class="opt" data-k="C"><span class="k">C</span><span class="t">To show that insight often comes when attention is not forced.</span></button>
+            <button class="opt" data-k="D"><span class="k">D</span><span class="t">To suggest that ideas should be recorded immediately.</span></button>
+          </div>
+          <div class="sol"><div class="row"><span class="lab a">答案 C</span><span>第 3 段讲 default mode network（走神时反而在连接想法），紧接着 <span class="en">This is why a solution often arrives in the shower rather than at the desk.</span>　举例是为前一理论服务。</span></div>
+          <div class="row"><span class="lab w">干扰项</span><span>A 把它读成了"休息比工作好"，这是过度推断；六级推断题的铁律是<b>答案必须能由原文一句直接支撑</b>，不能多走一步。</span></div></div>
+        </div>
+
+        <div class="q" data-q="44" data-a="B">
+          <div class="q-stem"><div class="q-no">44</div><div class="q-text">What does the author say about smartphones?</div></div>
+          <div class="opts">
+            <button class="opt" data-k="A"><span class="k">A</span><span class="t">They are the main cause of declining creativity among the young.</span></button>
+            <button class="opt" data-k="B"><span class="k">B</span><span class="t">They fill the empty moments in which thinking used to occur.</span></button>
+            <button class="opt" data-k="C"><span class="k">C</span><span class="t">They should be banned in public places.</span></button>
+            <button class="opt" data-k="D"><span class="k">D</span><span class="t">They offer useful stimulation while people wait.</span></button>
+          </div>
+          <div class="sol"><div class="row"><span class="lab a">答案 B</span><span>第 4 段末：<span class="en">it quietly deletes the empty stretches in which thought used to happen.</span>　B 项是这句话的直译级改写。</span></div>
+          <div class="row"><span class="lab w">干扰项</span><span>A 的 "young" 文中未提，属于"加了限定词"的常见陷阱；C 的 "banned" 是极端主张，作者从未提倡；D 与作者立场相反。</span></div></div>
+        </div>
+
+        <div class="q" data-q="45" data-a="C">
+          <div class="q-stem"><div class="q-no">45</div><div class="q-text">What is the author's attitude towards the research on boredom?</div></div>
+          <div class="opts">
+            <button class="opt" data-k="A"><span class="k">A</span><span class="t">Wholly dismissive.</span></button>
+            <button class="opt" data-k="B"><span class="k">B</span><span class="t">Enthusiastically certain.</span></button>
+            <button class="opt" data-k="C"><span class="k">C</span><span class="t">Accepting, while aware of its limits.</span></button>
+            <button class="opt" data-k="D"><span class="k">D</span><span class="t">Indifferent and detached.</span></button>
+          </div>
+          <div class="sol"><div class="row"><span class="lab a">答案 C</span><span>末段是标准的"让步+立场"结构：<span class="en">Sceptics will note that the research is young, the samples small … But the direction of the evidence is consistent.</span>　先承认局限，再表明接受。</span></div>
+          <div class="row"><span class="lab l">方法</span><span>态度题看三处：转折词后、让步句后、最后一段。B 的 "enthusiastically" 太强，作者自己都承认 effects modest，所以排除。</span></div></div>
+        </div>
+
+        <div class="reason">
+          <b>为什么这么考：</b>　仔细阅读的五题配比几乎固定：<b>1 道细节、1 道词义/句意、1 道举例作用、1 道指代或推断、1 道态度</b>。这道 passage 完全按这个配比设计。你只要在考场上先看题干判断"这是哪一类"，就知道该回原文哪一句——细节题找同义替换，举例题往上一句看论点，态度题看末段转折。
+        </div>
+      </section>
+
+      <!-- ============ 07 最后十分钟 ============ -->
+      <section class="sec" id="last">
+        <div class="sec-head">
+          <div class="sec-no">PART 07</div>
+          <h2 class="sec-title">进场前十分钟，只做这三件事</h2>
+        </div>
+
+        <ol class="step">
+          <li><b>把作文骨架默写一遍。</b>不用写完整篇，只写八个句子成分的起始词：<span style="font-family:var(--en)">The remark that… / I could not agree more. / To begin with, / Equally important is / Admittedly… Yet… / A case in point is / In short, … guarantees nothing; … does. / is not a skill but an attitude.</span>　手写过一遍，考场上就不会卡在第一句。</li>
+          <li><b>把翻译词块的"动词搭配"过一遍。</b>只动词：serve / express / vary / be known for / make its way / promote / pass down。翻译扣分最多的是动词，不是名词。</li>
+          <li><b>给自己定一条规则：不回头。</b>听力不留恋，阅读不重读，翻译写完不复改（除非明显语法错）。六级 130 分钟里，做不完的人比做错的人多。</li>
+        </ol>
+
+        <div class="reason" style="background:var(--teal-soft);border-color:var(--teal);color:#134b46">
+          <b>最后说一句实在话。</b>　"裸考过六级"如果指的是"什么都不准备也能过"，那是在赌运气；但如果指的是"用三个小时，把能靠结构和技巧拿到的分全部拿稳"，这件事今天下午完全做得到。425 分不需要你英语好，只需要你<b>不在会做的题上丢分</b>。上面这些，全是"不丢分"的技术。
+        </div>
+
+        <div class="reveal-bar">
+          <button class="btn" id="revealBottom">显示全部答案与解析</button>
+          <span class="note">做完预测卷再点。</span>
+        </div>
+
+        <p class="note" style="margin-top:34px;padding-top:18px;border-top:1px solid var(--line)">
+          本卷由命题规律分析生成，非官方真题。话题方向与题型结构依据多年考试规律归纳，具体题目为原创命制，用于考前热身与策略演练。
+        </p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="fab" id="fab">
+  <button class="btn ghost" id="fabTop" style="background:#fff">回顶部</button>
+  <button class="btn" id="fabReveal">显示答案</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 考试倒计时 ---------- */
+  var EXAM_START = new Date(2026, 11, 12, 15, 0, 0);
+  var EXAM_END   = new Date(2026, 11, 12, 17, 25, 0);
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmt(ms) {
+    var t = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return h > 0 ? h + ':' + pad(m) + ':' + pad(s) : pad(m) + ':' + pad(s);
+  }
+
+  var timerEl = document.getElementById('timer');
+  var subEl = document.getElementById('timerSub');
+  var mobEl = document.getElementById('mobTimer');
+  var chipEl = document.getElementById('chipTime');
+
+  function tick() {
+    var now = new Date(), txt, label, warn = false;
+    if (now < EXAM_START) {
+      txt = fmt(EXAM_START - now); label = '距开考';
+    } else if (now < EXAM_END) {
+      txt = fmt(EXAM_END - now); label = '距交卷';
+      warn = (EXAM_END - now) < 30 * 60 * 1000;
+    } else {
+      txt = '—'; label = '考试已结束';
+    }
+    if (timerEl) timerEl.textContent = txt;
+    if (mobEl) mobEl.textContent = txt;
+    if (subEl) subEl.textContent = label;
+    if (chipEl) chipEl.textContent = label + ' ' + txt;
+    if (timerEl) timerEl.classList.toggle('warn', warn);
+    if (mobEl) mobEl.style.color = warn ? 'var(--bad)' : '';
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- 答题交互 ---------- */
+  var qs = Array.prototype.slice.call(document.querySelectorAll('[data-q]'));
+
+  qs.forEach(function (q) {
+    var opts = q.querySelectorAll('.opt');
+    var pk = q.querySelector('.pk');
+
+    opts.forEach(function (o) {
+      o.addEventListener('click', function () {
+        if (q.dataset.locked) return;
+        opts.forEach(function (x) { x.classList.remove('sel'); });
+        o.classList.add('sel');
+        q.classList.add('complete');
+        q.dataset.pick = o.dataset.k;
+      });
+    });
+
+    if (pk) {
+      pk.addEventListener('change', function () {
+        q.dataset.pick = pk.value;
+        q.classList.toggle('complete', !!pk.value);
+      });
+    }
+  });
+
+  function revealOne(q) {
+    var ans = q.dataset.a, pick = q.dataset.pick || '';
+    var opts = q.querySelectorAll('.opt');
+
+    if (opts.length) {
+      opts.forEach(function (o) {
+        var k = o.dataset.k;
+        o.classList.remove('sel');
+        if (k === ans) o.classList.add(pick === ans ? 'right' : 'miss');
+        else if (k === pick) o.classList.add('wrong');
+        o.disabled = true;
+      });
+      q.dataset.locked = '1';
+    }
+
+    var pk = q.querySelector('.pk');
+    if (pk) {
+      var res = q.querySelector('.res');
+      if (res) {
+        if (!pick) { res.textContent = '—'; res.style.color = 'var(--ink3)'; res.title = '未作答，正确答案 ' + ans; }
+        else if (pick === ans) { res.textContent = '✓'; res.style.color = 'var(--ok)'; res.title = '正确'; }
+        else { res.textContent = '✗' + ans; res.style.color = 'var(--bad)'; res.title = '你的答案 ' + pick + '，正确答案 ' + ans; }
+      }
+      pk.disabled = true;
+    }
+
+    var sol = q.querySelector('.sol');
+    if (sol) sol.classList.add('open');
+  }
+
+  function resetOne(q) {
+    var pick = q.dataset.pick || '';
+    q.querySelectorAll('.opt').forEach(function (o) {
+      o.classList.remove('right', 'wrong', 'miss');
+      o.disabled = false;
+      if (o.dataset.k === pick) o.classList.add('sel');
+    });
+    delete q.dataset.locked;
+    var pk = q.querySelector('.pk');
+    if (pk) pk.disabled = false;
+    var res = q.querySelector('.res');
+    if (res) { res.textContent = ''; res.title = ''; }
+    var sol = q.querySelector('.sol');
+    if (sol) sol.classList.remove('open');
+  }
+
+  /* ---------- 分区揭示 ---------- */
+  var GROUPS = { cloze: 'cloze-rows', match: 'match-rows' };
+  var SAMPLES = { writing: 'sample-writing', trans: 'sample-trans' };
+  var flipped = {};
+
+  function flipGroup(key) {
+    var box = document.getElementById(GROUPS[key]);
+    if (!box) return;
+    var on = !flipped[key];
+    flipped[key] = on;
+    box.querySelectorAll('[data-q]').forEach(function (q) {
+      if (on) revealOne(q); else resetOne(q);
+    });
+    document.querySelectorAll('[data-sol="' + key + '"]').forEach(function (s) {
+      s.classList.toggle('open', on);
+    });
+    document.querySelectorAll('[data-reveal="' + key + '"]').forEach(function (b) {
+      if (b.dataset.orig === undefined) b.dataset.orig = b.textContent;
+      b.textContent = on ? '隐藏解析' : b.dataset.orig;
+    });
+    return on;
+  }
+
+  function flipSample(key) {
+    var el = document.getElementById(SAMPLES[key]);
+    if (!el) return;
+    var on = !el.classList.contains('open');
+    el.classList.toggle('open', on);
+    document.querySelectorAll('[data-reveal="' + key + '"]').forEach(function (b) {
+      if (b.dataset.orig === undefined) b.dataset.orig = b.textContent;
+      b.textContent = on ? '收起' : b.dataset.orig;
+    });
+    if (on) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  var allOn = false;
+  function revealAll() {
+    allOn = !allOn;
+    qs.forEach(function (q) { if (allOn) revealOne(q); else resetOne(q); });
+    document.querySelectorAll('.sol').forEach(function (s) { s.classList.toggle('open', allOn); });
+    document.querySelectorAll('.sample').forEach(function (s) { s.classList.toggle('open', allOn); });
+    var btns = ['revealAll', 'revealBottom', 'fabReveal'];
+    btns.forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      if (b.dataset.orig === undefined) b.dataset.orig = b.textContent;
+      b.textContent = allOn ? '隐藏全部答案' : b.dataset.orig;
+    });
+    if (allOn) toast('已显示全部答案与解析');
+  }
+
+  document.querySelectorAll('[data-reveal]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.dataset.reveal;
+      if (GROUPS[key]) flipGroup(key);
+      else if (SAMPLES[key]) flipSample(key);
+    });
+  });
+
+  ['revealAll', 'revealBottom', 'fabReveal'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', revealAll);
+  });
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 移动端菜单 ---------- */
+  var sb = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+  var menuBtn = document.getElementById('menuBtn');
+  function closeMenu() { sb.classList.remove('open'); scrim.classList.remove('show'); }
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      sb.classList.toggle('open');
+      scrim.classList.toggle('show');
+    });
+  }
+  if (scrim) scrim.addEventListener('click', closeMenu);
+  document.querySelectorAll('#navlist a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.innerWidth <= 900) closeMenu();
+    });
+  });
+
+  /* ---------- 顶部按钮 ---------- */
+  var fab = document.getElementById('fab');
+  document.getElementById('fabTop').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', function () {
+    if (fab) fab.classList.toggle('show', window.scrollY > 600);
+  });
+
+  /* ---------- 目录高亮 ---------- */
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navlist a'));
+  function syncNav() {
+    var y = window.scrollY + 120, cur = secs[0];
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s; });
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+    });
+  }
+  window.addEventListener('scroll', syncNav);
+  syncNav();
+})();
+</script>
+</body>
+</html>
