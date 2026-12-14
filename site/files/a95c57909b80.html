@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a111b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23182b4a'/%3E%3Ccircle cx='43' cy='24' r='12' fill='%23ffc879'/%3E%3Cpath d='M8 42c8-8 16-8 24 0s16 8 24 0v12H8z' fill='%2316b7a3'/%3E%3C/svg%3E">
+<title>海风邮差 · 鹈鹕骑行记</title>
+<style>
+  :root{
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+    --sans:"Noto Sans SC","Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --latin:"Palatino Linotype","Book Antiqua",Georgia,serif;
+    --coral:#ff6b5e;
+    --gold:#ffd08a;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    min-height:100dvh;
+    padding:18px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    background:
+      radial-gradient(1100px 720px at 12% 8%, rgba(255,126,94,.20), transparent 62%),
+      radial-gradient(900px 680px at 88% 92%, rgba(20,165,158,.20), transparent 62%),
+      radial-gradient(700px 500px at 60% 10%, rgba(72,83,160,.18), transparent 65%),
+      #09111b;
+    color:#fff3df;
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+    mix-blend-mode:soft-light;
+  }
+
+  /* ---------- stage & poster frame ---------- */
+  .stage{
+    position:relative;
+    width:min(1640px, calc(100vw - 36px), calc((100dvh - 36px) * 1.6));
+    aspect-ratio:16 / 10;
+    container-type:size;
+    isolation:isolate;
+  }
+  .poster{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:clamp(16px, 1.7vw, 28px);
+    background:#23345b;
+    box-shadow:
+      0 0 0 1px rgba(255,241,220,.14),
+      0 2px 0 rgba(255,255,255,.06) inset,
+      0 36px 90px rgba(0,0,0,.58),
+      0 10px 28px rgba(0,0,0,.38);
+    user-select:none;
+    -webkit-user-select:none;
+
+    /* dusk palette (default) */
+    --ui:#fff2dd; --ui-soft:rgba(255,242,221,.75); --ui-line:rgba(255,242,221,.34); --ui-accent:#ffc287;
+    --ground-1:#f6d4af; --ground-2:#e7ad8e; --ground-3:#c58079; --ground-shadow:#9f5f65; --ground-mark:#fff0d8; --ground-line:#7b4f55;
+    --ink:#14263a; --paper:#f9e7cf;
+    --frame:#16b7a3; --frame-dark:#0a6a6e; --frame-light:#8ce8d7;
+    --tire:#112033; --tire-wall:#f5dcb8; --rim:#edc27a;
+    --leather:#9a5238; --leather-light:#c87654;
+    --feather:#fff9ee; --feather-2:#e2ebef; --feather-3:#b9cbd7; --feather-ink:#162a3d;
+    --scarf:#ff6259; --scarf-dark:#cf3c46;
+    --beak:#ffb344; --beak-light:#ffd783; --pouch:#ff9246; --pouch-dark:#d85c32;
+    --shadow:#4b2442; --shadow-soft:rgba(75,36,66,.26);
+    --gull:#24324c; --palm:#293c58; --palm-2:#1e3049; --palm-light:#93a5b6;
+    --plant:#163a44; --plant-2:#24505a; --bloom:#ff8170;
+    --wicker:#d9a25f; --wicker-light:#f0c887; --wicker-dark:#9c6635;
+    --lamp-op:.38; --glow-op:.16;
+    --vignette:.30; --grain:.20;
+  }
+  .poster[data-theme="dawn"]{
+    --ui:#15344e; --ui-soft:rgba(21,52,78,.78); --ui-line:rgba(21,52,78,.34); --ui-accent:#d9554c;
+    --ground-1:#fcebd4; --ground-2:#f4cdaa; --ground-3:#dba68a; --ground-shadow:#c48f7d; --ground-mark:#fff9ee; --ground-line:#9d6955;
+    --ink:#15344e; --paper:#fff1dd;
+    --shadow:#8a564e; --shadow-soft:rgba(138,86,78,.24);
+    --gull:#334a68; --palm:#58798a; --palm-2:#45697b; --palm-light:#d9e1dd;
+    --plant:#25505a; --plant-2:#3b6b70; --bloom:#ff8a74;
+    --leather:#96543d; --leather-light:#c47b5c;
+    --lamp-op:0; --glow-op:0;
+    --vignette:.18; --grain:.17;
+  }
+  .poster[data-theme="night"]{
+    --ui:#f5ecd9; --ui-soft:rgba(245,236,217,.70); --ui-line:rgba(245,236,217,.30); --ui-accent:#ffd68d;
+    --ground-1:#4c5f84; --ground-2:#2b3b63; --ground-3:#152442; --ground-shadow:#0a1730; --ground-mark:#d3def0; --ground-line:#0b1730;
+    --ink:#0a1730; --paper:#e9e1d0;
+    --feather:#f4f0e6; --feather-2:#ccd8e6; --feather-3:#93aac5; --feather-ink:#0c1a31;
+    --shadow:#030b1e; --shadow-soft:rgba(3,11,30,.42);
+    --gull:#dfe6ef; --palm:#11203f; --palm-2:#0a1731; --palm-light:#54678f;
+    --plant:#0e2634; --plant-2:#173743; --bloom:#ff8c7c;
+    --frame:#1ebfab; --frame-dark:#0a646b; --frame-light:#93e9da;
+    --tire:#0b1527; --tire-wall:#d6c6aa; --rim:#cdb078;
+    --leather:#754338; --leather-light:#a5654f;
+    --beak:#f5a03e; --pouch:#f18a45;
+    --lamp-op:1; --glow-op:1;
+    --vignette:.36; --grain:.22;
+  }
+
+  #scene{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+  }
+
+  /* ---------- theme backdrops ---------- */
+  .skyTheme{opacity:0; visibility:hidden; transition:opacity 1s ease, visibility 0s linear 1s; pointer-events:none}
+  .poster[data-theme="dusk"]  .skyTheme[data-sky="dusk"],
+  .poster[data-theme="dawn"]  .skyTheme[data-sky="dawn"],
+  .poster[data-theme="night"] .skyTheme[data-sky="night"]{opacity:1; visibility:visible; transition:opacity 1s ease, visibility 0s linear 0s}
+  .poster[data-theme="dusk"]  .skyTheme[data-sky="dawn"],
+  .poster[data-theme="dusk"]  .skyTheme[data-sky="night"],
+  .poster[data-theme="dawn"]  .skyTheme[data-sky="dusk"],
+  .poster[data-theme="dawn"]  .skyTheme[data-sky="night"],
+  .poster[data-theme="night"] .skyTheme[data-sky="dusk"],
+  .poster[data-theme="night"] .skyTheme[data-sky="dawn"]{opacity:0}
+
+  .sunParallax{transform:translate(calc(var(--px,0) * 4px), calc(var(--py,0) * 2px)); transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .cloudParallax{transform:translate(calc(var(--px,0) * -9px), calc(var(--py,0) * 3px)); transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .islandParallax{transform:translate(calc(var(--px,0) * 6px), calc(var(--py,0) * 2px)); transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .cloudDrift{animation:cloudDrift 68s ease-in-out infinite alternate}
+  @keyframes cloudDrift{from{transform:translateX(-22px)}to{transform:translateX(26px)}}
+
+  #riderParallax{transform:translate(calc(var(--px,0) * -4px), calc(var(--py,0) * -2px)); transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  #sceneryParallax{transform:translate(calc(var(--px,0) * 8px), calc(var(--py,0) * 3px)); transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  #fgParallax{transform:translate(calc(var(--px,0) * 5px), calc(var(--py,0) * 2px)); transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+
+  .starLayer{animation:starGlow 5.6s ease-in-out infinite}
+  @keyframes starGlow{0%,100%{opacity:.74}50%{opacity:1}}
+  .beamSweep{animation:beamSweep 7.5s ease-in-out infinite alternate}
+  @keyframes beamSweep{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+  .shootingStar{animation:shoot 11s ease-in infinite}
+  @keyframes shoot{
+    0%,72%{opacity:0; transform:translate(-40px,-20px)}
+    76%{opacity:.9}
+    84%{opacity:0; transform:translate(190px,78px)}
+    100%{opacity:0; transform:translate(190px,78px)}
+  }
+
+  /* ---------- shared scene colour transitions ---------- */
+  #groundBase, #groundBase *, #roadScroll *, #roadScroll use, #backTile *, #sceneryScroll use, #fgScroll use, #fgTile *,
+  #riderBob *, #riderBob, #gullLayer *, #preRider *{
+    transition:fill .9s ease, stroke .9s ease, stop-color .9s ease;
+  }
+  stop{transition:stop-color .9s ease}
+
+  .tire{fill:none; stroke:var(--tire); stroke-width:15}
+  .tire-bead{fill:none; stroke:var(--tire-wall); stroke-width:4.5; opacity:.9}
+  .tire-tread{fill:none; stroke:var(--rim); stroke-width:2; stroke-dasharray:2 17; opacity:.55}
+  .rim{fill:none; stroke:var(--rim); stroke-width:5}
+  .spokes line{stroke:#f7e8cc; stroke-width:2.1; opacity:.82}
+  .hub-outer{fill:var(--frame-dark); stroke:var(--ink); stroke-width:4}
+  .hub-inner{fill:var(--rim); stroke:var(--ink); stroke-width:2.5}
+  .reflector rect{fill:#ffd36e; stroke:var(--ink); stroke-width:2.5}
+  .frame-outline{fill:none; stroke:var(--ink); stroke-width:20; stroke-linecap:round; stroke-linejoin:round}
+  .frame-main{fill:none; stroke:var(--frame); stroke-width:13; stroke-linecap:round; stroke-linejoin:round}
+  .frame-shine{fill:none; stroke:var(--frame-light); stroke-width:3.2; stroke-linecap:round; opacity:.8}
+  .fender-outline{fill:none; stroke:var(--ink); stroke-width:15; stroke-linecap:round}
+  .fender-main{fill:none; stroke:var(--frame-dark); stroke-width:8.5; stroke-linecap:round}
+  .fender-shine{fill:none; stroke:var(--frame-light); stroke-width:2.4; stroke-linecap:round; opacity:.65}
+  .ink-line{fill:none; stroke:var(--ink); stroke-linecap:round; stroke-linejoin:round}
+  .frame-stroke{fill:none; stroke:var(--ink); stroke-linecap:round; stroke-linejoin:round}
+  .feather{fill:var(--feather)}
+  .feather-shade{fill:var(--feather-2)}
+  .feather-deep{fill:var(--feather-3)}
+  .feather-outline{fill:none; stroke:var(--feather-ink); stroke-linecap:round; stroke-linejoin:round}
+  .feather-fill-outline{stroke:var(--feather-ink); stroke-linecap:round; stroke-linejoin:round}
+  .leg-under{fill:none; stroke:var(--feather-ink); stroke-width:17; stroke-linecap:round; stroke-linejoin:round}
+  .leg-near{fill:none; stroke:#ff9c3f; stroke-width:9; stroke-linecap:round; stroke-linejoin:round}
+  .leg-far{fill:none; stroke:#c96f2f; stroke-width:8.5; stroke-linecap:round; stroke-linejoin:round}
+  .foot{stroke:var(--feather-ink); stroke-width:4; stroke-linejoin:round}
+  .foot-near{fill:#ffa445}
+  .foot-far{fill:#c96f2f}
+  .ground-base{fill:url(#groundGrad)}
+  .paper{fill:var(--paper)}
+  .ink-fill{fill:var(--ink)}
+  #bellHit{cursor:pointer; outline:none}
+  #bellHit:hover .bell-body{filter:brightness(1.08)}
+  #bellHit:focus-visible .bell-body{stroke:#ffcf6e; stroke-width:5}
+  .nightGlow{opacity:var(--glow-op)}
+  .island-fill{fill:var(--island, #3f3760)}
+  #bikeBeam{opacity:0; mix-blend-mode:screen; pointer-events:none; transition:opacity .9s ease}
+  .poster[data-theme="dusk"] #bikeBeam{opacity:.28}
+  .poster[data-theme="night"] #bikeBeam{opacity:.92}
+  .gusts{pointer-events:none}
+  .waveTracks path{fill:none; stroke-linecap:round}
+  #fxLayer{opacity:0; transition:opacity .9s ease}
+  .poster[data-theme="night"] #fxLayer{opacity:.92}
+  .svg-serif{font-family:var(--serif)}
+  .svg-sans{font-family:var(--sans)}
+  .svg-latin{font-family:var(--latin)}
+
+  /* grain / vignette */
+  .grain{
+    position:absolute; inset:0; z-index:3; pointer-events:none;
+    opacity:var(--grain);
+    mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
+    background-size:170px 170px;
+    transition:opacity .9s ease;
+  }
+  .vignette{
+    position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:
+      radial-gradient(125% 95% at 50% 44%, transparent 52%, rgba(4,9,21,var(--vignette)) 100%),
+      linear-gradient(to bottom, rgba(4,10,23,.18), transparent 19%, transparent 78%, rgba(4,10,23,.24));
+    transition:opacity .9s ease;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    position:absolute; z-index:6; pointer-events:none;
+    left:clamp(22px, 2.9cqw, 44px);
+    top:clamp(20px, 2.7cqw, 42px);
+    max-width:46%;
+  }
+  .eyebrow{
+    margin:0; display:flex; align-items:center; gap:clamp(7px,.7cqw,11px);
+    font:700 clamp(9px,.78cqw,12px)/1.2 var(--sans);
+    letter-spacing:.24em; text-transform:uppercase;
+    color:var(--ui-soft); transition:color .9s ease;
+  }
+  .eyebrow::before{content:""; width:clamp(22px,2.5cqw,38px); height:1px; background:currentColor; opacity:.85}
+  .eyebrow i{font-style:normal; opacity:.6}
+  .masthead h1{
+    margin:clamp(7px,.78cqw,12px) 0 0;
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(44px, 5.55cqw, 86px);
+    line-height:1.03;
+    letter-spacing:.02em;
+    color:var(--ui);
+    text-shadow:0 2px 0 rgba(9,20,36,.10), 0 14px 38px rgba(7,18,35,.28);
+    transition:color .9s ease, text-shadow .9s ease;
+  }
+  .masthead h1 .accent{color:var(--ui-accent); transition:color .9s ease; display:inline-block; transform:translateY(.02em) rotate(-1.5deg)}
+  .tagline{
+    margin:clamp(8px,.95cqw,15px) 0 0;
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(12px, 1.08cqw, 17px);
+    letter-spacing:.13em;
+    color:var(--ui-soft);
+    transition:color .9s ease;
+  }
+  .tagline::before{content:""; width:clamp(18px,2cqw,30px); height:1px; background:currentColor; opacity:.7}
+  .masthead .issue{
+    margin:clamp(8px,.72cqw,11px) 0 0 0;
+    padding-left:clamp(26px,2.7cqw,40px);
+    font:600 clamp(8px,.66cqw,10px)/1.4 var(--sans);
+    letter-spacing:.2em; text-transform:uppercase;
+    color:var(--ui-soft); opacity:.72;
+    transition:color .9s ease;
+  }
+
+  /* ---------- postage stamp & postmark ---------- */
+  .postal{
+    position:absolute; z-index:6; pointer-events:none;
+    top:clamp(20px,2.4cqw,36px);
+    right:clamp(20px,2.7cqw,42px);
+    display:flex; align-items:flex-start;
+    filter:drop-shadow(0 14px 28px rgba(5,13,26,.30));
+  }
+  .stamp{
+    width:clamp(84px, 9.1cqw, 138px);
+    transform:rotate(5deg); transform-origin:top right;
+    flex:none;
+  }
+  .stamp svg{display:block; width:100%; height:auto; overflow:visible}
+  .postmark{
+    width:clamp(96px, 10.4cqw, 158px);
+    margin-left:clamp(-52px, -2.8cqw, -30px);
+    margin-top:clamp(30px, 3.8cqw, 58px);
+    transform:rotate(-13deg);
+    color:#f8e8cd; opacity:.8;
+    filter:drop-shadow(0 0 1.3px rgba(7,16,30,.95)) drop-shadow(0 0 .5px rgba(7,16,30,.95));
+    flex:none;
+    transition:color .9s ease, filter .9s ease, opacity .9s ease;
+  }
+  .poster[data-theme="dawn"] .postmark{color:#14324d; opacity:.78; filter:none}
+  .postmark svg{display:block; width:100%; height:auto; overflow:visible}
+
+  .keyhint{
+    position:absolute; z-index:6; pointer-events:none;
+    top:clamp(132px, 15.2cqw, 226px);
+    right:clamp(20px,2.7cqw,42px);
+    display:flex; align-items:center; gap:clamp(5px,.5cqw,8px);
+    flex-wrap:wrap; justify-content:flex-end;
+    font:600 clamp(8px,.68cqw,10.5px)/1.5 var(--sans);
+    letter-spacing:.11em;
+    color:var(--ui-soft); opacity:.72;
+    transition:color .9s ease;
+  }
+  .keyhint span{padding:clamp(3px,.28cqw,4px) clamp(6px,.5cqw,8px); border:1px solid var(--ui-line); border-radius:99px; background:rgba(8,18,32,.10); transition:border-color .9s ease}
+  .keyhint b{font-weight:700; color:var(--ui); transition:color .9s ease}
+
+  .side-note{
+    position:absolute; z-index:6; pointer-events:none;
+    right:clamp(18px,2.4cqw,36px); top:47%;
+    writing-mode:vertical-rl;
+    font-family:var(--serif); font-weight:600;
+    font-size:clamp(11px,.94cqw,14px);
+    letter-spacing:.36em;
+    color:var(--ui-soft); opacity:.66;
+    transition:color .9s ease;
+  }
+
+  /* ---------- dock ---------- */
+  .dock{
+    position:absolute; z-index:20;
+    left:50%; bottom:clamp(11px, 1.35cqw, 21px);
+    transform:translateX(-50%);
+    display:flex; align-items:center;
+    gap:clamp(8px, .72cqw, 11px);
+    padding:clamp(7px, .58cqw, 9px) clamp(9px, .78cqw, 12px);
+    max-width:calc(100% - 20px);
+    border-radius:999px;
+    background:rgba(8, 18, 30, .72);
+    border:1px solid rgba(255,242,221,.18);
+    box-shadow:
+      0 20px 48px rgba(2,8,18,.48),
+      0 2px 6px rgba(2,8,18,.25),
+      inset 0 1px 0 rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(18px) saturate(1.25);
+    backdrop-filter:blur(18px) saturate(1.25);
+    color:#fff3df;
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .dock button{font-family:inherit}
+  .play{
+    width:clamp(38px, 3.05cqw, 47px);
+    aspect-ratio:1;
+    flex:none;
+    display:grid; place-items:center;
+    border:0; border-radius:50%;
+    background:linear-gradient(145deg,#ff9475 0%,#ff615b 58%,#ee4d54 100%);
+    color:#fff9ef;
+    cursor:pointer;
+    box-shadow:0 7px 18px rgba(255,90,86,.35), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 6px rgba(150,24,36,.22);
+    transition:transform .2s ease, filter .2s ease, box-shadow .2s ease;
+  }
+  .play:hover{transform:translateY(-1px) scale(1.04); filter:brightness(1.04); box-shadow:0 10px 24px rgba(255,90,86,.42), inset 0 1px 0 rgba(255,255,255,.4)}
+  .play:active{transform:translateY(0) scale(.97)}
+  .play svg{width:44%; height:44%; display:block; pointer-events:none}
+  .icon-play{display:none; margin-left:2px}
+  .poster[data-playing="true"] + .dock .icon-play{display:none}
+  .poster[data-playing="true"] + .dock .icon-pause{display:block}
+  .poster[data-playing="false"] + .dock .icon-play{display:block}
+  .poster[data-playing="false"] + .dock .icon-pause{display:none}
+
+  .speedBox{width:clamp(126px, 12.2cqw, 176px); display:flex; flex-direction:column; gap:clamp(2px,.26cqw,4px)}
+  .speedHead{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .speedHead label{font:600 clamp(9px,.65cqw,10px)/1 var(--sans); letter-spacing:.14em; color:rgba(255,242,222,.6); cursor:pointer}
+  .speedHead output{font:700 clamp(11px,.82cqw,12.5px)/1 var(--sans); letter-spacing:.02em; color:#ffdfa9; font-variant-numeric:tabular-nums}
+  .speedHead output small{font-weight:500; font-size:.75em; opacity:.65; margin-left:2px}
+  #speed{
+    -webkit-appearance:none; appearance:none;
+    display:block; width:100%; height:14px;
+    margin:0; padding:0; background:transparent; cursor:pointer;
+    --fill:42%;
+  }
+  #speed::-webkit-slider-runnable-track{
+    height:4px; border-radius:99px;
+    background:linear-gradient(90deg, #ffbd72 0%, #ff6b5e var(--fill,42%), rgba(255,255,255,.17) var(--fill,42%));
+  }
+  #speed::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:clamp(12px,.95cqw,14px); height:clamp(12px,.95cqw,14px);
+    margin-top:calc((clamp(12px,.95cqw,14px) - 4px) / -2);
+    border-radius:50%;
+    background:#fff5e3;
+    border:2px solid #ff7761;
+    box-shadow:0 2px 8px rgba(0,0,0,.38);
+  }
+  #speed::-moz-range-track{height:4px; border-radius:99px; background:rgba(255,255,255,.17)}
+  #speed::-moz-range-progress{height:4px; border-radius:99px; background:linear-gradient(90deg,#ffbd72,#ff6b5e)}
+  #speed::-moz-range-thumb{width:clamp(12px,.95cqw,14px); height:clamp(12px,.95cqw,14px); border-radius:50%; background:#fff5e3; border:2px solid #ff7761; box-shadow:0 2px 8px rgba(0,0,0,.38)}
+
+  .divider{width:1px; height:clamp(22px,2.15cqw,31px); flex:none; background:linear-gradient(to bottom, transparent, rgba(255,243,222,.25), transparent)}
+  .themes{display:flex; align-items:center; gap:clamp(1px,.16cqw,3px); padding:clamp(2px,.2cqw,3px); border-radius:999px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.06)}
+  .theme-btn{
+    appearance:none; border:1px solid transparent;
+    display:flex; align-items:center; gap:clamp(4px,.4cqw,6px);
+    padding:clamp(6px,.48cqw,7px) clamp(8px,.68cqw,10px);
+    border-radius:999px;
+    background:transparent; color:rgba(255,243,225,.68);
+    font:600 clamp(10.5px,.8cqw,12px)/1 var(--sans);
+    letter-spacing:.06em; cursor:pointer;
+    transition:background .22s ease, color .22s ease, border-color .22s ease;
+  }
+  .theme-btn .dot{width:clamp(7px,.54cqw,8px); height:clamp(7px,.54cqw,8px); border-radius:50%; flex:none; box-shadow:0 0 0 2px rgba(255,255,255,.08), inset 0 1px 1px rgba(255,255,255,.35)}
+  .theme-btn[data-theme-btn="dawn"] .dot{background:linear-gradient(145deg,#ffe2aa,#8bc8d8)}
+  .theme-btn[data-theme-btn="dusk"] .dot{background:linear-gradient(145deg,#ffbd7d,#c86384 55%,#2d396d)}
+  .theme-btn[data-theme-btn="night"] .dot{background:linear-gradient(145deg,#f0f3ff,#5a6ba8 60%,#1a264b)}
+  .theme-btn:hover{color:#fff7ea; background:rgba(255,255,255,.07)}
+  .theme-btn[aria-pressed="true"]{
+    color:#fff8ec;
+    background:rgba(255,243,225,.14);
+    border-color:rgba(255,243,225,.17);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .actions{display:flex; align-items:center; gap:clamp(1px,.22cqw,4px)}
+  .action{
+    appearance:none; border:0; background:transparent;
+    width:clamp(36px, 2.85cqw, 41px);
+    padding:clamp(2px,.22cqw,4px) 0;
+    display:flex; flex-direction:column; align-items:center; gap:clamp(1px,.16cqw,3px);
+    border-radius:13px; color:rgba(255,243,225,.75);
+    font:600 clamp(9px,.61cqw,9px)/1 var(--sans); letter-spacing:.1em;
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .action svg{width:clamp(17px,1.35cqw,19px); height:clamp(17px,1.35cqw,19px); display:block}
+  .action:hover{background:rgba(255,255,255,.09); color:#ffe1ad; transform:translateY(-1px)}
+  .action:active{transform:translateY(0) scale(.96)}
+
+  .toast{
+    position:absolute; left:50%; z-index:21;
+    bottom:clamp(78px, 6.55cqw, 98px);
+    transform:translate(-50%, 8px);
+    padding:clamp(7px,.62cqw,10px) clamp(13px,1.15cqw,18px);
+    max-width:calc(100% - 36px);
+    border-radius:999px;
+    background:rgba(7,17,29,.82);
+    border:1px solid rgba(255,240,216,.2);
+    box-shadow:0 12px 32px rgba(2,8,18,.4);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    color:#fff2dd;
+    font:600 clamp(9.5px,.8cqw,12px)/1.45 var(--sans);
+    letter-spacing:.08em;
+    text-align:center;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    opacity:0; pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  button:focus-visible, input:focus-visible{outline:2px solid #ffd28a; outline-offset:3px}
+  #speed:focus-visible{outline-offset:5px; border-radius:99px}
+
+  .poster.motion-off .cloudDrift,
+  .poster.motion-off .starLayer,
+  .poster.motion-off .beamSweep,
+  .poster.motion-off .shootingStar{animation-play-state:paused !important}
+
+  /* ---------- responsive ---------- */
+  @container (max-width: 1000px){
+    .side-note{display:none}
+    .keyhint{display:none}
+  }
+  @container (max-width: 860px){
+    .postmark{display:none}
+    .masthead{max-width:56%}
+    .eyebrow{letter-spacing:.16em}
+    .action span{display:none}
+    .action{width:clamp(30px,2.9cqw,38px); padding:clamp(6px,.8cqw,9px) 0}
+    .theme-btn span{display:none}
+    .theme-btn{padding:clamp(6px,.62cqw,9px)}
+  }
+  @container (max-width: 620px){
+    .tagline, .masthead .issue{display:none}
+  }
+
+  @media (orientation: portrait) and (max-width: 1024px){
+    body{
+      display:flex; align-items:flex-start; justify-content:center;
+      min-height:100dvh; padding:12px 8px 152px;
+      overflow-y:auto;
+    }
+    .stage{
+      width:calc(100vw - 16px);
+      aspect-ratio:795 / 900;
+      max-height:none;
+      margin-top:auto; margin-bottom:auto;
+    }
+    .poster{border-radius:22px}
+    .masthead{left:18px; top:18px; max-width:72%}
+    .masthead h1{font-size:clamp(38px, 11vw, 68px); margin-top:6px}
+    .eyebrow{font-size:clamp(9px, 1.3vw, 11px); letter-spacing:.14em; gap:7px}
+    .eyebrow::before{width:20px}
+    .tagline{font-size:11px; margin-top:6px; letter-spacing:.08em}
+    .masthead .issue{display:none}
+    .postal{top:15px; right:14px}
+    .stamp{width:clamp(62px, 10vw, 94px)}
+    .postmark,.keyhint,.side-note{display:none}
+    .dock{
+      position:fixed; left:50%; right:auto; bottom:10px;
+      width:calc(100vw - 20px);
+      max-width:480px;
+      transform:translateX(-50%);
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr) auto;
+      grid-template-areas:"play speed actions" "themes themes themes";
+      gap:9px 10px;
+      padding:11px 12px 10px;
+      border-radius:22px;
+      white-space:normal;
+    }
+    .play{grid-area:play; width:clamp(40px, 5.2vw, 48px)}
+    .speedBox{grid-area:speed; width:auto; min-width:0}
+    .actions{grid-area:actions}
+    .themes{grid-area:themes; justify-self:center}
+    .dock > .divider{display:none}
+    .action span{display:block}
+    .action{width:clamp(40px, 5vw, 46px); font-size:clamp(9px, 1.5vw, 10px)}
+    .action svg{width:clamp(17px, 2.4vw, 20px); height:clamp(17px, 2.4vw, 20px)}
+    .theme-btn span{display:inline}
+    .theme-btn{padding:clamp(8px, 1.1vw, 9px) clamp(12px, 1.9vw, 16px); font-size:clamp(12px, 1.9vw, 13px)}
+    .theme-btn .dot{width:8px; height:8px}
+    .speedHead label{font-size:clamp(9px, 1.5vw, 10px); letter-spacing:.12em}
+    .speedHead output{font-size:clamp(12px, 1.9vw, 13px)}
+    #speed::-webkit-slider-thumb{width:15px; height:15px; margin-top:-5.5px}
+    #speed::-moz-range-thumb{width:15px; height:15px}
+    .toast{
+      position:fixed; left:50%; bottom:154px;
+      font-size:11px; padding:8px 15px;
+      max-width:calc(100vw - 30px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sunParallax,.cloudParallax,.islandParallax,#riderParallax,#sceneryParallax,#fgParallax{transition:none}
+  }
+  @media (orientation: landscape) and (max-height: 520px){
+    body{padding:8px}
+    .play{width:32px}
+    .dock{bottom:6px; gap:5px; padding:4px 8px; max-width:calc(100% - 12px)}
+    .speedBox{width:100px}
+    .speedHead label{font-size:8px}
+    .speedHead output{font-size:9.5px}
+    .theme-btn{font-size:9px; padding:4px 6px}
+    .theme-btn .dot{width:7px; height:7px}
+    .action{width:30px; font-size:7.5px; padding:2px 0}
+    .action svg{width:14px; height:14px}
+    .divider{height:20px}
+    .masthead{top:14px; left:20px}
+    .masthead h1{font-size:38px}
+    .tagline{font-size:11px}
+    .eyebrow{font-size:8.5px}
+    .masthead .issue{display:none}
+    .keyhint{display:none}
+    .toast{bottom:52px; font-size:10px; padding:6px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <main class="poster" id="poster" data-theme="dusk" data-playing="true" aria-label="海风邮差：一只鹈鹕骑着自行车沿着海边出发">
+    <svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+      <title id="sceneTitle">海风邮差</title>
+      <desc id="sceneDesc">一只围着珊瑚色围巾的白鹈鹕，骑着青绿色复古自行车，车篮里装着信和一条鱼，沿着海边邮路穿过日落。画面可以骑行、变速、切换晨光薄暮月夜，还能打铃和寄信。</desc>
+      <defs>
+        <!-- sky gradients -->
+        <linearGradient id="skyDusk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560">
+          <stop offset="0" stop-color="#0a1736"/>
+          <stop offset=".22" stop-color="#252b58"/>
+          <stop offset=".42" stop-color="#6d3f6c"/>
+          <stop offset=".58" stop-color="#bb5570"/>
+          <stop offset=".72" stop-color="#f1846b"/>
+          <stop offset=".86" stop-color="#ffb474"/>
+          <stop offset="1" stop-color="#ffdca2"/>
+        </linearGradient>
+        <linearGradient id="skyDawn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560">
+          <stop offset="0" stop-color="#7fb4c9"/>
+          <stop offset=".28" stop-color="#a7cfd5"/>
+          <stop offset=".52" stop-color="#d4e3da"/>
+          <stop offset=".72" stop-color="#ffe7c6"/>
+          <stop offset=".88" stop-color="#ffd4b2"/>
+          <stop offset="1" stop-color="#ffc8a3"/>
+        </linearGradient>
+        <linearGradient id="skyNight" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560">
+          <stop offset="0" stop-color="#030818"/>
+          <stop offset=".30" stop-color="#091531"/>
+          <stop offset=".55" stop-color="#14244d"/>
+          <stop offset=".78" stop-color="#273565"/>
+          <stop offset="1" stop-color="#4b4675"/>
+        </linearGradient>
+        <radialGradient id="sunDusk" cx="38%" cy="32%" r="78%">
+          <stop offset="0" stop-color="#fff8dc"/>
+          <stop offset=".35" stop-color="#ffe2a0"/>
+          <stop offset=".7" stop-color="#ffb56f"/>
+          <stop offset="1" stop-color="#ff8a63"/>
+        </radialGradient>
+        <radialGradient id="sunDawn" cx="38%" cy="32%" r="78%">
+          <stop offset="0" stop-color="#fffdf0"/>
+          <stop offset=".4" stop-color="#fff2c6"/>
+          <stop offset=".75" stop-color="#ffd697"/>
+          <stop offset="1" stop-color="#ffb87e"/>
+        </radialGradient>
+        <radialGradient id="moonNight" cx="36%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#fffdf3"/>
+          <stop offset=".58" stop-color="#f6eed7"/>
+          <stop offset="1" stop-color="#d9d0b7"/>
+        </radialGradient>
+        <radialGradient id="haloDusk" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffc47a" stop-opacity=".56"/>
+          <stop offset=".45" stop-color="#ff9b68" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#ff8a63" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="haloDawn" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff0c4" stop-opacity=".72"/>
+          <stop offset=".48" stop-color="#ffe2ab" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#ffdca0" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="haloNight" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#d7e2ff" stop-opacity=".34"/>
+          <stop offset=".45" stop-color="#aebefa" stop-opacity=".13"/>
+          <stop offset="1" stop-color="#9eb2ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cloudDusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd8aa"/>
+          <stop offset=".55" stop-color="#f59b85"/>
+          <stop offset="1" stop-color="#ba6982"/>
+        </linearGradient>
+        <linearGradient id="cloudDawn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffdf5"/>
+          <stop offset=".6" stop-color="#ffe4c8"/>
+          <stop offset="1" stop-color="#f6b89e"/>
+        </linearGradient>
+        <linearGradient id="cloudNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4f5f92"/>
+          <stop offset=".55" stop-color="#2c3c6d"/>
+          <stop offset="1" stop-color="#1b2a52"/>
+        </linearGradient>
+        <!-- sea gradients -->
+        <linearGradient id="seaDusk" gradientUnits="userSpaceOnUse" x1="0" y1="546" x2="0" y2="740">
+          <stop offset="0" stop-color="#ffc083"/>
+          <stop offset=".08" stop-color="#e88c73"/>
+          <stop offset=".22" stop-color="#9a607f"/>
+          <stop offset=".45" stop-color="#3d5580"/>
+          <stop offset=".75" stop-color="#1d3a60"/>
+          <stop offset="1" stop-color="#0c223f"/>
+        </linearGradient>
+        <linearGradient id="seaDawn" gradientUnits="userSpaceOnUse" x1="0" y1="546" x2="0" y2="740">
+          <stop offset="0" stop-color="#ffe7c3"/>
+          <stop offset=".08" stop-color="#f9cfa9"/>
+          <stop offset=".22" stop-color="#b9d6d2"/>
+          <stop offset=".5" stop-color="#6eabb7"/>
+          <stop offset=".78" stop-color="#3a7c98"/>
+          <stop offset="1" stop-color="#215a78"/>
+        </linearGradient>
+        <linearGradient id="seaNight" gradientUnits="userSpaceOnUse" x1="0" y1="546" x2="0" y2="740">
+          <stop offset="0" stop-color="#66628e"/>
+          <stop offset=".12" stop-color="#364473"/>
+          <stop offset=".35" stop-color="#17284f"/>
+          <stop offset=".7" stop-color="#0a1834"/>
+          <stop offset="1" stop-color="#040e22"/>
+        </linearGradient>
+        <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-450" y2="-50">
+          <stop offset="0" stop-color="#fff1c0" stop-opacity=".62"/>
+          <stop offset=".5" stop-color="#ffe6a8" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="shootGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="haloWarm" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffe9ad" stop-opacity=".9"/>
+          <stop offset=".42" stop-color="#ffc16d" stop-opacity=".26"/>
+          <stop offset="1" stop-color="#ffb25c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="lampFace" cx="42%" cy="38%" r="68%">
+          <stop offset="0" stop-color="#fffbe2"/>
+          <stop offset=".5" stop-color="#ffd369"/>
+          <stop offset="1" stop-color="#ff9945"/>
+        </radialGradient>
+        <linearGradient id="beamWarm" gradientUnits="userSpaceOnUse" x1="955" y1="500" x2="1390" y2="705">
+          <stop offset="0" stop-color="#ffe4a4" stop-opacity=".62"/>
+          <stop offset=".55" stop-color="#ffd88e" stop-opacity=".23"/>
+          <stop offset="1" stop-color="#ffd88e" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="glowWarm" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffe5a4" stop-opacity=".8"/>
+          <stop offset=".4" stop-color="#ffc56d" stop-opacity=".25"/>
+          <stop offset="1" stop-color="#ffb25c" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- shared material gradients -->
+        <linearGradient id="groundGrad" gradientUnits="userSpaceOnUse" x1="0" y1="686" x2="0" y2="900">
+          <stop offset="0" style="stop-color:var(--ground-1)"/>
+          <stop offset=".44" style="stop-color:var(--ground-2)"/>
+          <stop offset="1" style="stop-color:var(--ground-3)"/>
+        </linearGradient>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style="stop-color:var(--feather)"/>
+          <stop offset=".6" style="stop-color:var(--feather)"/>
+          <stop offset="1" style="stop-color:var(--feather-2)"/>
+        </linearGradient>
+        <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffd36a"/>
+          <stop offset=".55" style="stop-color:var(--beak)"/>
+          <stop offset="1" stop-color="#ff8a45"/>
+        </linearGradient>
+        <linearGradient id="pouchGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd17c"/>
+          <stop offset=".38" style="stop-color:var(--pouch)"/>
+          <stop offset="1" style="stop-color:var(--pouch-dark)"/>
+        </linearGradient>
+        <linearGradient id="wickerGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style="stop-color:var(--wicker-light)"/>
+          <stop offset=".55" style="stop-color:var(--wicker)"/>
+          <stop offset="1" style="stop-color:var(--wicker-dark)"/>
+        </linearGradient>
+        <linearGradient id="fishGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e6f8fc"/>
+          <stop offset=".48" stop-color="#93d5ea"/>
+          <stop offset="1" stop-color="#4b96b8"/>
+        </linearGradient>
+        <radialGradient id="bellGrad" cx="36%" cy="30%" r="78%">
+          <stop offset="0" stop-color="#fff5b9"/>
+          <stop offset=".45" stop-color="#ffd368"/>
+          <stop offset="1" stop-color="#dd9c35"/>
+        </radialGradient>
+        <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff5e4"/>
+          <stop offset="1" stop-color="#e8cfae"/>
+        </linearGradient>
+
+        <filter id="blurShadow" x="-40%" y="-120%" width="180%" height="340%">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+        <filter id="beamBlur" x="-20%" y="-70%" width="140%" height="240%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+        <filter id="blurSoft" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5"/>
+        </filter>
+
+        <!-- clip paths -->
+        <clipPath id="bodyClip">
+          <path d="M 604 486 C 596 420 646 360 722 356 C 788 352 838 396 836 462 C 834 520 790 554 734 556 C 680 558 614 542 604 486 Z"/>
+        </clipPath>
+        <clipPath id="headClip">
+          <path d="M 836 278 C 838 245 864 226 896 232 C 924 238 940 262 934 290 C 928 317 902 336 872 332 C 846 328 832 304 836 278 Z"/>
+        </clipPath>
+        <clipPath id="billClip">
+          <path d="M 912 281 C 984 274 1072 283 1136 300 C 1152 305 1158 318 1148 324 C 1134 328 1124 319 1110 316 C 1054 309 988 311 924 321 C 914 310 910 296 912 281 Z"/>
+        </clipPath>
+        <clipPath id="basketClip">
+          <path d="M 960 438 L 1092 448 L 1078 553 C 1076 562 1068 567 1060 567 L 994 567 C 986 567 979 562 977 554 Z"/>
+        </clipPath>
+
+        <pattern id="seaSeigaiha" width="80" height="40" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#ffe9cd" stroke-width="1.25">
+            <path d="M -40 40 A40 40 0 0 1 40 40 M -30 40 A30 30 0 0 1 30 40 M -20 40 A20 20 0 0 1 20 40 M -10 40 A10 10 0 0 1 10 40 M 40 40 A40 40 0 0 1 120 40 M 50 40 A30 30 0 0 1 110 40 M 60 40 A20 20 0 0 1 100 40 M 70 40 A10 10 0 0 1 90 40"/>
+            <path d="M 0 20 A40 40 0 0 1 80 20 M 10 20 A30 30 0 0 1 70 20 M 20 20 A20 20 0 0 1 60 20 M 30 20 A10 10 0 0 1 50 20"/>
+          </g>
+        </pattern>
+
+        <!-- reusable wheel spoke set (centred on 0,0) -->
+        <g id="spokeSet">
+          <g class="spokes">
+            <line x1="14" y1="0" x2="71" y2="0"/><line x1="12.9" y1="5.4" x2="65.6" y2="27.2"/>
+            <line x1="9.9" y1="9.9" x2="50.2" y2="50.2"/><line x1="5.4" y1="12.9" x2="27.2" y2="65.6"/>
+            <line x1="0" y1="14" x2="0" y2="71"/><line x1="-5.4" y1="12.9" x2="-27.2" y2="65.6"/>
+            <line x1="-9.9" y1="9.9" x2="-50.2" y2="50.2"/><line x1="-12.9" y1="5.4" x2="-65.6" y2="27.2"/>
+            <line x1="-14" y1="0" x2="-71" y2="0"/><line x1="-12.9" y1="-5.4" x2="-65.6" y2="-27.2"/>
+            <line x1="-9.9" y1="-9.9" x2="-50.2" y2="-50.2"/><line x1="-5.4" y1="-12.9" x2="-27.2" y2="-65.6"/>
+            <line x1="0" y1="-14" x2="0" y2="-71"/><line x1="5.4" y1="-12.9" x2="27.2" y2="-65.6"/>
+            <line x1="9.9" y1="-9.9" x2="50.2" y2="-50.2"/><line x1="12.9" y1="-5.4" x2="65.6" y2="-27.2"/>
+          </g>
+          <circle class="hub-outer" r="13"/>
+          <circle class="hub-inner" r="6"/>
+          <g class="reflector">
+            <rect x="40" y="-7" width="24" height="14" rx="5" transform="rotate(-34 52 0)"/>
+          </g>
+        </g>
+
+        <!-- palm tree silhouette -->
+        <g id="palm">
+          <path d="M -13 2 C -7 -68 -23 -142 -11 -214 L 5 -214 C -7 -142 7 -72 3 2 Z" fill="var(--palm-2)"/>
+          <path d="M -4 -20 C -2 -72 -15 -138 -8 -205" fill="none" stroke="var(--palm-light)" stroke-width="2.2" opacity=".24" stroke-linecap="round"/>
+          <path d="M 0 -218 C -36 -252 -84 -264 -122 -250 C -88 -232 -44 -218 -2 -212 Z" fill="var(--palm)"/>
+          <path d="M 0 -218 C -26 -260 -20 -300 10 -322 C 22 -286 18 -248 4 -214 Z" fill="var(--palm-2)"/>
+          <path d="M 2 -218 C 40 -252 90 -260 124 -244 C 88 -230 44 -216 4 -212 Z" fill="var(--palm)"/>
+          <path d="M 4 -212 C 42 -220 86 -206 114 -178 C 76 -190 38 -198 2 -206 Z" fill="var(--palm-2)"/>
+          <path d="M -2 -212 C -38 -220 -76 -206 -106 -176 C -68 -188 -34 -198 -2 -204 Z" fill="var(--palm-2)"/>
+          <path d="M 2 -220 C 28 -262 66 -280 98 -274 C 66 -258 38 -240 8 -214 Z" fill="var(--palm)"/>
+          <g fill="none" stroke="var(--palm-light)" stroke-width="2" opacity=".28" stroke-linecap="round">
+            <path d="M -4 -218 C -40 -238 -78 -246 -108 -244"/>
+            <path d="M 4 -218 C 40 -238 80 -246 108 -240"/>
+            <path d="M -2 -222 C -14 -260 -4 -290 10 -310"/>
+            <path d="M 8 -218 C 40 -242 72 -258 92 -266"/>
+            <path d="M 2 -210 C 40 -204 74 -194 102 -182"/>
+            <path d="M -2 -210 C -34 -204 -70 -192 -98 -180"/>
+          </g>
+          <circle cx="-6" cy="-206" r="7" fill="var(--palm-2)"/>
+          <circle cx="9" cy="-205" r="6" fill="var(--palm)"/>
+        </g>
+
+        <!-- scrolling seaside props -->
+        <g id="backTile">
+          <ellipse cx="112" cy="723" rx="46" ry="7" fill="var(--shadow-soft)"/>
+          <use href="#palm" transform="translate(112 717) scale(.96)"/>
+          <ellipse cx="1328" cy="723" rx="38" ry="6" fill="var(--shadow-soft)"/>
+          <use href="#palm" transform="translate(1328 718) scale(.82)"/>
+
+          <g transform="translate(432 720)">
+            <ellipse cx="0" cy="4" rx="35" ry="6" fill="var(--shadow-soft)"/>
+            <rect x="-5" y="-238" width="10" height="238" rx="4" fill="var(--ink)" opacity=".94"/>
+            <circle cx="0" cy="-244" r="7" fill="var(--ink)"/>
+            <g transform="translate(0 -226) rotate(-2.4)">
+              <rect x="-64" y="-20" width="136" height="40" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+              <text class="svg-serif" x="-50" y="7" font-size="20" font-weight="700" letter-spacing="2" fill="var(--ink)">海风路</text>
+              <path d="M 48 0 H 64 M 58 -6 L 64 0 L 58 6" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(0 -178) rotate(2.2)">
+              <rect x="-68" y="-18" width="126" height="36" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M -52 0 H -36 M -42 -6 L -48 0 L -42 6" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text class="svg-serif" x="-28" y="7" font-size="19" font-weight="700" letter-spacing="2" fill="var(--ink)">灯塔</text>
+            </g>
+            <path d="M 2 -160 C 20 -140 26 -100 22 -60" stroke="var(--ink)" stroke-width="2" opacity=".16" fill="none"/>
+          </g>
+
+          <g transform="translate(1072 720)">
+            <ellipse cx="0" cy="4" rx="46" ry="7" fill="var(--shadow-soft)"/>
+            <rect x="-5" y="-132" width="10" height="132" rx="4" fill="var(--ink)" opacity=".94"/>
+            <g transform="translate(0 -194)">
+              <path d="M -43 44 L -43 -2 C -43 -31 -23 -49 0 -49 C 23 -49 43 -31 43 -2 L 43 44 C 43 53 36 58 27 58 L -27 58 C -36 58 -43 53 -43 44 Z" fill="#ff6b5e" stroke="var(--ink)" stroke-width="5"/>
+              <path d="M -36 -8 C -36 -27 -20 -41 0 -41 C 20 -41 36 -27 36 -8" fill="none" stroke="#ffb08f" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+              <text class="svg-serif" x="0" y="-11" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2" fill="var(--ink)">海风邮局</text>
+              <rect x="-26" y="3" width="52" height="8" rx="4" fill="#15243a"/>
+              <g transform="rotate(-4 0 40)">
+                <rect x="-19" y="25" width="38" height="26" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.6"/>
+                <path d="M -18 27 L 0 40 L 18 27" fill="none" stroke="var(--ink)" stroke-width="2.2" opacity=".65"/>
+              </g>
+              <path d="M 43 0 H 58 V -28 H 47" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 58 -28 H 47 V -15 H 58 Z" fill="var(--bloom)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- promenade tile -->
+        <g id="roadTile">
+          <path d="M 36 710 C 30 780 22 840 12 900" fill="none" stroke="var(--ground-line)" stroke-width="2.4" opacity=".14"/>
+          <path d="M 264 704 C 272 790 280 850 292 900" fill="none" stroke="var(--ground-line)" stroke-width="2.4" opacity=".14"/>
+          <path d="M 118 744 C 198 737 282 737 362 744" fill="none" stroke="var(--ground-mark)" stroke-width="2.2" opacity=".24"/>
+          <path d="M 60 812 C 128 806 180 807 238 812" fill="none" stroke="var(--ground-mark)" stroke-width="2" opacity=".18"/>
+          <g transform="translate(152 866)">
+            <path d="M -12 6 C -16 -6 -8 -14 0 -14 C 8 -14 16 -6 12 6 C 6 10 -6 10 -12 6 Z" fill="var(--ground-mark)" opacity=".78" stroke="var(--ground-line)" stroke-width="2"/>
+            <path d="M 0 -12 L -5 4 M 0 -12 L 0 7 M 0 -12 L 5 4" stroke="var(--ground-line)" stroke-width="1.6" fill="none" opacity=".55"/>
+          </g>
+          <g transform="translate(320 846) rotate(12)">
+            <path d="M 0 -12 L 3.4 -3.6 L 12 -3 L 5.5 2.2 L 7.6 10.6 L 0 5.8 L -7.6 10.6 L -5.5 2.2 L -12 -3 L -3.4 -3.6 Z" fill="var(--bloom)" opacity=".68" stroke="var(--ground-line)" stroke-width="1.6"/>
+          </g>
+          <circle cx="226" cy="870" r="3.2" fill="var(--ground-line)" opacity=".22"/>
+          <circle cx="248" cy="884" r="2" fill="var(--ground-line)" opacity=".2"/>
+          <circle cx="72" cy="876" r="2.4" fill="var(--ground-mark)" opacity=".5"/>
+        </g>
+
+        <!-- foreground plants tile -->
+        <g id="fgTile">
+          <g>
+            <path d="M 66 906 C 58 886 42 868 24 856 C 42 862 58 876 70 894 C 66 874 68 856 78 840 C 80 860 80 882 78 904 Z" fill="var(--plant)"/>
+            <path d="M 86 906 C 92 882 106 860 126 846 C 114 866 104 886 100 904 Z" fill="var(--plant-2)"/>
+            <path d="M 56 906 C 48 892 38 882 22 876 C 40 880 54 888 66 900 Z" fill="var(--plant-2)"/>
+            <path d="M 112 904 C 110 888 110 872 118 856" fill="none" stroke="var(--plant-2)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 136 904 C 132 892 128 876 132 862" fill="none" stroke="var(--plant-2)" stroke-width="3" stroke-linecap="round"/>
+            <g transform="translate(118 842)">
+              <g fill="var(--bloom)" stroke="var(--ink)" stroke-width="1.8">
+                <circle cx="0" cy="-9" r="5.6"/><circle cx="8.6" cy="-2.8" r="5.6"/><circle cx="5.3" cy="7.3" r="5.6"/><circle cx="-5.3" cy="7.3" r="5.6"/><circle cx="-8.6" cy="-2.8" r="5.6"/>
+              </g>
+              <circle r="4" fill="#ffd27d" stroke="var(--ink)" stroke-width="2"/>
+            </g>
+            <g transform="translate(132 864) scale(.78)">
+              <g fill="#ffd27d" stroke="var(--ink)" stroke-width="2">
+                <circle cx="0" cy="-9" r="5.6"/><circle cx="8.6" cy="-2.8" r="5.6"/><circle cx="5.3" cy="7.3" r="5.6"/><circle cx="-5.3" cy="7.3" r="5.6"/><circle cx="-8.6" cy="-2.8" r="5.6"/>
+              </g>
+              <circle r="4" fill="var(--bloom)" stroke="var(--ink)" stroke-width="2.2"/>
+            </g>
+          </g>
+          <g>
+            <path d="M 326 906 C 322 888 310 872 292 860 C 310 866 326 880 334 896 C 332 878 336 862 346 848 C 348 868 346 886 342 906 Z" fill="var(--plant)"/>
+            <path d="M 350 906 C 356 886 370 868 390 858 C 376 876 366 892 362 906 Z" fill="var(--plant-2)"/>
+            <path d="M 302 906 C 296 894 286 886 272 882 C 288 884 302 892 312 902 Z" fill="var(--plant-2)"/>
+            <path d="M 378 902 C 376 890 378 876 386 864" fill="none" stroke="var(--plant-2)" stroke-width="2.6" stroke-linecap="round"/>
+            <g transform="translate(386 850) scale(.86)">
+              <g fill="var(--bloom)" stroke="var(--ink)" stroke-width="2">
+                <circle cx="0" cy="-9" r="5.6"/><circle cx="8.6" cy="-2.8" r="5.6"/><circle cx="5.3" cy="7.3" r="5.6"/><circle cx="-5.3" cy="7.3" r="5.6"/><circle cx="-8.6" cy="-2.8" r="5.6"/>
+              </g>
+              <circle r="4" fill="#ffd27d" stroke="var(--ink)" stroke-width="2.2"/>
+            </g>
+            <circle cx="440" cy="884" r="7" fill="var(--plant-2)" opacity=".8"/>
+            <circle cx="458" cy="890" r="4.5" fill="var(--plant)" opacity=".7"/>
+          </g>
+        </g>
+      </defs>
+
+      <!-- ================= SKY THEMES ================= -->
+      <g id="parallaxSky">
+
+        <!-- ---------- DUSK ---------- -->
+        <g class="skyTheme" data-sky="dusk">
+          <rect width="1440" height="900" fill="url(#skyDusk)"/>
+          <g class="sunParallax">
+            <circle cx="1058" cy="266" r="292" fill="url(#haloDusk)"/>
+            <circle cx="1058" cy="266" r="194" fill="none" stroke="#ffe6b8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 12"/>
+            <circle cx="1058" cy="266" r="156" fill="url(#sunDusk)"/>
+            <path d="M 919 298 Q 1058 281 1197 298" fill="none" stroke="#ffb377" stroke-width="7" opacity=".27" stroke-linecap="round"/>
+            <path d="M 934 331 Q 1058 315 1182 331" fill="none" stroke="#ff9a67" stroke-width="6" opacity=".32" stroke-linecap="round"/>
+            <circle cx="1058" cy="266" r="156" fill="none" stroke="#ffe7ba" stroke-opacity=".35" stroke-width="2"/>
+          </g>
+          <g class="cloudParallax"><g class="cloudDrift">
+            <path d="M 600 182 C 634 154 686 152 716 170 C 738 144 790 142 816 165 C 848 157 884 172 892 192 L 600 192 Z" fill="url(#cloudDusk)" opacity=".72"/>
+            <path d="M 438 98 C 462 82 492 82 510 94 C 530 72 570 72 588 88 C 614 82 638 94 646 106 L 438 106 Z" fill="url(#cloudDusk)" opacity=".46"/>
+            <path d="M 1122 136 C 1148 118 1184 118 1204 132 C 1226 112 1268 112 1288 130 C 1314 124 1338 136 1346 150 L 1122 150 Z" fill="url(#cloudDusk)" opacity=".5"/>
+            <path d="M 36 356 C 92 340 158 340 206 352 C 238 336 292 338 322 352 C 370 346 412 356 424 368 L 36 368 Z" fill="url(#cloudDusk)" opacity=".36"/>
+            <path d="M 780 236 C 796 226 816 226 828 234 C 842 222 866 222 878 232 C 896 228 912 236 918 244 L 780 244 Z" fill="url(#cloudDusk)" opacity=".25"/>
+          </g></g>
+          <g class="islandParallax">
+            <path d="M 0 552 L 0 492 C 42 476 84 480 120 498 C 158 480 202 486 232 512 C 270 504 306 520 334 540 L 372 552 Z" fill="#473a68"/>
+            <path d="M 392 552 C 424 538 466 536 504 552 Z" fill="#473a68" opacity=".65"/>
+            <path d="M 1000 552 C 1048 536 1090 514 1136 514 C 1182 514 1228 496 1280 486 C 1334 476 1392 466 1440 460 L 1440 552 Z" fill="#3d3660"/>
+            <g transform="translate(1272 492)">
+              <circle cx="0" cy="-90" r="38" fill="url(#haloWarm)" opacity=".55"/>
+              <path d="M -13 -70 L 13 -70 L 20 2 L -20 2 Z" fill="#ffe8cb" stroke="#2c2549" stroke-width="3"/>
+              <path d="M -14 -52 L 14 -52 L 16 -34 L -16 -34 Z" fill="#e96460"/>
+              <path d="M -18 -16 L 18 -16 L 19 -2 L -19 -2 Z" fill="#e96460"/>
+              <rect x="-19" y="-82" width="38" height="11" rx="2" fill="#2c2549"/>
+              <rect x="-10" y="-100" width="20" height="19" fill="#ffe5a3" stroke="#2c2549" stroke-width="3"/>
+              <path d="M -14 -100 L 0 -114 L 14 -100 Z" fill="#2c2549"/>
+              <line x1="0" y1="-114" x2="0" y2="-124" stroke="#2c2549" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g fill="#3c315d" stroke="#282044" stroke-width="2">
+              <path d="M 1146 518 L 1146 500 L 1170 487 L 1194 500 L 1194 518 Z"/>
+              <rect x="1157" y="502" width="7" height="9" fill="#ffdd96" stroke="none"/>
+              <path d="M 1200 518 L 1200 503 L 1218 492 L 1236 503 L 1236 518 Z"/>
+              <rect x="1211" y="505" width="6" height="8" fill="#ffdd96" stroke="none"/>
+            </g>
+          </g>
+          <g>
+            <rect x="0" y="546" width="1440" height="260" fill="url(#seaDusk)"/>
+            <rect x="0" y="552" width="1440" height="176" fill="url(#seaSeigaiha)" opacity=".18"/>
+            <path d="M 0 548 H 1440" stroke="#ffd7a2" stroke-width="2.4" opacity=".55"/>
+            <g class="waveTracks" data-sky="dusk"></g>
+            <g class="reflection" fill="#ffd692">
+              <ellipse class="glint" data-base=".55" data-ph="0" cx="1058" cy="560" rx="96" ry="4" opacity=".55"/>
+              <ellipse class="glint" data-base=".42" data-ph="1.2" cx="1046" cy="575" rx="70" ry="3.2" opacity=".42"/>
+              <ellipse class="glint" data-base=".46" data-ph="2.3" cx="1082" cy="592" rx="104" ry="4" opacity=".45"/>
+              <ellipse class="glint" data-base=".34" data-ph=".8" cx="1042" cy="612" rx="56" ry="3" opacity=".34"/>
+              <ellipse class="glint" data-base=".34" data-ph="3.1" cx="1068" cy="634" rx="88" ry="3.4" opacity=".34"/>
+              <ellipse class="glint" data-base=".28" data-ph="1.8" cx="1056" cy="660" rx="48" ry="2.8" opacity=".28"/>
+              <ellipse class="glint" data-base=".22" data-ph="2.7" cx="1096" cy="684" rx="66" ry="3" opacity=".22"/>
+            </g>
+            <g>
+              <ellipse cx="196" cy="566" rx="58" ry="5" fill="#ffd79b" opacity=".2"/>
+              <path d="M 146 550 C 166 544 220 544 246 550 L 236 560 L 158 560 Z" fill="#1f2c4d"/>
+              <path d="M 196 478 L 196 546" stroke="#1f2c4d" stroke-width="3.4"/>
+              <path d="M 200 484 C 224 501 238 525 236 542 L 201 544 Z" fill="#ffe8ce"/>
+              <path d="M 192 488 C 180 507 170 527 164 542 L 192 543 Z" fill="#ffc38d"/>
+              <path d="M 196 480 L 166 545" stroke="#1f2c4d" stroke-width="2" opacity=".55"/>
+              <path d="M 160 564 h 30 M 204 568 h 24" stroke="#ffd79b" stroke-width="2.5" opacity=".3" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ---------- DAWN ---------- -->
+        <g class="skyTheme" data-sky="dawn">
+          <rect width="1440" height="900" fill="url(#skyDawn)"/>
+          <g class="sunParallax">
+            <circle cx="1080" cy="336" r="250" fill="url(#haloDawn)"/>
+            <circle cx="1080" cy="336" r="152" fill="none" stroke="#fff7e2" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 12"/>
+            <circle cx="1080" cy="336" r="116" fill="url(#sunDawn)"/>
+            <circle cx="1080" cy="336" r="116" fill="none" stroke="#fff6dd" stroke-opacity=".55" stroke-width="2"/>
+          </g>
+          <g class="cloudParallax"><g class="cloudDrift">
+            <path d="M 600 182 C 634 154 686 152 716 170 C 738 144 790 142 816 165 C 848 157 884 172 892 192 L 600 192 Z" fill="url(#cloudDawn)" opacity=".85"/>
+            <path d="M 438 98 C 462 82 492 82 510 94 C 530 72 570 72 588 88 C 614 82 638 94 646 106 L 438 106 Z" fill="url(#cloudDawn)" opacity=".55"/>
+            <path d="M 1122 136 C 1148 118 1184 118 1204 132 C 1226 112 1268 112 1288 130 C 1314 124 1338 136 1346 150 L 1122 150 Z" fill="url(#cloudDawn)" opacity=".72"/>
+            <path d="M 36 356 C 92 340 158 340 206 352 C 238 336 292 338 322 352 C 370 346 412 356 424 368 L 36 368 Z" fill="url(#cloudDawn)" opacity=".48"/>
+            <path d="M 780 236 C 796 226 816 226 828 234 C 842 222 866 222 878 232 C 896 228 912 236 918 244 L 780 244 Z" fill="url(#cloudDawn)" opacity=".32"/>
+          </g></g>
+          <g class="islandParallax">
+            <path d="M 0 552 L 0 492 C 42 476 84 480 120 498 C 158 480 202 486 232 512 C 270 504 306 520 334 540 L 372 552 Z" fill="#7d8eb0"/>
+            <path d="M 392 552 C 424 538 466 536 504 552 Z" fill="#7d8eb0" opacity=".6"/>
+            <path d="M 1000 552 C 1048 536 1090 514 1136 514 C 1182 514 1228 496 1280 486 C 1334 476 1392 466 1440 460 L 1440 552 Z" fill="#6e83a6"/>
+            <g transform="translate(1272 492)">
+              <circle cx="0" cy="-90" r="34" fill="url(#haloWarm)" opacity=".22"/>
+              <path d="M -13 -70 L 13 -70 L 20 2 L -20 2 Z" fill="#fff3df" stroke="#3b4568" stroke-width="3"/>
+              <path d="M -14 -52 L 14 -52 L 16 -34 L -16 -34 Z" fill="#e9675e"/>
+              <path d="M -18 -16 L 18 -16 L 19 -2 L -19 -2 Z" fill="#e9675e"/>
+              <rect x="-19" y="-82" width="38" height="11" rx="2" fill="#3b4568"/>
+              <rect x="-10" y="-100" width="20" height="19" fill="#ffe5a3" stroke="#3b4568" stroke-width="3"/>
+              <path d="M -14 -100 L 0 -114 L 14 -100 Z" fill="#3b4568"/>
+              <line x1="0" y1="-114" x2="0" y2="-124" stroke="#3b4568" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g fill="#5e7398" stroke="#42557d" stroke-width="2">
+              <path d="M 1146 518 L 1146 500 L 1170 487 L 1194 500 L 1194 518 Z"/>
+              <rect x="1157" y="502" width="7" height="9" fill="#fff0c7" stroke="none"/>
+              <path d="M 1200 518 L 1200 503 L 1218 492 L 1236 503 L 1236 518 Z"/>
+              <rect x="1211" y="505" width="6" height="8" fill="#fff0c7" stroke="none"/>
+            </g>
+          </g>
+          <g>
+            <rect x="0" y="546" width="1440" height="260" fill="url(#seaDawn)"/>
+            <rect x="0" y="552" width="1440" height="176" fill="url(#seaSeigaiha)" opacity=".3"/>
+            <path d="M 0 548 H 1440" stroke="#fff5e0" stroke-width="2.4" opacity=".75"/>
+            <g class="waveTracks" data-sky="dawn"></g>
+            <g class="reflection" fill="#ffe7bd">
+              <ellipse class="glint" data-base=".6" data-ph="0" cx="1080" cy="560" rx="84" ry="3.8" opacity=".6"/>
+              <ellipse class="glint" data-base=".45" data-ph="1.2" cx="1068" cy="576" rx="60" ry="3" opacity=".45"/>
+              <ellipse class="glint" data-base=".5" data-ph="2.3" cx="1098" cy="594" rx="98" ry="3.8" opacity=".48"/>
+              <ellipse class="glint" data-base=".35" data-ph=".8" cx="1058" cy="616" rx="52" ry="2.8" opacity=".35"/>
+              <ellipse class="glint" data-base=".34" data-ph="3.1" cx="1090" cy="640" rx="82" ry="3.2" opacity=".34"/>
+              <ellipse class="glint" data-base=".26" data-ph="1.8" cx="1070" cy="666" rx="44" ry="2.6" opacity=".26"/>
+              <ellipse class="glint" data-base=".2" data-ph="2.7" cx="1110" cy="688" rx="62" ry="2.8" opacity=".2"/>
+            </g>
+            <g>
+              <ellipse cx="196" cy="566" rx="58" ry="5" fill="#fff4df" opacity=".32"/>
+              <path d="M 146 550 C 166 544 220 544 246 550 L 236 560 L 158 560 Z" fill="#3a687b"/>
+              <path d="M 196 478 L 196 546" stroke="#3a687b" stroke-width="3.4"/>
+              <path d="M 200 484 C 224 501 238 525 236 542 L 201 544 Z" fill="#fffaf0"/>
+              <path d="M 192 488 C 180 507 170 527 164 542 L 192 543 Z" fill="#ffd9b2"/>
+              <path d="M 196 480 L 166 545" stroke="#3a687b" stroke-width="2" opacity=".5"/>
+              <path d="M 160 564 h 30 M 204 568 h 24" stroke="#fff4df" stroke-width="2.5" opacity=".4" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ---------- NIGHT ---------- -->
+        <g class="skyTheme" data-sky="night">
+          <rect width="1440" height="900" fill="url(#skyNight)"/>
+          <g id="starsNight"></g>
+          <g transform="translate(322 96) rotate(18)"><path class="shootingStar" d="M 0 0 L 92 0" fill="none" stroke="url(#shootGrad)" stroke-width="2.6" stroke-linecap="round"/></g>
+          <g class="sunParallax">
+            <circle cx="1058" cy="262" r="250" fill="url(#haloNight)"/>
+            <circle cx="1058" cy="262" r="164" fill="none" stroke="#cfdaff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="2 12"/>
+            <circle cx="1058" cy="262" r="118" fill="url(#moonNight)"/>
+            <g fill="#c9c2aa" opacity=".34">
+              <circle cx="1018" cy="236" r="17"/><circle cx="1088" cy="214" r="11"/><circle cx="1102" cy="288" r="21"/>
+              <circle cx="1034" cy="304" r="10"/><circle cx="1072" cy="254" r="7"/>
+            </g>
+            <circle cx="1058" cy="262" r="118" fill="none" stroke="#f7f0dc" stroke-opacity=".45" stroke-width="2"/>
+          </g>
+          <g class="cloudParallax"><g class="cloudDrift">
+            <path d="M 600 182 C 634 154 686 152 716 170 C 738 144 790 142 816 165 C 848 157 884 172 892 192 L 600 192 Z" fill="url(#cloudNight)" opacity=".62"/>
+            <path d="M 438 98 C 462 82 492 82 510 94 C 530 72 570 72 588 88 C 614 82 638 94 646 106 L 438 106 Z" fill="url(#cloudNight)" opacity=".38"/>
+            <path d="M 1122 136 C 1148 118 1184 118 1204 132 C 1226 112 1268 112 1288 130 C 1314 124 1338 136 1346 150 L 1122 150 Z" fill="url(#cloudNight)" opacity=".42"/>
+            <path d="M 36 356 C 92 340 158 340 206 352 C 238 336 292 338 322 352 C 370 346 412 356 424 368 L 36 368 Z" fill="url(#cloudNight)" opacity=".4"/>
+            <path d="M 780 236 C 796 226 816 226 828 234 C 842 222 866 222 878 232 C 896 228 912 236 918 244 L 780 244 Z" fill="url(#cloudNight)" opacity=".3"/>
+          </g></g>
+          <g class="islandParallax">
+            <path d="M 0 552 L 0 492 C 42 476 84 480 120 498 C 158 480 202 486 232 512 C 270 504 306 520 334 540 L 372 552 Z" fill="#111c3c"/>
+            <path d="M 392 552 C 424 538 466 536 504 552 Z" fill="#111c3c" opacity=".75"/>
+            <path d="M 1000 552 C 1048 536 1090 514 1136 514 C 1182 514 1228 496 1280 486 C 1334 476 1392 466 1440 460 L 1440 552 Z" fill="#0c1733"/>
+            <g transform="translate(1272 402)">
+              <g class="beamSweep"><path d="M 0 0 L -460 -165 L -460 58 Z" fill="url(#beamGrad)" filter="url(#beamBlur)"/></g>
+            </g>
+            <g transform="translate(1272 492)">
+              <circle cx="0" cy="-90" r="52" fill="url(#haloWarm)"/>
+              <path d="M -13 -70 L 13 -70 L 20 2 L -20 2 Z" fill="#e7dfcf" stroke="#0b1530" stroke-width="3"/>
+              <path d="M -14 -52 L 14 -52 L 16 -34 L -16 -34 Z" fill="#b7484e"/>
+              <path d="M -18 -16 L 18 -16 L 19 -2 L -19 -2 Z" fill="#b7484e"/>
+              <rect x="-19" y="-82" width="38" height="11" rx="2" fill="#0b1530"/>
+              <rect x="-10" y="-100" width="20" height="19" fill="#fff0b4" stroke="#0b1530" stroke-width="3"/>
+              <path d="M -14 -100 L 0 -114 L 14 -100 Z" fill="#0b1530"/>
+              <line x1="0" y1="-114" x2="0" y2="-124" stroke="#0b1530" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g fill="#122043" stroke="#060f26" stroke-width="2">
+              <path d="M 1146 518 L 1146 500 L 1170 487 L 1194 500 L 1194 518 Z"/>
+              <rect x="1157" y="502" width="7" height="9" fill="#ffd98e" stroke="none"/>
+              <path d="M 1200 518 L 1200 503 L 1218 492 L 1236 503 L 1236 518 Z"/>
+              <rect x="1211" y="505" width="6" height="8" fill="#ffd98e" stroke="none"/>
+            </g>
+          </g>
+          <g>
+            <rect x="0" y="546" width="1440" height="260" fill="url(#seaNight)"/>
+            <rect x="0" y="552" width="1440" height="176" fill="url(#seaSeigaiha)" opacity=".16"/>
+            <path d="M 0 548 H 1440" stroke="#b8c8f3" stroke-width="2.2" opacity=".36"/>
+            <g class="waveTracks" data-sky="night"></g>
+            <g class="reflection" fill="#d4defc">
+              <ellipse class="glint" data-base=".5" data-ph="0" cx="1058" cy="560" rx="86" ry="3.6" opacity=".5"/>
+              <ellipse class="glint" data-base=".38" data-ph="1.2" cx="1046" cy="576" rx="60" ry="2.8" opacity=".38"/>
+              <ellipse class="glint" data-base=".4" data-ph="2.3" cx="1080" cy="594" rx="94" ry="3.4" opacity=".4"/>
+              <ellipse class="glint" data-base=".3" data-ph=".8" cx="1044" cy="616" rx="48" ry="2.6" opacity=".3"/>
+              <ellipse class="glint" data-base=".28" data-ph="3.1" cx="1070" cy="640" rx="78" ry="3" opacity=".28"/>
+              <ellipse class="glint" data-base=".22" data-ph="1.8" cx="1056" cy="666" rx="42" ry="2.4" opacity=".22"/>
+              <ellipse class="glint" data-base=".16" data-ph="2.7" cx="1094" cy="688" rx="58" ry="2.6" opacity=".16"/>
+            </g>
+            <g>
+              <circle cx="248" cy="512" r="30" fill="url(#haloWarm)" opacity=".75"/>
+              <ellipse cx="196" cy="566" rx="58" ry="5" fill="#cfdcff" opacity=".12"/>
+              <path d="M 146 550 C 166 544 220 544 246 550 L 236 560 L 158 560 Z" fill="#07132a"/>
+              <path d="M 196 478 L 196 546" stroke="#07132a" stroke-width="3.4"/>
+              <path d="M 200 484 C 224 501 238 525 236 542 L 201 544 Z" fill="#9fadd2"/>
+              <path d="M 192 488 C 180 507 170 527 164 542 L 192 543 Z" fill="#63759f"/>
+              <path d="M 196 480 L 166 545" stroke="#07132a" stroke-width="2" opacity=".7"/>
+              <path d="M 160 564 h 30 M 204 568 h 24" stroke="#cfdcff" stroke-width="2.5" opacity=".2" stroke-linecap="round"/>
+              <circle cx="238" cy="530" r="4.2" fill="#ffd88e"/>
+              <circle cx="238" cy="530" r="13" fill="url(#haloWarm)" opacity=".9"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- ================= GULLS ================= -->
+      <g id="gullLayer" fill="none" stroke="var(--gull)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="gull" data-x="468" data-y="258" data-s="1" d="M 440 254 Q 454 238 468 258 Q 482 238 496 254"/>
+        <path class="gull" data-x="536" data-y="292" data-s=".74" d="M 518 289 Q 527 279 536 292 Q 545 279 554 289"/>
+        <path class="gull" data-x="378" data-y="304" data-s=".62" d="M 364 302 Q 371 294 378 304 Q 385 294 392 302"/>
+        <path class="gull" data-x="1322" data-y="330" data-s=".7" d="M 1306 327 Q 1314 318 1322 330 Q 1330 318 1338 327"/>
+      </g>
+
+      <!-- ================= SHARED PROMENADE / LIGHT / WIND ================= -->
+      <g id="preRider">
+        <g id="sceneryParallax">
+          <g id="sceneryScroll">
+            <use href="#backTile"/>
+            <use href="#backTile" x="1440"/>
+          </g>
+        </g>
+        <g id="groundBase">
+          <path class="ground-base" d="M 0 704 C 240 684 480 708 720 700 C 980 691 1210 700 1440 682 L 1440 900 L 0 900 Z"/>
+          <path d="M 0 718 C 240 697 480 722 720 714 C 980 705 1210 714 1440 695" fill="none" stroke="var(--ground-shadow)" stroke-width="22" opacity=".15"/>
+          <path d="M 0 704 C 240 684 480 708 720 700 C 980 691 1210 700 1440 682" fill="none" stroke="var(--ground-line)" stroke-width="5" opacity=".5"/>
+          <path d="M 0 711 C 240 691 480 715 720 707 C 980 698 1210 707 1440 689" fill="none" stroke="var(--ground-mark)" stroke-width="2.2" opacity=".42"/>
+          <path d="M 0 760 C 280 742 560 764 820 752 C 1080 740 1280 752 1440 738 L 1440 772 C 1240 790 1000 778 760 790 C 500 802 250 780 0 798 Z" fill="var(--ground-shadow)" opacity=".09"/>
+        </g>
+        <g id="groundScroll">
+          <g id="roadScroll">
+            <use href="#roadTile" x="0"/><use href="#roadTile" x="400"/><use href="#roadTile" x="800"/><use href="#roadTile" x="1200"/><use href="#roadTile" x="1600"/>
+          </g>
+        </g>
+        <path id="laneDash" d="M -40 830 C 280 802 500 844 780 826 C 1010 812 1230 836 1480 802" fill="none" stroke="var(--ground-mark)" stroke-width="5" stroke-linecap="round" stroke-dasharray="40 52" opacity=".58"/>
+        <path id="laneDash2" d="M -60 888 C 300 860 640 890 1000 868 C 1180 858 1340 864 1500 848" fill="none" stroke="var(--ground-mark)" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 34" opacity=".32"/>
+        <ellipse id="riderShadow" cx="790" cy="782" rx="318" ry="25" fill="var(--shadow)" opacity=".46" filter="url(#blurShadow)"/>
+        <ellipse cx="578" cy="782" rx="92" ry="12" fill="var(--shadow)" opacity=".36" filter="url(#blurShadow)"/>
+        <ellipse cx="972" cy="782" rx="92" ry="12" fill="var(--shadow)" opacity=".36" filter="url(#blurShadow)"/>
+        <g class="gusts" id="gusts" fill="none" stroke="var(--ui)" stroke-width="3.4" stroke-linecap="round" opacity=".3">
+          <path class="gust" d="M 198 452 C 258 434 330 434 398 450" stroke-dasharray="52 96"/>
+          <path class="gust" d="M 150 562 C 226 545 308 547 374 561" stroke-dasharray="42 112"/>
+          <path class="gust" d="M 236 668 C 290 654 350 654 408 666" stroke-dasharray="34 100"/>
+        </g>
+        <g id="bikeBeam">
+          <path d="M 950 492 L 1440 600 L 1440 802 L 1006 584 Z" fill="url(#beamWarm)"/>
+        </g>
+      </g>
+
+      <!-- ================= RIDER ================= -->
+      <g id="riderParallax">
+        <g transform="translate(0 -26)">
+          <g id="riderBob">
+
+            <!-- wheels -->
+            <g id="rearWheel">
+              <circle class="tire" cx="580" cy="700" r="91"/>
+              <circle class="tire-bead" cx="580" cy="700" r="82"/>
+              <circle class="tire-tread" cx="580" cy="700" r="92"/>
+              <circle class="rim" cx="580" cy="700" r="74"/>
+              <g id="rearSpin" transform="translate(580 700)"><use href="#spokeSet"/></g>
+            </g>
+            <g id="frontWheel">
+              <circle class="tire" cx="975" cy="700" r="91"/>
+              <circle class="tire-bead" cx="975" cy="700" r="82"/>
+              <circle class="tire-tread" cx="975" cy="700" r="92"/>
+              <circle class="rim" cx="975" cy="700" r="74"/>
+              <g id="frontSpin" transform="translate(975 700)"><use href="#spokeSet"/></g>
+            </g>
+
+            <!-- far crank + far leg (behind the frame) -->
+            <g id="farLayer">
+              <line id="crankFarArm" x1="770" y1="686" x2="739" y2="686" stroke="#2e3a4a" stroke-width="11" stroke-linecap="round"/>
+              <line id="crankFarArmHi" x1="770" y1="686" x2="739" y2="686" stroke="#bdb7ab" stroke-width="4.2" stroke-linecap="round"/>
+              <g id="pedalFar" transform="translate(739 686)">
+                <rect x="-20" y="-6" width="40" height="12" rx="5" fill="#1b2738" stroke="#0d1626" stroke-width="3"/>
+                <path d="M -14 -3 H 12" stroke="#7d8797" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <path id="legFarUnder" d="M 746 522 L 800 600 L 745 675" fill="none" stroke="var(--feather-ink)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="legFar" d="M 746 522 L 800 600 L 745 675" fill="none" stroke="#c96f2f" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="footFar" transform="translate(739 679)">
+                <path d="M -12 -6 C 2 -12 24 -10 38 -4 C 43 -2 42 4 36 4 L -8 4 C -14 2 -16 -3 -12 -6 Z" fill="#c96f2f" stroke="var(--feather-ink)" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M 16 -3 L 34 1 M 8 -2 L 26 3" fill="none" stroke="var(--feather-ink)" stroke-width="2" opacity=".3" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- fenders -->
+            <g id="fenders">
+              <path d="M 580 700 L 486 666" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+              <path d="M 580 700 L 674 666" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+              <path d="M 975 700 L 881 666" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+              <path d="M 975 700 L 1069 666" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+              <path class="fender-outline" d="M 485.2 659.8 A 103 103 0 0 1 674.8 659.8"/>
+              <path class="fender-main" d="M 485.2 659.8 A 103 103 0 0 1 674.8 659.8"/>
+              <path class="fender-shine" d="M 528.5 610.8 A 103 103 0 0 1 606.7 600.5"/>
+              <path class="fender-outline" d="M 880.2 659.8 A 103 103 0 0 1 1069.8 659.8"/>
+              <path class="fender-main" d="M 880.2 659.8 A 103 103 0 0 1 1069.8 659.8"/>
+              <path class="fender-shine" d="M 923.5 610.8 A 103 103 0 0 1 1001.7 600.5"/>
+            </g>
+
+            <!-- bicycle frame & fittings -->
+            <g id="frame">
+              <g fill="none" stroke="#303947" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="4 3.4">
+                <path d="M 580 686 C 640 677 700 666 745 660"/>
+                <path d="M 580 716 C 640 717 700 716 745 713"/>
+              </g>
+              <g class="frame-outline">
+                <path d="M 580 700 L 726 542"/>
+                <path d="M 580 700 L 770 686"/>
+                <path d="M 770 686 L 726 542"/>
+                <path d="M 726 542 C 790 528 852 512 910 503"/>
+                <path d="M 770 686 L 934 563"/>
+                <path d="M 910 503 L 934 563"/>
+                <path d="M 934 563 C 942 608 953 668 975 700"/>
+              </g>
+              <g class="frame-main">
+                <path d="M 580 700 L 726 542"/>
+                <path d="M 580 700 L 770 686"/>
+                <path d="M 770 686 L 726 542"/>
+                <path d="M 726 542 C 790 528 852 512 910 503"/>
+                <path d="M 770 686 L 934 563"/>
+                <path d="M 910 503 L 934 563"/>
+                <path d="M 934 563 C 942 608 953 668 975 700"/>
+              </g>
+              <g class="frame-shine">
+                <path d="M 735 535 C 796 521 854 506 902 498"/>
+                <path d="M 783 680 L 920 573"/>
+                <path d="M 734 552 L 766 668"/>
+                <path d="M 946 588 C 952 624 961 662 978 693"/>
+              </g>
+              <circle cx="910" cy="503" r="9.5" fill="var(--frame-dark)" stroke="var(--ink)" stroke-width="4.5"/>
+              <circle cx="934" cy="563" r="8.5" fill="var(--frame-dark)" stroke="var(--ink)" stroke-width="4.5"/>
+              <circle cx="922" cy="532" r="7" fill="var(--rim)" stroke="var(--ink)" stroke-width="3.2"/>
+
+              <!-- seat post + saddle -->
+              <path d="M 726 544 L 719 524" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M 726 544 L 719 524" fill="none" stroke="var(--rim)" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M 665 533 C 686 520 736 520 758 528 C 770 532 772 542 760 548 C 734 556 694 556 672 548 C 658 543 660 536 665 533 Z" fill="var(--leather)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 676 534 C 696 526 732 525 752 532" fill="none" stroke="var(--leather-light)" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>
+              <circle cx="756" cy="540" r="3.2" fill="var(--rim)"/>
+              <circle cx="677" cy="541" r="3" fill="var(--rim)"/>
+
+              <!-- handlebar -->
+              <path d="M 910 503 L 912 484" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M 910 503 L 912 484" fill="none" stroke="#f1debc" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M 856 481 C 876 469 906 466 928 478 C 940 485 943 497 933 503 C 924 508 916 501 917 490" fill="none" stroke="var(--ink)" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 856 481 C 876 469 906 466 928 478 C 940 485 943 497 933 503 C 924 508 916 501 917 490" fill="none" stroke="#f1debc" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 864 476 C 884 466 906 466 924 475" fill="none" stroke="#fff8e8" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+              <rect x="-17" y="-8" width="34" height="16" rx="7" transform="translate(860 479) rotate(-11)" fill="var(--leather)" stroke="var(--ink)" stroke-width="4"/>
+
+              <!-- brass bell (clickable) -->
+              <path d="M 922 476 L 923 468" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+              <g id="bellHit" role="button" tabindex="0" aria-label="打铃" focusable="true">
+                <title>打铃（B）</title>
+                <circle cx="923" cy="459" r="34" fill="#fff" fill-opacity="0" pointer-events="all"/>
+                <g id="bell">
+                  <path d="M 923 457 L 937 460" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M 910.5 458 C 910.5 447 916 441 923 441 C 930 441 935.5 447 935.5 458 C 935.5 466 938 470 941 472 L 905 472 C 908 470 910.5 466 910.5 458 Z" class="bell-body" fill="url(#bellGrad)" stroke="var(--ink)" stroke-width="4.2" stroke-linejoin="round"/>
+                  <path d="M 916 450 C 917 445 920 444 923 444" fill="none" stroke="#fff8cf" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+                  <circle cx="923" cy="440" r="4.2" fill="var(--rim)" stroke="var(--ink)" stroke-width="2.5"/>
+                  <circle cx="923" cy="474" r="3.4" fill="var(--ink)"/>
+                </g>
+              </g>
+              <g id="bellFx" pointer-events="none"></g>
+
+              <!-- headlight -->
+              <circle cx="955" cy="524" r="86" fill="url(#glowWarm)" style="opacity:var(--lamp-op); mix-blend-mode:screen; transition:opacity .9s ease" pointer-events="none"/>
+              <path d="M 936 529 L 946 523" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="955" cy="524" r="19" fill="var(--tire)" stroke="var(--ink)" stroke-width="5"/>
+              <circle cx="955" cy="524" r="14" fill="url(#lampFace)" stroke="var(--ink)" stroke-width="3"/>
+              <path d="M 947 518 C 950 514 956 513 960 514" fill="none" stroke="#fffbe8" stroke-width="2.8" stroke-linecap="round" opacity=".8"/>
+
+              <!-- basket support -->
+              <path d="M 929 495 C 939 474 953 459 962 450" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 929 495 C 939 474 953 459 962 450" fill="none" stroke="var(--leather-light)" stroke-width="4.2" stroke-linecap="round"/>
+
+              <!-- basket contents -->
+              <g transform="translate(987 450) rotate(-15)">
+                <rect x="-28" y="-36" width="58" height="48" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/>
+                <path d="M -27 -35 L 0 -17 L 27 -35" fill="none" stroke="var(--ink)" stroke-width="2.4" opacity=".6" stroke-linejoin="round"/>
+                <rect x="11" y="-28" width="13" height="16" fill="var(--scarf)" stroke="var(--ink)" stroke-width="2"/>
+                <path d="M -20 -18 H 2 M -20 -12 H -4" stroke="var(--ink)" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(1015 450) rotate(7)">
+                <rect x="-25" y="-30" width="50" height="44" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/>
+                <path d="M -24 -29 L 0 -12 L 24 -29" fill="none" stroke="var(--ink)" stroke-width="2.4" opacity=".55" stroke-linejoin="round"/>
+                <rect x="-17" y="-22" width="10" height="13" fill="var(--beak)" stroke="var(--ink)" stroke-width="2"/>
+              </g>
+              <g id="fishInBasket">
+                <path d="M 1053 474 C 1053 459 1059 446 1068 436 C 1077 446 1083 459 1083 474 Z" fill="url(#fishGrad)" stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M 1062 462 C 1062 453 1064 446 1067 440" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+                <g id="fishTail">
+                  <path d="M 1068 440 C 1056 420 1036 403 1016 400 C 1028 420 1048 436 1066 446 Z" fill="url(#fishGrad)" stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M 1068 440 C 1080 420 1102 403 1122 400 C 1110 420 1090 436 1070 446 Z" fill="url(#fishGrad)" stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M 1068 439 L 1068 448" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M 1052 424 C 1060 431 1064 436 1066 443 M 1084 424 C 1076 431 1072 436 1070 443" fill="none" stroke="#f1fcff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+                </g>
+                <path d="M 1058 455 q 5 5 10 0 M 1062 464 q 5 5 10 0" fill="none" stroke="#3b7591" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+              </g>
+              <!-- basket front -->
+              <g transform="translate(0 8)">
+              <path d="M 960 438 L 1092 448 L 1078 553 C 1076 562 1068 567 1060 567 L 994 567 C 986 567 979 562 977 554 Z" fill="url(#wickerGrad)" stroke="var(--ink)" stroke-width="5.5" stroke-linejoin="round"/>
+              <g clip-path="url(#basketClip)" fill="none" stroke="var(--wicker-dark)" stroke-width="2.4" opacity=".55">
+                <path d="M 962 474 C 1004 482 1050 486 1096 486"/>
+                <path d="M 964 504 C 1008 512 1052 516 1090 516"/>
+                <path d="M 966 534 C 1008 542 1052 546 1084 546"/>
+                <path d="M 968 560 C 1006 566 1050 568 1080 562"/>
+                <path d="M 984 442 C 990 486 992 530 994 568"/>
+                <path d="M 1000 444 C 1005 486 1008 530 1010 568"/>
+                <path d="M 1018 445 C 1022 486 1026 530 1028 568"/>
+                <path d="M 1036 446 C 1040 486 1044 530 1046 568"/>
+                <path d="M 1054 447 C 1058 488 1062 532 1064 568"/>
+                <path d="M 1072 449 C 1075 490 1077 532 1080 566"/>
+              </g>
+              <path d="M 955 437 L 1097 447" fill="none" stroke="var(--ink)" stroke-width="18" stroke-linecap="round"/>
+              <path d="M 955 437 L 1097 447" fill="none" stroke="var(--wicker-light)" stroke-width="9.5" stroke-linecap="round"/>
+              <path d="M 960 434 L 1090 443" fill="none" stroke="#fff3d7" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+              <g transform="rotate(2 1027 527)">
+                <rect x="1003" y="513" width="48" height="27" rx="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+                <text class="svg-sans" x="1027" y="531.5" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.4" fill="var(--ink)">POST</text>
+              </g>
+              </g>
+            </g>
+
+            <!-- mail satchel -->
+            <g id="mailbag" transform="rotate(-7 548 606)">
+              <rect x="516" y="522" width="58" height="52" rx="3" transform="rotate(-8 545 548)" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M 521 535 L 546 553 L 573 528" fill="none" stroke="var(--ink)" stroke-width="2.4" opacity=".55" stroke-linejoin="round"/>
+              <path d="M 492 552 C 512 538 574 548 592 570 L 600 646 C 584 668 516 664 496 642 Z" fill="var(--leather)" stroke="var(--ink)" stroke-width="5.5" stroke-linejoin="round"/>
+              <path d="M 494 554 C 520 540 570 548 592 572 L 586 606 C 556 622 516 616 488 598 Z" fill="var(--leather-light)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 500 564 C 520 554 558 558 578 574" fill="none" stroke="#ffe0bc" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+              <path d="M 502 632 C 524 648 566 650 588 638" fill="none" stroke="#ffe0bc" stroke-width="2.4" stroke-linecap="round" opacity=".35" stroke-dasharray="4 5"/>
+              <rect x="526" y="592" width="30" height="30" rx="6" fill="var(--rim)" stroke="var(--ink)" stroke-width="4"/>
+              <rect x="535" y="600" width="12" height="14" rx="3" fill="var(--leather)" stroke="var(--ink)" stroke-width="3"/>
+              <text class="svg-sans" x="542" y="656" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="2" fill="#ffe9ce" opacity=".85">MAIL</text>
+            </g>
+
+            <!-- near crank + near leg (in front of the frame) -->
+            <g id="nearLayer">
+              <g id="chainring" transform="rotate(0 770 686)">
+                <circle cx="770" cy="686" r="27" fill="var(--frame-dark)" stroke="var(--ink)" stroke-width="5"/>
+                <circle cx="770" cy="686" r="17.5" fill="none" stroke="var(--rim)" stroke-width="3" opacity=".9"/>
+                <g fill="var(--ink)" opacity=".42">
+                  <circle cx="770" cy="669" r="3.2"/><circle cx="786" cy="681" r="3.2"/><circle cx="780" cy="698" r="3.2"/><circle cx="760" cy="698" r="3.2"/><circle cx="754" cy="681" r="3.2"/>
+                </g>
+              </g>
+              <line id="crankNearArmU" x1="770" y1="686" x2="801" y2="686" stroke="var(--ink)" stroke-width="11.5" stroke-linecap="round"/>
+              <line id="crankNearArm" x1="770" y1="686" x2="801" y2="686" stroke="#e9dcc6" stroke-width="5.4" stroke-linecap="round"/>
+              <g id="pedalNear" transform="translate(801 686)">
+                <rect x="-21" y="-6" width="42" height="12" rx="5" fill="#1b2738" stroke="#0d1626" stroke-width="3"/>
+                <path d="M -14 -3 H 13" stroke="#8c96a6" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+              </g>
+              <path id="legNearUnder" d="M 714 524 L 742 598 L 803 675" fill="none" stroke="var(--feather-ink)" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="legNear" d="M 714 524 L 742 598 L 803 675" fill="none" stroke="#ff9f43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="legNearShine" d="M 718 536 L 740 592" fill="none" stroke="#ffd18f" stroke-width="2.6" stroke-linecap="round" opacity=".65"/>
+              <g id="footNear" transform="translate(801 679)">
+                <path d="M -13 -7 C 3 -13 26 -11 41 -4 C 46 -2 45 4 38 4 L -8 4 C -15 2 -17 -4 -13 -7 Z" fill="#ffa445" stroke="var(--feather-ink)" stroke-width="4.2" stroke-linejoin="round"/>
+                <path d="M 17 -4 L 37 0 M 8 -2 L 28 3" fill="none" stroke="var(--feather-ink)" stroke-width="2" opacity=".3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- ================= PELICAN ================= -->
+            <g id="tailFeathers">
+              <path d="M 628 522 C 602 530 580 548 568 566 C 596 558 622 546 646 532 Z" fill="var(--feather-3)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 618 504 C 584 500 550 508 526 526 C 560 532 592 532 624 524 Z" fill="var(--feather-2)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 626 478 C 594 464 558 458 524 468 C 548 486 584 500 616 506 Z" fill="var(--feather)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <g fill="none" stroke="var(--feather-ink)" stroke-width="2.4" opacity=".22" stroke-linecap="round">
+                <path d="M 552 472 C 570 475 588 480 604 487"/>
+                <path d="M 556 518 C 572 514 588 511 604 510"/>
+                <path d="M 592 544 C 602 538 612 533 622 529"/>
+              </g>
+            </g>
+
+            <!-- neck -->
+            <path d="M 796 423 C 804 386 818 354 840 326 C 854 310 866 299 878 291" fill="none" stroke="var(--feather-ink)" stroke-width="84" stroke-linecap="round"/>
+            <path d="M 796 423 C 804 386 818 354 840 326 C 854 310 866 299 878 291" fill="none" stroke="var(--feather)" stroke-width="71" stroke-linecap="round"/>
+            <path d="M 800 409 C 807 378 821 348 843 323" fill="none" stroke="var(--feather-2)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+            <path d="M 829 400 C 837 373 850 347 868 322" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" opacity=".55"/>
+
+            <!-- body -->
+            <g id="pelicanBody">
+              <path d="M 604 486 C 596 420 646 360 722 356 C 788 352 838 396 836 462 C 834 520 790 554 734 556 C 680 558 614 542 604 486 Z" fill="url(#bodyGrad)" stroke="var(--feather-ink)" stroke-width="6" stroke-linejoin="round"/>
+              <g clip-path="url(#bodyClip)">
+                <path d="M 598 504 C 628 546 684 562 736 558 C 786 554 822 530 840 490 L 856 572 L 588 572 Z" fill="var(--feather-2)" opacity=".78"/>
+                <path d="M 608 452 C 616 401 658 368 714 362" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".52"/>
+                <path d="M 624 490 C 640 520 676 536 720 540" fill="none" stroke="var(--feather-3)" stroke-width="8" stroke-linecap="round" opacity=".28"/>
+                <path d="M 770 544 C 796 532 816 512 827 486" fill="none" stroke="var(--feather-3)" stroke-width="6" stroke-linecap="round" opacity=".32"/>
+                <g fill="none" stroke="var(--feather-3)" stroke-width="3" stroke-linecap="round" opacity=".5">
+                  <path d="M 644 486 C 652 500 664 508 680 512"/>
+                  <path d="M 674 470 C 682 486 696 496 714 500"/>
+                  <path d="M 706 458 C 716 474 730 484 748 488"/>
+                  <path d="M 742 448 C 750 462 762 472 778 476"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- head, cap, eye, bill -->
+            <g id="headGroup">
+              <path d="M 836 278 C 838 245 864 226 896 232 C 924 238 940 262 934 290 C 928 317 902 336 872 332 C 846 328 832 304 836 278 Z" fill="var(--feather)" stroke="var(--feather-ink)" stroke-width="6" stroke-linejoin="round"/>
+              <g clip-path="url(#headClip)">
+                <path d="M 830 302 C 850 328 886 342 916 326 C 934 312 940 290 936 270 C 930 300 908 318 878 320 C 856 322 838 314 830 302 Z" fill="var(--feather-2)" opacity=".85"/>
+                <ellipse cx="856" cy="252" rx="27" ry="14" transform="rotate(-28 856 252)" fill="#ffffff" opacity=".5"/>
+              </g>
+              <ellipse cx="862" cy="306" rx="16" ry="8" fill="#ffad98" opacity=".42"/>
+
+              <path d="M 886 267 C 896 262 910 265 917 272" fill="none" stroke="var(--feather-ink)" stroke-width="4.2" stroke-linecap="round"/>
+              <g id="eyeOpen">
+                <circle cx="898" cy="284" r="12.5" fill="#fffdf6" stroke="var(--feather-ink)" stroke-width="4.2"/>
+                <circle cx="902" cy="285" r="6" fill="var(--feather-ink)"/>
+                <circle cx="904.4" cy="281.8" r="2.3" fill="#ffffff"/>
+                <path d="M 887 292 C 893 297 903 297 909 291" fill="none" stroke="var(--feather-ink)" stroke-width="2.2" opacity=".34" stroke-linecap="round"/>
+              </g>
+
+              <!-- cycling cap -->
+              <path d="M 830 261 C 832 232 858 212 888 216 C 912 219 928 236 930 256 C 902 247 862 250 830 261 Z" fill="var(--frame)" stroke="var(--feather-ink)" stroke-width="5.5" stroke-linejoin="round"/>
+              <path d="M 834 257 C 864 247 902 245 930 254 L 929 266 C 902 257 866 260 837 272 Z" fill="var(--scarf)" stroke="var(--feather-ink)" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M 902 249 C 930 243 956 247 966 261 C 948 267 922 266 900 261 Z" fill="var(--frame-dark)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 848 232 C 860 221 876 217 890 219" fill="none" stroke="var(--frame-light)" stroke-width="3.4" stroke-linecap="round" opacity=".7"/>
+              <circle cx="874" cy="217" r="6" fill="var(--rim)" stroke="var(--feather-ink)" stroke-width="3"/>
+
+              <!-- pouch -->
+              <path d="M 912 314 C 986 306 1072 312 1146 318 C 1130 350 1096 382 1046 400 C 1002 416 952 408 928 378 C 914 360 908 338 912 314 Z" fill="url(#pouchGrad)" stroke="var(--feather-ink)" stroke-width="5.5" stroke-linejoin="round"/>
+              <g fill="none" stroke-linecap="round">
+                <path d="M 948 341 C 982 362 1020 370 1066 358" stroke="#ffd68a" stroke-width="6" opacity=".5"/>
+                <path d="M 968 323 C 962 350 962 374 970 394" stroke="var(--pouch-dark)" stroke-width="3" opacity=".42"/>
+                <path d="M 1026 321 C 1020 350 1010 376 996 397" stroke="var(--pouch-dark)" stroke-width="3" opacity=".36"/>
+                <path d="M 1084 323 C 1080 344 1068 366 1054 381" stroke="var(--pouch-dark)" stroke-width="2.5" opacity=".3"/>
+                <path d="M 930 368 C 942 390 966 404 994 408" stroke="#ffcb88" stroke-width="4" opacity=".35"/>
+              </g>
+
+              <!-- upper bill -->
+              <path d="M 912 281 C 984 274 1072 283 1136 300 C 1152 305 1158 318 1148 324 C 1134 328 1124 319 1110 316 C 1054 309 988 311 924 321 C 914 310 910 296 912 281 Z" fill="url(#beakGrad)" stroke="var(--feather-ink)" stroke-width="5.5" stroke-linejoin="round"/>
+              <g clip-path="url(#billClip)">
+                <path d="M 1126 296 C 1146 300 1160 312 1154 324 C 1148 330 1138 324 1128 320 C 1122 313 1121 304 1126 296 Z" fill="#ee6b50" opacity=".92"/>
+                <path d="M 928 288 C 992 281 1068 289 1120 302" fill="none" stroke="#ffe6a8" stroke-width="4.6" stroke-linecap="round" opacity=".62"/>
+                <path d="M 930 316 C 994 306 1058 310 1126 323" fill="none" stroke="var(--pouch-dark)" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+              </g>
+              <ellipse cx="946" cy="292" rx="5" ry="2.5" transform="rotate(12 946 292)" fill="var(--feather-ink)" opacity=".78"/>
+              <path d="M 918 309 C 921 314 925 317 931 318" fill="none" stroke="var(--feather-ink)" stroke-width="4.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- scarf tails (animated) + wrap -->
+            <g id="scarfGroup">
+              <path id="scarfTailA" fill="var(--scarf-dark)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path id="scarfTailB" fill="var(--scarf)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 792 346 C 812 334 842 336 858 350 C 870 360 866 384 850 394 C 832 404 806 396 792 380 C 782 368 782 356 792 346 Z" fill="var(--scarf)" stroke="var(--feather-ink)" stroke-width="5.5" stroke-linejoin="round"/>
+              <path d="M 793 371 C 812 386 838 392 861 383" fill="none" stroke="#ffe8ce" stroke-width="5.5" stroke-linecap="round" opacity=".86"/>
+              <g fill="none" stroke="var(--scarf-dark)" stroke-width="3" stroke-linecap="round" opacity=".65">
+                <path d="M 800 353 C 816 348 838 351 853 362"/>
+                <path d="M 798 386 C 808 394 822 398 836 396"/>
+              </g>
+              <ellipse cx="786" cy="363" rx="15" ry="18" transform="rotate(-20 786 363)" fill="var(--scarf-dark)" stroke="var(--feather-ink)" stroke-width="5"/>
+              <path d="M 779 356 C 785 353 791 356 796 361" fill="none" stroke="#ffbc9c" stroke-width="2.8" stroke-linecap="round" opacity=".6"/>
+            </g>
+
+            <!-- wing on the handlebar -->
+            <g id="wingGroup">
+              <path d="M 744 390 C 784 388 816 414 842 442 C 856 458 872 468 878 482 C 884 496 870 510 852 504 C 822 494 800 484 778 462 C 754 440 732 414 744 390 Z" fill="var(--feather)" stroke="var(--feather-ink)" stroke-width="5.5" stroke-linejoin="round"/>
+              <path d="M 770 438 C 742 448 718 466 706 490 C 734 486 762 474 790 470 Z" fill="var(--feather-2)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 792 462 C 768 478 750 498 742 520 C 766 512 792 500 814 486 Z" fill="var(--feather-3)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 818 478 C 800 496 788 516 784 538 C 804 528 824 512 836 496 Z" fill="var(--feather-2)" stroke="var(--feather-ink)" stroke-width="5" stroke-linejoin="round"/>
+              <g fill="none" stroke="var(--feather-ink)" stroke-width="2.6" stroke-linecap="round" opacity=".22">
+                <path d="M 762 409 C 786 416 808 432 826 454"/>
+                <path d="M 772 402 C 792 406 814 422 834 442"/>
+                <path d="M 746 460 C 762 460 778 464 792 470"/>
+                <path d="M 774 490 C 788 488 802 486 814 487"/>
+                <path d="M 806 514 C 816 508 826 502 834 497"/>
+              </g>
+              <path d="M 872 475 C 886 480 892 492 886 502" fill="none" stroke="var(--feather-ink)" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <!-- ================= FOREGROUND ================= -->
+      <g id="fgParallax">
+        <g id="fgScroll">
+          <use href="#fgTile" x="0"/><use href="#fgTile" x="560"/><use href="#fgTile" x="1120"/><use href="#fgTile" x="1680"/>
+        </g>
+      </g>
+      <g id="fxLayer" pointer-events="none"></g>
+
+      <!-- letter plane -->
+      <g id="mailPlane" opacity="0" pointer-events="none">
+        <path id="planeTrail" d="M 1055 424 C 1130 392 1240 312 1480 70" fill="none" stroke="#fff0d2" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="3 11" opacity=".78"/>
+        <g id="planeShape" transform="translate(1055 424)">
+          <path d="M -30 -13 L 38 -24 L 10 28 L 0 5 Z" fill="#fff6e2" stroke="#15283f" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M -30 -13 L 0 5 L 38 -24" fill="none" stroke="#15283f" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M 0 5 L 10 28" fill="none" stroke="#15283f" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M -18 -9 L -4 1 L -8 -11 Z" fill="#ff9e7d" stroke="#15283f" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="26" cy="-17" r="2.4" fill="#ff6b5e"/>
+        </g>
+      </g>
+    </svg>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <p class="eyebrow">Pelican Post <i>·</i> Est. 2026 <i>·</i> No. 07</p>
+      <h1>海风<span class="accent">邮差</span></h1>
+      <p class="tagline">骑过日落，把信送给海。</p>
+      <p class="issue">Seaside courier · Evening edition</p>
+    </header>
+
+    <aside class="postal" aria-hidden="true">
+      <div class="stamp">
+        <svg viewBox="0 0 140 170" aria-hidden="true">
+          <defs>
+            <mask id="stampPerf">
+              <rect width="140" height="170" fill="#fff"/>
+              <g fill="#000">
+                <circle cx="10" cy="3" r="4.4"/><circle cx="25" cy="3" r="4.4"/><circle cx="40" cy="3" r="4.4"/><circle cx="55" cy="3" r="4.4"/><circle cx="70" cy="3" r="4.4"/><circle cx="85" cy="3" r="4.4"/><circle cx="100" cy="3" r="4.4"/><circle cx="115" cy="3" r="4.4"/><circle cx="130" cy="3" r="4.4"/>
+                <circle cx="10" cy="167" r="4.4"/><circle cx="25" cy="167" r="4.4"/><circle cx="40" cy="167" r="4.4"/><circle cx="55" cy="167" r="4.4"/><circle cx="70" cy="167" r="4.4"/><circle cx="85" cy="167" r="4.4"/><circle cx="100" cy="167" r="4.4"/><circle cx="115" cy="167" r="4.4"/><circle cx="130" cy="167" r="4.4"/>
+                <circle cx="3" cy="17" r="4.4"/><circle cx="3" cy="31" r="4.4"/><circle cx="3" cy="45" r="4.4"/><circle cx="3" cy="59" r="4.4"/><circle cx="3" cy="73" r="4.4"/><circle cx="3" cy="87" r="4.4"/><circle cx="3" cy="101" r="4.4"/><circle cx="3" cy="115" r="4.4"/><circle cx="3" cy="129" r="4.4"/><circle cx="3" cy="143" r="4.4"/><circle cx="3" cy="157" r="4.4"/>
+                <circle cx="137" cy="17" r="4.4"/><circle cx="137" cy="31" r="4.4"/><circle cx="137" cy="45" r="4.4"/><circle cx="137" cy="59" r="4.4"/><circle cx="137" cy="73" r="4.4"/><circle cx="137" cy="87" r="4.4"/><circle cx="137" cy="101" r="4.4"/><circle cx="137" cy="115" r="4.4"/><circle cx="137" cy="129" r="4.4"/><circle cx="137" cy="143" r="4.4"/><circle cx="137" cy="157" r="4.4"/>
+              </g>
+            </mask>
+            <radialGradient id="stampSun" cx="42%" cy="36%" r="72%">
+              <stop offset="0" stop-color="#ffcf7e"/>
+              <stop offset=".62" stop-color="#ff8a63"/>
+              <stop offset="1" stop-color="#ef5b5c"/>
+            </radialGradient>
+            <clipPath id="stampSunClip"><circle cx="72" cy="85" r="35"/></clipPath>
+          </defs>
+          <g mask="url(#stampPerf)">
+            <rect x="2" y="2" width="136" height="166" fill="#f9ecd6"/>
+          </g>
+          <rect x="10" y="10" width="120" height="150" rx="1.5" fill="none" stroke="#182a41" stroke-width="1" stroke-dasharray="2.5 3" opacity=".5"/>
+          <text class="svg-serif" x="70" y="28" text-anchor="middle" font-size="13" font-weight="900" letter-spacing="2.4" fill="#182a41">海风邮局</text>
+          <circle cx="72" cy="85" r="35" fill="url(#stampSun)" stroke="#182a41" stroke-width="2"/>
+          <g clip-path="url(#stampSunClip)" fill="#f9ecd6" opacity=".72">
+            <rect x="34" y="94" width="78" height="3"/>
+            <rect x="34" y="103" width="78" height="3.6"/>
+            <rect x="34" y="114" width="78" height="4.2"/>
+          </g>
+          <g transform="translate(-177 -1) scale(.25)">
+            <path d="M 836 278 C 838 245 864 226 896 232 C 924 238 940 262 934 290 C 928 317 902 336 872 332 C 846 328 832 304 836 278 Z" fill="#fffaf0" stroke="#182a41" stroke-width="11" stroke-linejoin="round"/>
+            <path d="M 912 314 C 986 306 1072 312 1146 318 C 1130 350 1096 382 1046 400 C 1002 416 952 408 928 378 C 914 360 908 338 912 314 Z" fill="#ff9c4d" stroke="#182a41" stroke-width="11" stroke-linejoin="round"/>
+            <path d="M 912 281 C 984 274 1072 283 1136 300 C 1152 305 1158 318 1148 324 C 1134 328 1124 319 1110 316 C 1054 309 988 311 924 321 C 914 310 910 296 912 281 Z" fill="#ffb648" stroke="#182a41" stroke-width="11" stroke-linejoin="round"/>
+            <path d="M 830 261 C 832 232 858 212 888 216 C 912 219 928 236 930 256 C 902 247 862 250 830 261 Z" fill="#16b7a3" stroke="#182a41" stroke-width="11" stroke-linejoin="round"/>
+            <path d="M 834 257 C 864 247 902 245 930 254 L 929 266 C 902 257 866 260 837 272 Z" fill="#ff6259" stroke="#182a41" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M 902 249 C 930 243 956 247 966 261 C 948 267 922 266 900 261 Z" fill="#0a6a6e" stroke="#182a41" stroke-width="10" stroke-linejoin="round"/>
+            <circle cx="898" cy="284" r="13" fill="#fffdf6" stroke="#182a41" stroke-width="9"/>
+            <circle cx="902" cy="285" r="6.5" fill="#182a41"/>
+            <circle cx="904.5" cy="282" r="2.6" fill="#ffffff"/>
+          </g>
+          <path d="M 34 124 q 8 -4 16 0 t 16 0 t 16 0 t 16 0 t 16 0" fill="none" stroke="#182a41" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+          <line x1="18" y1="137" x2="122" y2="137" stroke="#182a41" stroke-width="1" opacity=".45"/>
+          <text class="svg-sans" x="70" y="149" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="1.7" fill="#182a41">PELICAN POST · 07</text>
+          <text class="svg-latin" x="70" y="158.5" text-anchor="middle" font-size="5.6" letter-spacing="1.3" fill="#182a41" opacity=".8">SEASIDE LETTER · 2026</text>
+          <circle cx="112" cy="41" r="5.8" fill="none" stroke="#182a41" stroke-width="1.2" opacity=".55"/>
+          <text class="svg-latin" x="112" y="44" text-anchor="middle" font-size="7.5" font-weight="700" fill="#182a41" opacity=".7">07</text>
+        </svg>
+      </div>
+      <div class="postmark">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <defs>
+            <path id="pmRing" d="M 80 80 m -57 0 a 57 57 0 1 1 114 0 a 57 57 0 1 1 -114 0"/>
+            <path id="pmRingInner" d="M 80 80 m -41 0 a 41 41 0 1 0 82 0 a 41 41 0 1 0 -82 0"/>
+          </defs>
+          <circle cx="80" cy="80" r="67" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <circle cx="80" cy="80" r="63" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+          <circle cx="80" cy="80" r="50" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4" opacity=".7"/>
+          <text class="svg-sans" font-size="8.4" font-weight="800" letter-spacing="1.55" fill="currentColor">
+            <textPath href="#pmRing" startOffset="0">SEA BREEZE POST · EVENING DELIVERY · 07 ·</textPath>
+          </text>
+          <text class="svg-serif" font-size="8.5" font-weight="700" letter-spacing="2.8" fill="currentColor">
+            <textPath href="#pmRingInner" startOffset="10%">海风邮局 · 日落专递</textPath>
+          </text>
+          <text class="svg-latin" x="80" y="88" text-anchor="middle" font-size="32" font-weight="700" fill="currentColor">07</text>
+          <g fill="none" stroke="currentColor" stroke-linecap="round" opacity=".85">
+            <path d="M 58 97 q 7 -6 14 0 t 14 0 t 14 0" stroke-width="2.2"/>
+            <path d="M 66 104 q 6 -5 12 0 t 12 0" stroke-width="1.8"/>
+          </g>
+        </svg>
+      </div>
+    </aside>
+
+    <div class="keyhint" aria-hidden="true">
+      <span><b>空格</b> 暂停</span><span><b>B</b> 车铃</span><span><b>1 2 3</b> 换天色</span>
+    </div>
+    <div class="side-note" aria-hidden="true">海风作伴 · 日落为邮戳</div>
+  </main>
+
+  <div class="dock" id="dock" role="group" aria-label="骑行控制台">
+    <button class="play" id="playBtn" type="button" aria-label="暂停骑行" title="暂停 / 继续（空格）">
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.4" height="16" rx="1.5" fill="currentColor"/><rect x="13.6" y="4" width="4.4" height="16" rx="1.5" fill="currentColor"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2 20 12 7 19.8V4.2Z" fill="currentColor"/></svg>
+    </button>
+
+    <div class="speedBox">
+      <div class="speedHead">
+        <label for="speed">海风速度</label>
+        <output id="speedOut" for="speed">16<small>km/h</small></output>
+      </div>
+      <input id="speed" type="range" min="0" max="100" step="1" value="42" aria-label="骑行速度" aria-valuetext="16 公里每小时" style="--fill:42%">
+    </div>
+
+    <span class="divider" aria-hidden="true"></span>
+
+    <div class="themes" role="group" aria-label="时间与天色">
+      <button class="theme-btn" type="button" data-theme-btn="dawn" aria-pressed="false" title="晨光（1）"><i class="dot"></i><span>晨光</span></button>
+      <button class="theme-btn" type="button" data-theme-btn="dusk" aria-pressed="true" title="薄暮（2）"><i class="dot"></i><span>薄暮</span></button>
+      <button class="theme-btn" type="button" data-theme-btn="night" aria-pressed="false" title="月夜（3）"><i class="dot"></i><span>月夜</span></button>
+    </div>
+
+    <span class="divider" aria-hidden="true"></span>
+
+    <div class="actions">
+      <button class="action" id="bellBtn" type="button" title="打铃（B）" aria-label="打铃">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16H6c1.6-1.3 2.2-3.1 2.2-6a3.8 3.8 0 0 1 7.6 0c0 2.9.6 4.7 2.2 6Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/><path d="M12 3v1.4"/><path d="M19.5 5.5 18.3 7M4.5 5.5 5.7 7"/></svg>
+        <span>车铃</span>
+      </button>
+      <button class="action" id="mailBtn" type="button" title="寄一封信（M）" aria-label="寄一封信">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="m3.8 7 8.2 6 8.2-6"/><path d="M8 19.5h8"/></svg>
+        <span>寄信</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const toRad = Math.PI / 180;
+
+  const poster = $('#poster');
+  const svg = $('#scene');
+  const playBtn = $('#playBtn');
+  const speedInput = $('#speed');
+  const speedOut = $('#speedOut');
+  const themeBtns = $$('.theme-btn');
+  const bellBtn = $('#bellBtn');
+  const bellHit = $('#bellHit');
+  const mailBtn = $('#mailBtn');
+  const toast = $('#toast');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileQuery = window.matchMedia('(orientation: portrait) and (max-width: 1024px)');
+
+  const THEME_TOAST = {
+    dawn: '晨光 · 海风刚刚醒来。',
+    dusk: '薄暮 · 把信送到日落里。',
+    night: '月夜 · 灯塔替我们读信。'
+  };
+
+  const BASE_SPEED = 385;
+  const WHEEL_R = 91;
+  const CRANK_R = 31;
+  const WAVE_TILE = 720;
+  const BB = { x: 770, y: 686 };
+  const BELL_POS = { x: 923, y: 459 };
+  const RIBBON_N = 14;
+
+  let playing = !reduceMotion.matches;
+  let theme = poster.dataset.theme || 'dusk';
+  let slider = Number(speedInput.value) || 42;
+  let distance = 0;
+  let crank = 0.55;
+  let clock = 0;
+  let ambientTime = 0;
+  let lastTime = performance.now();
+  let bob = 0;
+  let bellStart = -10;
+  let blinkStart = -10;
+  let blinkLength = 0.16;
+  let nextBlink = 1.4;
+  let mailActive = false;
+  let mailStart = -10;
+  let toastTimer = 0;
+
+  /* ---------- DOM refs used every frame ---------- */
+  const sceneryScroll = $('#sceneryScroll');
+  const roadScroll = $('#roadScroll');
+  const fgScroll = $('#fgScroll');
+  const laneDash = $('#laneDash');
+  const laneDash2 = $('#laneDash2');
+  const gusts = $('#gusts');
+  const gustEls = $$('.gust');
+  const gustPeriods = gustEls.map(el => String(el.getAttribute('stroke-dasharray') || '60 100').trim().split(/\s+/).reduce((a, b) => a + Number(b), 0));
+  const rearSpin = $('#rearSpin');
+  const frontSpin = $('#frontSpin');
+  const riderBob = $('#riderBob');
+  const legFarUnder = $('#legFarUnder');
+  const legFar = $('#legFar');
+  const legNearUnder = $('#legNearUnder');
+  const legNear = $('#legNear');
+  const legNearShine = $('#legNearShine');
+  const footFar = $('#footFar');
+  const footNear = $('#footNear');
+  const pedalFar = $('#pedalFar');
+  const pedalNear = $('#pedalNear');
+  const crankFarArm = $('#crankFarArm');
+  const crankFarArmHi = $('#crankFarArmHi');
+  const crankNearArmU = $('#crankNearArmU');
+  const crankNearArm = $('#crankNearArm');
+  const chainring = $('#chainring');
+  const fishTail = $('#fishTail');
+  const wingGroup = $('#wingGroup');
+  const tailFeathers = $('#tailFeathers');
+  const scarfTailA = $('#scarfTailA');
+  const scarfTailB = $('#scarfTailB');
+  const eyeOpen = $('#eyeOpen');
+  const bellEl = $('#bell');
+  const bellFx = $('#bellFx');
+  const mailPlane = $('#mailPlane');
+  const planeTrail = $('#planeTrail');
+  const planeShape = $('#planeShape');
+  const glints = $$('.glint').map(el => ({ el, base: Number(el.dataset.base) || .3, ph: Number(el.dataset.ph) || 0, sky: el.closest('.skyTheme') ? el.closest('.skyTheme').dataset.sky : '' }));
+  const gulls = $$('.gull').map((el, i) => ({ el, i, x: Number(el.dataset.x) || 0, y: Number(el.dataset.y) || 0, s: Number(el.dataset.s) || 1 }));
+
+  /* ---------- waves ---------- */
+  const WAVE_SPECS = [
+    { y: 562, amp: 2.0, len: 72,  f: 0.010, w: 2.0, o: 0.40 },
+    { y: 576, amp: 2.8, len: 90,  f: 0.016, w: 2.4, o: 0.35 },
+    { y: 597, amp: 3.8, len: 120, f: 0.026, w: 2.8, o: 0.29 },
+    { y: 630, amp: 5.1, len: 144, f: 0.040, w: 3.1, o: 0.24 },
+    { y: 668, amp: 6.0, len: 180, f: 0.058, w: 3.2, o: 0.20 },
+    { y: 700, amp: 4.0, len: 120, f: 0.074, w: 3.4, o: 0.16 }
+  ];
+  const WAVE_COLORS = { dusk: '#ffd6a0', dawn: '#ffffff', night: '#b9c8f4' };
+  const waveItems = [];
+
+  function waveD(y, amp, len) {
+    const step = len / 2;
+    const n = Math.round((1440 + WAVE_TILE * 2) / step);
+    let d = `M ${-WAVE_TILE} ${y} q ${len / 4} ${-amp} ${step} 0`;
+    for (let i = 1; i < n; i++) d += ` t ${step} 0`;
+    return d;
+  }
+
+  function buildWaves() {
+    $$('.waveTracks').forEach(group => {
+      const sky = group.dataset.sky;
+      group.innerHTML = WAVE_SPECS.map(sp =>
+        `<path d="${waveD(sp.y, sp.amp, sp.len)}" stroke="${WAVE_COLORS[sky] || '#ffffff'}" stroke-width="${sp.w}" opacity="${sp.o}"/>`
+      ).join('');
+      Array.from(group.children).forEach((el, i) => waveItems.push({ el, f: WAVE_SPECS[i].f, sky }));
+    });
+  }
+
+  /* ---------- stars ---------- */
+  function buildStars() {
+    const g = $('#starsNight');
+    if (!g) return;
+    let seed = 20261214;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const layers = ['', '', ''];
+    for (let i = 0; i < 76; i++) {
+      const x = 18 + rnd() * 1404;
+      const y = 10 + rnd() * 438;
+      if (Math.hypot(x - 1058, y - 262) < 150) continue;
+      const r = (0.65 + rnd() * 1.6).toFixed(2);
+      const o = (0.3 + rnd() * 0.62).toFixed(2);
+      layers[i % 3] += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#eef3ff" opacity="${o}"/>`;
+    }
+    const timings = ['5.2s', '6.4s', '7.6s'];
+    const delays = ['-.8s', '-2.9s', '-5.1s'];
+    g.innerHTML = layers.map((stars, i) => `<g class="starLayer" style="animation-duration:${timings[i]};animation-delay:${delays[i]}">${stars}</g>`).join('')
+      + '<g fill="#f7f9ff" opacity=".82"><path d="M 506 64 l 2.2 7.8 7.8 2.2 -7.8 2.2 -2.2 7.8 -2.2 -7.8 -7.8 -2.2 7.8 -2.2 z"/><path d="M 1284 208 l 1.7 6 6 1.7 -6 1.7 -1.7 6 -1.7 -6 -6 -1.7 6 -1.7 z"/><path d="M 780 60 l 1.5 5.2 5.2 1.5 -5.2 1.5 -1.5 5.2 -1.5 -5.2 -5.2 -1.5 5.2 -1.5 z"/></g>';
+  }
+
+  /* ---------- night fireflies ---------- */
+  const motes = [];
+  function buildMotes() {
+    const g = $('#fxLayer');
+    if (!g) return;
+    let seed = 7717;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    for (let i = 0; i < 17; i++) {
+      const baseX = 50 + rnd() * 1340;
+      const baseY = 510 + rnd() * 300;
+      const r = 0.8 + rnd() * 1.5;
+      const el = document.createElementNS(NS, 'g');
+      el.setAttribute('opacity', '0');
+      el.innerHTML = `<circle r="${(r * 4.2).toFixed(1)}" fill="#ffd88a" opacity=".22"/><circle r="${r.toFixed(1)}" fill="#fff1bd"/>`;
+      g.appendChild(el);
+      motes.push({ el, x: baseX, y: baseY, phase: rnd() * 6.283, ax: 7 + rnd() * 15, ay: 5 + rnd() * 12, sp: .3 + rnd() * .5, bl: .7 + rnd() * .9 });
+    }
+  }
+
+  /* ---------- letter plane mask ---------- */
+  let trailMaskPath = null;
+  let planeLength = 0;
+  function setupPlane() {
+    if (!planeTrail) return;
+    planeLength = planeTrail.getTotalLength();
+    const defs = svg.querySelector('defs');
+    const mask = document.createElementNS(NS, 'mask');
+    mask.setAttribute('id', 'planeMask');
+    mask.setAttribute('maskUnits', 'userSpaceOnUse');
+    const mp = document.createElementNS(NS, 'path');
+    mp.setAttribute('d', planeTrail.getAttribute('d'));
+    mp.setAttribute('fill', 'none');
+    mp.setAttribute('stroke', '#ffffff');
+    mp.setAttribute('stroke-width', '11');
+    mp.setAttribute('stroke-linecap', 'round');
+    mp.setAttribute('stroke-dasharray', `${planeLength} ${planeLength}`);
+    mp.setAttribute('stroke-dashoffset', `${planeLength}`);
+    mask.appendChild(mp);
+    defs.appendChild(mask);
+    planeTrail.setAttribute('mask', 'url(#planeMask)');
+    trailMaskPath = mp;
+  }
+
+  /* ---------- sound: a small brass bell via Web Audio ---------- */
+  let audioCtx = null;
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function bellStrike(ctx, start, freq, level) {
+    [1, 2.01, 3.04].forEach((mult, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq * mult + (i === 0 ? 0 : (i === 1 ? 22 : -18));
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(level / (i + 1.7), start + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.85 + i * 0.18);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 1.45);
+    });
+  }
+
+  function playBellSound() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.015;
+    bellStrike(ctx, t, 1760, 0.115);
+    bellStrike(ctx, t + 0.21, 1975, 0.09);
+  }
+
+  /* ---------- UI helpers ---------- */
+  function showToast(message, duration = 2400) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), duration);
+  }
+
+  function speedKmh() { return Math.round(3 + slider * 0.3); }
+
+  function setSpeed(value) {
+    slider = clamp(Math.round(Number(value) || 0), 0, 100);
+    speedInput.value = String(slider);
+    speedInput.style.setProperty('--fill', slider + '%');
+    const kmh = speedKmh();
+    speedOut.innerHTML = `${kmh}<small>km/h</small>`;
+    speedInput.setAttribute('aria-valuetext', `${kmh} 公里每小时`);
+  }
+
+  function updateGusts() {
+    const alpha = playing ? (0.07 + 0.34 * (slider / 100)) : 0.045;
+    gusts.setAttribute('opacity', alpha.toFixed(2));
+  }
+
+  function setPlaying(next, announce = false) {
+    playing = !!next;
+    poster.dataset.playing = String(playing);
+    poster.classList.toggle('motion-off', !playing && reduceMotion.matches);
+    playBtn.setAttribute('aria-label', playing ? '暂停骑行' : '继续骑行');
+    playBtn.title = playing ? '暂停 / 继续（空格）' : '继续骑行（空格）';
+    updateGusts();
+    if (announce) showToast(playing ? '出发——海风正好。' : '停一停，听会儿海。', 1600);
+  }
+
+  function setTheme(next, announce = true) {
+    if (!THEME_TOAST[next] || next === theme) return;
+    theme = next;
+    poster.dataset.theme = next;
+    themeBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.themeBtn === next)));
+    if (announce) showToast(THEME_TOAST[next], 2200);
+  }
+
+  /* ---------- actions ---------- */
+  const ripples = [];
+  function spawnRipple(delay) {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', BELL_POS.x);
+    c.setAttribute('cy', BELL_POS.y);
+    c.setAttribute('r', '12');
+    c.setAttribute('fill', 'none');
+    c.setAttribute('stroke', '#ffe08a');
+    c.setAttribute('stroke-width', '3.8');
+    c.setAttribute('opacity', '0');
+    bellFx.appendChild(c);
+    ripples.push({ el: c, start: clock + delay });
+  }
+
+  function ringBell() {
+    bellStart = clock;
+    blinkStart = clock;
+    blinkLength = 0.26;
+    nextBlink = clock + 2.2 + Math.random() * 2.2;
+    showToast('叮铃——海风签收了你的问候。', 2200);
+    playBellSound();
+    spawnRipple(0);
+    spawnRipple(0.09);
+    spawnRipple(0.19);
+  }
+
+  function sendMail() {
+    mailStart = clock;
+    mailActive = true;
+    mailPlane.setAttribute('opacity', '1');
+    showToast('第 07 封信，已托海风寄出。', 2600);
+  }
+
+  /* ---------- leg solver ---------- */
+  const HIP_NEAR = { x: 712, y: 524 };
+  const HIP_FAR = { x: 744, y: 522 };
+  const L1 = 104;
+  const L2 = 110;
+
+  function solveLeg(hip, ankle) {
+    const dx = ankle.x - hip.x;
+    const dy = ankle.y - hip.y;
+    let d = Math.hypot(dx, dy);
+    d = clamp(d, Math.abs(L1 - L2) + 1, L1 + L2 - 0.5);
+    const base = Math.atan2(dy, dx);
+    const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+    const a = Math.acos(cosA);
+    const knee = {
+      x: hip.x + L1 * Math.cos(base - a),
+      y: hip.y + L1 * Math.sin(base - a)
+    };
+    const footPoint = {
+      x: hip.x + Math.cos(base) * d,
+      y: hip.y + Math.sin(base) * d
+    };
+    return { knee, ankle: footPoint };
+  }
+
+  function updateLegs() {
+    const cx = Math.cos(crank) * CRANK_R;
+    const cy = Math.sin(crank) * CRANK_R;
+    const near = { x: BB.x + cx, y: BB.y + cy };
+    const far = { x: BB.x - cx, y: BB.y - cy };
+
+    crankNearArmU.setAttribute('x2', near.x.toFixed(2));
+    crankNearArmU.setAttribute('y2', near.y.toFixed(2));
+    crankNearArm.setAttribute('x2', near.x.toFixed(2));
+    crankNearArm.setAttribute('y2', near.y.toFixed(2));
+    crankFarArm.setAttribute('x2', far.x.toFixed(2));
+    crankFarArm.setAttribute('y2', far.y.toFixed(2));
+    crankFarArmHi.setAttribute('x2', far.x.toFixed(2));
+    crankFarArmHi.setAttribute('y2', far.y.toFixed(2));
+    pedalNear.setAttribute('transform', `translate(${near.x.toFixed(2)} ${near.y.toFixed(2)})`);
+    pedalFar.setAttribute('transform', `translate(${far.x.toFixed(2)} ${far.y.toFixed(2)})`);
+
+    const nearAnkle = { x: near.x + 2, y: near.y - 11 };
+    const farAnkle = { x: far.x + 2, y: far.y - 11 };
+    const nLeg = solveLeg(HIP_NEAR, nearAnkle);
+    const fLeg = solveLeg(HIP_FAR, farAnkle);
+
+    const nD = `M ${HIP_NEAR.x} ${HIP_NEAR.y} L ${nLeg.knee.x.toFixed(2)} ${nLeg.knee.y.toFixed(2)} L ${nLeg.ankle.x.toFixed(2)} ${nLeg.ankle.y.toFixed(2)}`;
+    const fD = `M ${HIP_FAR.x} ${HIP_FAR.y} L ${fLeg.knee.x.toFixed(2)} ${fLeg.knee.y.toFixed(2)} L ${fLeg.ankle.x.toFixed(2)} ${fLeg.ankle.y.toFixed(2)}`;
+    legNear.setAttribute('d', nD);
+    legNearUnder.setAttribute('d', nD);
+    legNearShine.setAttribute('d', `M ${HIP_NEAR.x} ${HIP_NEAR.y} L ${nLeg.knee.x.toFixed(2)} ${nLeg.knee.y.toFixed(2)}`);
+    legFar.setAttribute('d', fD);
+    legFarUnder.setAttribute('d', fD);
+
+    const tiltN = (Math.sin(crank) * 4.5).toFixed(2);
+    const tiltF = (-Math.sin(crank) * 4.5).toFixed(2);
+    footNear.setAttribute('transform', `translate(${near.x.toFixed(2)} ${(near.y - 7).toFixed(2)}) rotate(${tiltN})`);
+    footFar.setAttribute('transform', `translate(${far.x.toFixed(2)} ${(far.y - 7).toFixed(2)}) rotate(${tiltF})`);
+  }
+
+  /* ---------- scarf ribbon ---------- */
+  function ribbonPath(x0, y0, x1, y1, width, phase, amp) {
+    const top = [];
+    const bottom = [];
+    for (let i = 0; i <= RIBBON_N; i++) {
+      const u = i / RIBBON_N;
+      const cx = x0 + (x1 - x0) * u;
+      const cy = y0 + (y1 - y0) * Math.pow(u, 1.22)
+        + Math.sin(phase - u * 6.2) * amp * Math.pow(u, 1.12);
+      const w = width * (0.62 + 0.46 * Math.sin(Math.PI * Math.min(1, u * 1.25))) * (1 - 0.3 * u);
+      top.push([cx, cy - w * 0.5]);
+      bottom.push([cx, cy + w * 0.5]);
+    }
+    let d = `M ${top[0][0].toFixed(2)} ${top[0][1].toFixed(2)}`;
+    for (let i = 1; i <= RIBBON_N; i++) d += ` L ${top[i][0].toFixed(2)} ${top[i][1].toFixed(2)}`;
+    const end = top[RIBBON_N];
+    const endB = bottom[RIBBON_N];
+    d += ` L ${(x1 + 13).toFixed(2)} ${((end[1] + endB[1]) * 0.5).toFixed(2)}`;
+    for (let i = RIBBON_N; i >= 0; i--) d += ` L ${bottom[i][0].toFixed(2)} ${bottom[i][1].toFixed(2)}`;
+    return d + ' Z';
+  }
+
+  /* ---------- viewBox for portrait phones ---------- */
+  function syncViewBox() {
+    if (mobileQuery.matches) svg.setAttribute('viewBox', '380 0 795 900');
+    else svg.setAttribute('viewBox', '0 0 1440 900');
+  }
+
+  /* ---------- parallax pointer ---------- */
+  poster.addEventListener('pointermove', e => {
+    if (reduceMotion.matches || e.pointerType === 'touch') return;
+    const r = poster.getBoundingClientRect();
+    const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+    const ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+    poster.style.setProperty('--px', nx.toFixed(3));
+    poster.style.setProperty('--py', ny.toFixed(3));
+  });
+  poster.addEventListener('pointerleave', () => {
+    poster.style.setProperty('--px', '0');
+    poster.style.setProperty('--py', '0');
+  });
+
+  /* ---------- events ---------- */
+  playBtn.addEventListener('click', () => setPlaying(!playing, true));
+  speedInput.addEventListener('input', e => {
+    setSpeed(e.target.value);
+    updateGusts();
+  });
+  themeBtns.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.themeBtn)));
+  bellBtn.addEventListener('click', ringBell);
+  bellHit.addEventListener('click', e => { e.stopPropagation(); ringBell(); });
+  bellHit.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
+      e.preventDefault();
+      e.stopPropagation();
+      ringBell();
+    }
+  });
+  mailBtn.addEventListener('click', sendMail);
+
+  window.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    const target = e.target;
+    const tag = target && target.tagName ? target.tagName : '';
+    const isTextField = target && (target.isContentEditable || tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && target.type !== 'range'));
+    if (isTextField) return;
+    const onControl = target && target.closest && target.closest('button, [role="button"]');
+    if ((e.code === 'Space' || e.code === 'Enter') && onControl) return;
+    if (tag === 'INPUT' && e.code.startsWith('Arrow')) return;
+
+    switch (e.code) {
+      case 'Space':
+        e.preventDefault();
+        setPlaying(!playing, true);
+        break;
+      case 'KeyB':
+        ringBell();
+        break;
+      case 'KeyM':
+        sendMail();
+        break;
+      case 'Digit1':
+        setTheme('dawn');
+        break;
+      case 'Digit2':
+        setTheme('dusk');
+        break;
+      case 'Digit3':
+        setTheme('night');
+        break;
+      case 'ArrowLeft':
+      case 'ArrowDown':
+        e.preventDefault();
+        setSpeed(slider - 4);
+        updateGusts();
+        break;
+      case 'ArrowRight':
+      case 'ArrowUp':
+        e.preventDefault();
+        setSpeed(slider + 4);
+        updateGusts();
+        break;
+    }
+  });
+
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncViewBox);
+  else window.addEventListener('resize', syncViewBox);
+  window.addEventListener('resize', syncViewBox);
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', () => {
+      poster.classList.toggle('motion-off', !playing && reduceMotion.matches);
+    });
+  }
+
+  /* ---------- initial state ---------- */
+  buildStars();
+  buildWaves();
+  buildMotes();
+  setupPlane();
+  syncViewBox();
+  setSpeed(slider);
+  setPlaying(playing, false);
+  themeBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.themeBtn === theme)));
+  updateLegs();
+  if (typeof scarfTailA !== 'undefined') {
+    scarfTailA.setAttribute('d', ribbonPath(786, 362, 616, 314, 25, 0, 10));
+    scarfTailB.setAttribute('d', ribbonPath(782, 372, 636, 356, 21, -1, 8));
+  }
+
+  /* ---------- animation loop ---------- */
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    clock += dt;
+    const calm = reduceMotion.matches && !playing;
+    if (!calm) ambientTime += dt;
+
+    const mul = 0.18 + (slider / 100) * 1.9;
+    const motion = playing ? mul : 0;
+    const speedPx = BASE_SPEED * motion;
+    const live = playing ? mul : 0.12;
+    distance += speedPx * dt;
+    crank += (speedPx / 62) * dt;
+
+    /* scrolling layers */
+    sceneryScroll.setAttribute('transform', `translate(${(-((distance * 0.30) % 1440)).toFixed(2)} 0)`);
+    roadScroll.setAttribute('transform', `translate(${(-((distance * 0.72) % 400)).toFixed(2)} 0)`);
+    fgScroll.setAttribute('transform', `translate(${(-((distance * 1.32) % 560)).toFixed(2)} 0)`);
+    laneDash.setAttribute('stroke-dashoffset', ((distance * 0.72) % 92).toFixed(2));
+    laneDash2.setAttribute('stroke-dashoffset', ((distance * 0.9) % 44).toFixed(2));
+
+    sceneWaves();
+    for (let i = 0; i < gustEls.length; i++) {
+      const period = gustPeriods[i] || 130;
+      gustEls[i].setAttribute('stroke-dashoffset', ((distance * 0.55 + i * 13) % period).toFixed(1));
+    }
+
+    /* wheels */
+    const wheelDeg = ((distance / WHEEL_R) / toRad) % 360;
+    rearSpin.setAttribute('transform', `translate(580 700) rotate(${wheelDeg.toFixed(2)})`);
+    frontSpin.setAttribute('transform', `translate(975 700) rotate(${wheelDeg.toFixed(2)})`);
+
+    /* legs & cranks */
+    updateLegs();
+    const crankDeg = (crank / toRad) % 360;
+    chainring.setAttribute('transform', `rotate(${crankDeg.toFixed(2)} 770 686)`);
+
+    /* scarf, wing, tail, fish */
+    const speedLive = clamp(live, 0, 1.55);
+    const phaseA = ambientTime * (2.2 + 1.8 * speedLive) + distance * 0.006;
+    const droop = (1 - Math.min(1, speedLive)) * 22;
+    scarfTailA.setAttribute('d', ribbonPath(786, 362, 616, 314 + droop, 25, phaseA, 4.5 + 11 * speedLive));
+    scarfTailB.setAttribute('d', ribbonPath(782, 372, 638, 356 + droop * 0.8, 21, phaseA - 1.15, 4 + 9 * speedLive));
+
+    const wingRot = Math.sin(crank * 2 + 0.4) * 0.85 * speedLive + Math.sin(ambientTime * 2.1) * 0.22;
+    wingGroup.setAttribute('transform', `rotate(${wingRot.toFixed(2)} 750 404)`);
+    const tailRot = Math.sin(crank * 2 + 0.8) * 1.0 * speedLive + Math.sin(ambientTime * 1.7) * 0.2;
+    tailFeathers.setAttribute('transform', `rotate(${tailRot.toFixed(2)} 632 500)`);
+    const fishRot = Math.sin(ambientTime * 6 + distance * 0.025) * (4 + 5 * Math.min(1.3, live));
+    fishTail.setAttribute('transform', `rotate(${fishRot.toFixed(2)} 1068 436)`);
+
+    /* bell motion */
+    const bt = clock - bellStart;
+    let bellHop = 0;
+    let bellAngle = 0;
+    if (bt >= 0 && bt < 1.1) {
+      const decay = Math.exp(-bt * 5.2);
+      bellAngle = Math.sin(bt * 38) * 0.27 * decay;
+      bellHop = Math.abs(Math.sin(bt * 20)) * 2.8 * Math.exp(-bt * 6.2);
+    }
+    bellEl.setAttribute('transform', `rotate(${bellAngle.toFixed(3)} ${BELL_POS.x} 458)`);
+
+    /* body bob */
+    const bobTarget = playing ? Math.sin(crank * 2) * 2.2 * Math.min(1.3, mul) : 0;
+    bob += (bobTarget - bob) * Math.min(1, dt * 10);
+    const pitch = playing ? Math.sin(crank) * 0.32 * Math.min(1.2, mul) : 0;
+    riderBob.setAttribute('transform', `translate(0 ${(-bob - bellHop).toFixed(2)}) rotate(${pitch.toFixed(2)} 790 700)`);
+
+    /* blink */
+    if (!calm && clock > nextBlink && (clock - blinkStart) > blinkLength + 0.2) {
+      blinkStart = clock;
+      blinkLength = 0.16;
+      nextBlink = clock + 2.2 + Math.random() * 3.6;
+    }
+    let eyeScale = 1;
+    const sinceBlink = clock - blinkStart;
+    if (sinceBlink >= 0 && sinceBlink < blinkLength) {
+      const p = sinceBlink / blinkLength;
+      eyeScale = Math.max(0.08, Math.abs(1 - 2 * p));
+    }
+    if (eyeScale > 0.995) eyeOpen.removeAttribute('transform');
+    else eyeOpen.setAttribute('transform', `translate(898 284) scale(1 ${eyeScale.toFixed(3)}) translate(-898 -284)`);
+
+    /* ripples */
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      const age = clock - rp.start;
+      if (age < 0) { rp.el.setAttribute('opacity', '0'); continue; }
+      const p = age / 0.85;
+      if (p >= 1) { rp.el.remove(); ripples.splice(i, 1); continue; }
+      rp.el.setAttribute('r', (13 + p * 86).toFixed(2));
+      rp.el.setAttribute('opacity', ((1 - p) * 0.88).toFixed(3));
+      rp.el.setAttribute('stroke-width', (4 - p * 2.4).toFixed(2));
+    }
+
+    /* shimmer, gulls, fireflies */
+    for (const g of glints) {
+      if (g.sky !== theme) continue;
+      g.el.setAttribute('opacity', (g.base * (0.72 + 0.28 * Math.sin(ambientTime * 1.7 + g.ph))).toFixed(3));
+    }
+    for (const g of gulls) {
+      const drift = Math.sin(ambientTime * 0.18 + g.i * 1.7) * 11;
+      const lift = g.s * (13 + 7 * Math.sin(ambientTime * 4.3 + g.i * 1.2));
+      const x = g.x + drift;
+      const y = g.y;
+      const w = 28 * g.s;
+      g.el.setAttribute('d', `M ${(x - w).toFixed(1)} ${y.toFixed(1)} Q ${(x - w * 0.5).toFixed(1)} ${(y - lift).toFixed(1)} ${x.toFixed(1)} ${(y + 3.5 * g.s).toFixed(1)} Q ${(x + w * 0.5).toFixed(1)} ${(y - lift).toFixed(1)} ${(x + w).toFixed(1)} ${y.toFixed(1)}`);
+    }
+    if (theme === 'night') {
+      for (const m of motes) {
+        const x = m.x + Math.sin(ambientTime * m.sp + m.phase) * m.ax;
+        const y = m.y + Math.cos(ambientTime * m.sp * 0.8 + m.phase * 1.3) * m.ay;
+        m.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        m.el.setAttribute('opacity', (0.16 + 0.78 * (0.5 + 0.5 * Math.sin(ambientTime * m.bl + m.phase))).toFixed(2));
+      }
+    }
+
+    /* letter plane */
+    if (mailActive) {
+      const p = (clock - mailStart) / 2.9;
+      if (p >= 1) {
+        mailActive = false;
+        mailPlane.setAttribute('opacity', '0');
+      } else {
+        const pp = clamp(p, 0, 1);
+        const pos = planeTrail.getPointAtLength(planeLength * pp);
+        const pos2 = planeTrail.getPointAtLength(Math.min(planeLength, planeLength * pp + 4));
+        const ang = Math.atan2(pos2.y - pos.y, pos2.x - pos.x) / toRad;
+        const scale = 1.1 + pp * 0.28;
+        planeShape.setAttribute('transform', `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${scale.toFixed(2)})`);
+        mailPlane.setAttribute('opacity', String(pp < 0.08 ? pp / 0.08 : pp > 0.88 ? (1 - pp) / 0.12 : 1));
+        if (trailMaskPath) trailMaskPath.setAttribute('stroke-dashoffset', (planeLength * (1 - pp)).toFixed(1));
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function sceneWaves() {
+    for (const w of waveItems) {
+      if (w.sky !== theme) continue;
+      const off = (distance * w.f) % WAVE_TILE;
+      w.el.setAttribute('transform', `translate(${-off.toFixed(2)} 0)`);
+    }
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
