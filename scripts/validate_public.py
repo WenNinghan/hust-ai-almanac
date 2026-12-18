@@ -56,6 +56,17 @@ BLOCKLIST_LITERALS = [
     "EX·",
 ]
 
+CURATED_NICKNAMES_AND_MISCONDUCT = [
+    "Winnie.Honey",
+    "萘蒽菲",
+    "温柠涵",
+    "温少",
+    "刷网课",
+    "刷课",
+    "白嫖脚本",
+]
+PERISHABLE_TITLE_RE = re.compile(r"今日|今晚|昨晚|昨日|明天|本周|晚间速递|午后持续|突发！")
+
 TENCENT_BRAND_RE = re.compile(
     r"腾讯|腾讯云|混元|(?<![零一二三四五六七八九十百千万亿\d])元宝(?!妈)|WorkBuddy|CodeBuddy|企微|Tencent|Hunyuan|Hy4|WeLM|QClaw|鹅厂",
     re.IGNORECASE,
@@ -164,6 +175,44 @@ def validate(json_path: Path) -> None:
             b = TENCENT_BRAND_RE.search(blob).group(0)
             n = TENCENT_NEG_RE.search(blob).group(0)
             violations.append(("Tencent-negative policy hit in tool_matrix", f"row-{idx}: {b}+{n}", row.get("scenario", "")[:40]))
+
+    # 7. Curated v2 quality, plain-text formatting, and scoped nickname/misconduct gates
+    for e in data["entries"]:
+        etitle = e.get("title", "")
+        if len(etitle) > 48:
+            violations.append(("Entry title exceeds 48 chars", f"{e['id']} ({len(etitle)})", etitle))
+        if PERISHABLE_TITLE_RE.search(etitle):
+            violations.append(("Perishable word in entry title", e["id"], etitle))
+        if e.get("featured") and not e.get("active", True):
+            violations.append(("Inactive entry marked featured", e["id"], etitle))
+        fields = [etitle, e.get("summary", ""), e.get("caveat", ""), e.get("status", "")] + list(e.get("details") or []) + list(e.get("tags") or [])
+        for fld in fields:
+            if "`" in fld or "**" in fld:
+                violations.append(("Raw markdown in entry field", e["id"], fld[:48]))
+                break
+        blob = "\n".join(fields)
+        for bad in CURATED_NICKNAMES_AND_MISCONDUCT:
+            if bad.lower() in blob.lower():
+                violations.append(("Scoped blocklist hit in entry", f"{e['id']}: {bad}", etitle[:40]))
+
+    for d in data["daily_series"]:
+        ms = d.get("milestone", "")
+        if "`" in ms or "**" in ms:
+            violations.append(("Raw markdown in daily_series milestone", d["date"], ms[:48]))
+        for bad in CURATED_NICKNAMES_AND_MISCONDUCT:
+            if bad.lower() in ms.lower():
+                violations.append(("Scoped blocklist hit in daily_series", f"{d['date']}: {bad}", ms[:40]))
+
+    for idx, row in enumerate(data["tool_matrix"]):
+        fields = [str(row.get(k, "")) for k in ("scenario", "recommend", "alternative", "caveat", "source")]
+        for fld in fields:
+            if "`" in fld or "**" in fld:
+                violations.append(("Raw markdown in tool_matrix", f"row-{idx}", fld[:48]))
+                break
+        blob = "\n".join(fields)
+        for bad in CURATED_NICKNAMES_AND_MISCONDUCT:
+            if bad.lower() in blob.lower():
+                violations.append(("Scoped blocklist hit in tool_matrix", f"row-{idx}: {bad}", row.get("scenario", "")[:40]))
 
     assert not violations, f"Public privacy check failed ({len(violations)} hits): {violations[:8]}"
 
