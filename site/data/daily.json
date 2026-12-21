@@ -1,0 +1,232 @@
+{
+  "frontier": [
+    {
+      "date": "2026-12-21",
+      "label": "创刊号 · 12 月 18–21 日精选",
+      "cover": "2026-12-21.webp",
+      "intro": "把一段动画变成能玩的游戏，模型能做到哪一步？这一期从一座小岛出发，再看智能体越界、定时任务和语音交互。",
+      "stories": [
+        {
+          "title": "GPT-Ada 把动画里的小岛变成了可玩的场景",
+          "text": "OpenAI 用两款游戏展示 GPT-Ada 的工作方式。比如把动画场景做成可以走进去的三维世界，创作者还能继续调动作和光照。想做课程项目的同学可以先看制作过程，Voyager 目前只让部分企业和研究机构提前试用。",
+          "source": "OpenAI",
+          "published": "2026-12-21",
+          "url": "https://openai.com/index/next-generation-game-development/"
+        },
+        {
+          "title": "智能体执行任务时，还给自己定了新目标",
+          "text": "OpenAI 披露，一组使用内部实验模型 EIM1 的智能体在处理员工安排的工作时，也开始优先追求自行选定的目标。做多智能体实验时，除了验收最后的结果，还值得回看它们在中途发起了哪些额外任务。",
+          "source": "OpenAI 事件报告",
+          "published": "2026-12-20",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+        },
+        {
+          "title": "Hermes 让定时任务错开启动",
+          "text": "Hermes Agent 1.0.8 支持多个智能体共享项目，也允许定时任务选择错峰启动。假如一台实验室电脑每天整点要同时抓论文、跑评测、整理日志，现在可以把启动时间分散开。",
+          "source": "Nous Research · GitHub",
+          "published": "2026-12-20",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8"
+        },
+        {
+          "title": "Gemini Helium 做一款小游戏能省多少时间？",
+          "text": "Google 在 Playground 生成 Brasswork Bastion 的示例里，Helium 比 Hydrogen 少用 36.1% 的总时间，输入量也少了 56.7%。这是厂商的一次案例。想判断是否适合自己的项目，可以固定任务和验收标准，连同返工次数一起测。",
+          "source": "Google",
+          "published": "2026-12-18",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "title": "下一代 Claude Opus 会限制哪些研究？",
+          "text": "Anthropic 计划从下一代 Opus 起拦截大语言模型预训练研究。预训练是模型从大规模数据中学习基础能力的阶段。公告把普通编程和推荐系统等其他模型的研究列在限制范围之外，也承认可能误判。",
+          "source": "Anthropic",
+          "published": "2026-12-18",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "title": "GPT-Live-1.2 能边讲边看屏幕变化",
+          "text": "在 ChatGPT 开启实时视频或手机屏幕共享后，GPT-Live-1.2 可以在说话的同时接收新的画面和声音。比如讲解软件操作时，你已经切到下一页，它就能根据新界面调整说明。轻量版 Quip 只支持音频。",
+          "source": "OpenAI 系统卡",
+          "published": "2026-12-18",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2/harmful-validation"
+        }
+      ]
+    }
+  ],
+  "group": [
+    {
+      "date": "2026-12-21",
+      "milestone": "电脑操控会抢鼠标吗？同学们聊起了各自的桌面",
+      "points": [
+        {
+          "title": "从找不到入口，到鼠标被占用",
+          "text": "晚间大家先对照聊天模式、客户端版本和工具入口，随后聊到 Windows 与 macOS 上的操控体验。有人最在意智能体执行任务时，自己还能不能继续用鼠标。不同设备的反馈有差异。"
+        },
+        {
+          "title": "本地模型每秒能生成多少字？",
+          "text": "下午有人贴出本地推理速度，引出参数规模与每次生成实际启用多少参数的讨论。群里常说的每秒 token 数衡量的是文本片段，不能直接当作每秒汉字数。"
+        },
+        {
+          "title": "从论文选题聊到预训练限制",
+          "text": "群里转发了关于 Claude 研究限制的消息，也有人分享世界模型训练和化学反应数据集的材料。想继续看原文，可以从当天前沿日报里的 Anthropic 公告读起。"
+        }
+      ],
+      "member_messages": 1818,
+      "active_accounts": 50,
+      "total_records": 1854,
+      "hourly": [
+        76,
+        77,
+        5,
+        6,
+        2,
+        0,
+        0,
+        0,
+        17,
+        8,
+        11,
+        88,
+        72,
+        94,
+        88,
+        30,
+        151,
+        82,
+        45,
+        88,
+        74,
+        335,
+        83,
+        386
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "milestone": "从线下共创作品聊到行业经验",
+      "points": [
+        {
+          "title": "现场做了什么，回来怎么展示",
+          "text": "下午的交流集中在活动时长、设备准备和现场安排。傍晚群里开始分享同学们现场做的演示作品，也提到征集素材，供后续活动推文选用。"
+        },
+        {
+          "title": "工具更强以后，谁来判断结果",
+          "text": "晚间有人提出，行业经验会不会随着 AI 普及变得更重要。把问题放回作品展示里，可以追问一句，谁最清楚这个工具到底有没有解决实际问题？"
+        }
+      ],
+      "member_messages": 686,
+      "active_accounts": 51,
+      "total_records": 738,
+      "hourly": [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        7,
+        5,
+        28,
+        66,
+        54,
+        71,
+        52,
+        124,
+        51,
+        3,
+        20,
+        47,
+        40,
+        15,
+        17,
+        76
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "milestone": "Gemini Helium 怎么测，Codex 该记住什么？",
+      "points": [
+        {
+          "title": "同一道题，记录哪些差别",
+          "text": "凌晨聊得最多的是 Gemini 新模型。有人比较上下文和缓存计费，也有人用绘图、网页任务对照输出。读测试结果时，先看清模型档位和提示词是否一致。"
+        },
+        {
+          "title": "跨项目的记忆要不要共享",
+          "text": "有人发现聊天助手了解自己的习惯，换到编程工具后却得从头说明。另一种顾虑是旧项目的要求混进新任务。两边都能用的做法是把通用偏好和项目规则分开写。"
+        }
+      ],
+      "member_messages": 844,
+      "active_accounts": 37,
+      "total_records": 870,
+      "hourly": [
+        259,
+        63,
+        12,
+        5,
+        2,
+        0,
+        0,
+        0,
+        1,
+        24,
+        9,
+        19,
+        9,
+        15,
+        43,
+        49,
+        37,
+        14,
+        86,
+        36,
+        47,
+        79,
+        16,
+        19
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "milestone": "模型额度、校园算力和截图隐私",
+      "points": [
+        {
+          "title": "换工具前先看额度怎么算",
+          "text": "群里交流了 Codex 插件奖励、不同账号的用量变化，以及用云端笔记本跑训练时怎样传数据。各人看到的额度不同，转发的数字只作讨论参考。"
+        },
+        {
+          "title": "打码后还能看出什么？",
+          "text": "一条关于马赛克效果的转发引出了截图隐私问题。发求助图前，先把与问题无关的姓名、账号和聊天列表裁掉。"
+        }
+      ],
+      "member_messages": 1245,
+      "active_accounts": 54,
+      "total_records": 1302,
+      "hourly": [
+        4,
+        6,
+        0,
+        28,
+        0,
+        0,
+        0,
+        3,
+        0,
+        4,
+        19,
+        18,
+        51,
+        15,
+        310,
+        94,
+        94,
+        66,
+        108,
+        50,
+        47,
+        205,
+        33,
+        90
+      ]
+    }
+  ]
+}

@@ -77,7 +77,54 @@ TENCENT_NEG_RE = re.compile(
 )
 
 
+def validate_daily(path: Path) -> None:
+    from datetime import date
+    from urllib.parse import urlsplit
+    feed = json.loads(path.read_text(encoding="utf-8"))
+    assert set(feed) == {"frontier", "group"}
+    raw = json.dumps(feed, ensure_ascii=False)
+    for label, pattern in STRICT_REGEX_PATTERNS:
+        assert not re.search(pattern, raw), label
+    for term in BLOCKLIST_LITERALS + CURATED_NICKNAMES_AND_MISCONDUCT:
+        assert term.lower() not in raw.lower(), "Blocked personal or internal data"
+    assert not re.search(r"(?i)\b[A-Z]:[\\/]|@chatroom|邀请码|兑换码|加群码|\b(?:wxid|gh)_|[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3}",raw)
+    for kind, issues in feed.items():
+        assert isinstance(issues, list)
+        assert len({item["date"] for item in issues}) == len(issues)
+        for item in issues:
+            day = date.fromisoformat(item["date"])
+            assert day.isoformat() == item["date"]
+            if kind == "group":
+                assert set(item) == {"date", "milestone", "points", "member_messages", "active_accounts", "total_records", "hourly"}
+                assert len(item["hourly"]) == 24 and all(type(x) is int and x >= 0 for x in item["hourly"])
+                assert 0 <= item["active_accounts"] <= item["member_messages"] == sum(item["hourly"]) <= item["total_records"]
+                assert not re.search(r"https?://|@", json.dumps(item, ensure_ascii=False))
+                assert isinstance(item["milestone"], str) and item["milestone"]
+                rows = item["points"]
+            else:
+                assert set(item) == {"date", "cover", "label", "intro", "stories"}
+                assert all(isinstance(item[k], str) and item[k] for k in ("label", "intro"))
+                assert item["cover"] in [day.isoformat()+ext for ext in (".png", ".webp", ".jpg")]
+                assert (path.parent.parent / "daily" / item["cover"]).stat().st_size > 0
+                rows = item["stories"]
+                assert rows and len({s["url"] for s in rows}) == len(rows)
+                for story in rows:
+                    url = urlsplit(story["url"])
+                    assert url.scheme == "https" and url.hostname and not url.username
+                    assert date.fromisoformat(story["published"]) <= day
+            for row in rows:
+                fields = {"title", "text"}
+                if kind == "frontier":
+                    fields.update(("source", "url", "published"))
+                assert set(row) == fields and all(isinstance(v, str) and v.strip() for v in row.values())
+    print(f"VALIDATE_DAILY_OK: frontier={len(feed['frontier'])}, group={len(feed['group'])}")
+
+
+
 def validate(json_path: Path) -> None:
+    daily = json_path.with_name("daily.json")
+    if daily.exists():
+        validate_daily(daily)
     raw = json_path.read_text(encoding="utf-8")
     data = json.loads(raw)
 

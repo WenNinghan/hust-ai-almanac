@@ -769,15 +769,19 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    const isSecondaryView = state.view === "matrix" || state.view === "pulse";
+    const inMore = state.view === "matrix" || state.view === "pulse";
+    const isSecondaryView = inMore || state.view === "daily";
     const moreBtn = $("more-views-btn");
     const moreLbl = $("more-views-label");
-    if (moreBtn) moreBtn.classList.toggle("active", isSecondaryView);
+    if (moreBtn) moreBtn.classList.toggle("active", inMore);
     if (moreLbl) {
       moreLbl.textContent =
         state.view === "pulse" ? "活跃趋势" : state.view === "matrix" ? "选型矩阵" : "更多";
     }
 
+    if (state.view !== "daily" && location.hash.startsWith("#daily")) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
     const shell = $("app-shell");
     if (shell) shell.classList.toggle("is-fullwidth", isSecondaryView);
 
@@ -858,6 +862,13 @@
     const loadWrap = $("load-more-wrap");
     const loadBtn = $("load-more-btn");
     if (!feed) return;
+
+    if (state.view === "daily") {
+      emptyEl?.classList.add("hidden");
+      loadWrap?.classList.add("hidden");
+      renderDaily(feed);
+      return;
+    }
 
     if (state.view === "pulse") {
       if (emptyEl) emptyEl.classList.add("hidden");
@@ -2217,6 +2228,11 @@
       tab.addEventListener("click", () => {
         clearTimeout(state.highlightTimer);
         state.highlightMatrixScenario = null;
+        if (tab.dataset.view === "daily") {
+          setMoreMenuOpen(false);
+          location.hash = "#daily/frontier";
+          return;
+        }
         state.view = tab.dataset.view || "archive";
         setMoreMenuOpen(false);
         resetPageLimit();
@@ -2423,6 +2439,74 @@
     });
   }
 
+  // Two independently dated editions. An undated link always selects the latest issue.
+  function readDailyRoute() {
+    const route = /^#daily(?:\/(frontier|group)(?:\/(\d{4}-\d{2}-\d{2}))?)?$/.exec(location.hash);
+    if (!route) return false;
+    state.view = "daily";
+    state.edition = route[1] || "frontier";
+    state.issueDate = route[2] || "";
+    return true;
+  }
+
+  function renderDaily(feed) {
+    const e = escHtml;
+    const group = state.edition === "group";
+    const title = group ? "每日群消息总结" : "全球 AI 前沿日报";
+    const list = group ? state.data.daily_series.filter(d => d.milestone) : (state.daily?.frontier || []);
+    const issues = [...list].sort((a,b) => b.date.localeCompare(a.date));
+    const issue = state.issueDate ? issues.find(d => d.date === state.issueDate) : issues[0];
+    const link = (date) => "#daily/" + state.edition + "/" + date;
+    const tabs = ["frontier","group"].map((key,i) =>
+      `<a href="#daily/${key}" aria-current="${key === state.edition ? "page" : "false"}">${i ? "群消息总结" : "AI 前沿日报"}</a>`).join("");
+    const picker = issues.map(d => `<option ${d === issue ? "selected" : ""}>${e(d.date)}</option>`).join("");
+    let body = "", share = "";
+    if (issue) {
+      const stats = group ? `${formatNum(issue.member_messages)} 条成员消息 · ${issue.active_accounts} 个发言账号` : issue.label;
+      const intro = group ? issue.milestone : issue.intro;
+      const items = group ? issue.points || [] : issue.stories;
+      const art = !group && /^\d{4}-\d{2}-\d{2}\.(png|webp|jpg)$/.test(issue.cover)
+        ? `<img class="gaz-art" src="daily/${issue.cover}" alt="" fetchpriority="high">` : "";
+      const rows = items.map((item,i) => {
+        const source = !group && /^https:\/\//i.test(item.url)
+          ? `<a href="${e(item.url)}" target="_blank" rel="noopener noreferrer">${e(item.source)} ↗</a> · ${e(item.published)}` : "";
+        return `<article><span class="gaz-num mono">${String(i+1).padStart(2,"0")}</span>
+          <div><h3>${e(item.title)}</h3><p>${e(item.text)}</p>${source ? `<footer>${source}</footer>` : ""}</div></article>`;
+      }).join("");
+      body = `<header><div><span class="gaz-meta">${e(issue.date)}　/　${e(stats)}</span><h1>${title}</h1>
+        <p>${e(intro)}</p></div>${art}</header>
+        <div class="gaz-tools"><span>${group ? (items.length ? "主群讨论选编 · 不含系统通知与拍一拍" : "主群历史摘要 · 归档时统计") : "来源日期见各条原文"}</span>
+        <button type="button" id="gaz-copy">${ICONS.copy} 复制群聊文案</button></div>
+        <div class="gaz-list">${rows}</div>`;
+      share = [`【${title} · ${issue.date}】`, group ? stats : "", intro, "",
+        ...items.map((item,i) => `${i+1}. ${group ? item.text : item.title}`),
+        "", (group ? "讨论选编 " : "详情与原文 ") + new URL(link(issue.date), location.href).href
+      ].filter((v, i) => i !== 1 || v).join("\n");
+    } else {
+      body = '<p>该期暂不可用。可选择其他日期，或稍后刷新。</p>';
+    }
+    feed.innerHTML = `<section class="gaz"><div class="gaz-nav"><nav aria-label="日报栏目">${tabs}</nav>
+      ${picker ? `<select aria-label="选择日报日期" id="gaz-day">${issue ? "" : '<option selected disabled>选择日期</option>'}${picker}</select>` : ""}
+      </div>${body}</section>`;
+    $("gaz-day")?.addEventListener("change", ev => { location.hash = link(ev.target.value); });
+    $("gaz-copy")?.addEventListener("click", ev => copyText(share, ev.currentTarget, "已复制"));
+  }
+
+  async function loadDaily(data) {
+    try {
+      const res = await fetch("data/daily.json", {cache:"no-cache"});
+      if (!res.ok) return;
+      const daily = await res.json();
+      const days = new Map(data.daily_series.map(day => [day.date, day]));
+      for (const day of daily.group) days.set(day.date, day);
+      data.daily_series = [...days.values()].sort((a,b) => a.date.localeCompare(b.date));
+      state.daily = daily;
+    } catch {
+      // Keep the knowledge base and its historical summaries accessible offline.
+    }
+  }
+
+
   async function boot() {
     initTheme();
     bindEvents();
@@ -2436,7 +2520,17 @@
       state.catMap = new Map((data.categories || []).map((c) => [c.id, c]));
       state.entryMap = new Map((data.entries || []).map((e) => [e.id, e]));
 
+      await loadDaily(data);
       hydrateMeta();
+      readDailyRoute();
+      window.addEventListener("hashchange", () => {
+        if (!readDailyRoute()) {
+          if (state.view !== "daily") return;
+          state.view = "archive";
+        }
+        renderWorkspace();
+        window.scrollTo(0,0);
+      });
       renderWorkspace();
 
       const readMatch = /^#read=(.+)$/i.exec(window.location.hash || "");
