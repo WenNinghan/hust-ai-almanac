@@ -1,6 +1,70 @@
 {
   "frontier": [
     {
+      "date": "2026-12-22",
+      "label": "午间版 · 北京时间 12:08 截稿",
+      "cover": "2026-12-22.webp",
+      "intro": "从宇宙膨胀到粒子模拟，物理学家把哪些工作交给了 AI？另看 Kimi 首款 Flash、Claude 免费版更新，以及一张显卡跑大模型的实测。",
+      "stories": [
+        {
+          "title": "GPT-Ada 参与两项物理研究",
+          "text": "宇宙加速膨胀的模型受到扰动后，还能恢复稳定吗？一组物理学家用 GPT-Ada 协助建模和检验。另一项工作把空间划成网格、让时间连续，为模拟粒子相互作用提出新方法。两篇都是预印本，结论仍待同行检验。",
+          "source": "OpenAI",
+          "published": "2026-12-21",
+          "url": "https://openai.com/index/gpt-ada-physics/"
+        },
+        {
+          "title": "Kimi K3.2 Flash 开始推送",
+          "text": "月之暗面首款 Flash 模型支持百万词元上下文，能读图片和视频。Kimi 网页端、App 和编程工具陆续开放，API 和模型权重计划在未来几周推出。",
+          "source": "月之暗面",
+          "published": "2026-12-22",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+        },
+        {
+          "title": "免费版换用 Sonnet 5.6",
+          "text": "Anthropic 把 Claude 免费版默认模型换成了 Sonnet 5.6。同日发布的 Opus 5.6 侧重读懂复杂图表、模拟和三维场景，定价与上一代相同。",
+          "source": "Anthropic",
+          "published": "2026-12-21",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "title": "Copilot 小范围试用 Ada",
+          "text": "GitHub 向部分客户开放 GPT-Ada 预览。获邀用户可以在 VS Code、命令行和移动端等入口选用它，尝试让多个智能体一起排查大型项目里的故障。",
+          "source": "GitHub",
+          "published": "2026-12-21",
+          "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+        },
+        {
+          "title": "12GB 显存怎么跑起 249GB 的模型？",
+          "text": "据 IT之家报道，Magnitude 团队把 DeepSeek 的常用参数放进显存，其余分放内存和固态硬盘。RTX 3060 每秒能输出约 6 个词元，读完 4,000 个输入词元仍要约 30 秒。",
+          "source": "IT之家",
+          "published": "2026-12-22",
+          "url": "https://www.ithome.com/1/045/534.htm"
+        },
+        {
+          "title": "研究电脑操作，先让每次点击都可查",
+          "text": "英伟达开源 NOCA 实验工具。研究者能在隔离环境中让智能体操作桌面和浏览器，分别更换规划与执行模型，再对照审批记录、操作轨迹和最终结果。",
+          "source": "NVIDIA · GitHub",
+          "published": "2026-12-21",
+          "url": "https://github.com/NVIDIA/NOCA"
+        },
+        {
+          "title": "Claude 与其他智能体协作时该怎么做？",
+          "text": "Anthropic 更新了用于训练 Claude 的行为准则，补充多智能体协作指引。新版按 CC0 发布，可供团队设计自己的协作规范。官方预计对话变化不大。",
+          "source": "Anthropic",
+          "published": "2026-12-21",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+        },
+        {
+          "title": "浙江黄龙岛试行 AI 会员计划",
+          "text": "据 IT之家报道，嵊泗县与阿里公益、千问办公宣布合作。按规则预约登岛的游客可申领一年千问办公会员，长期旅居的创业者还可另行申请专项支持。",
+          "source": "IT之家",
+          "published": "2026-12-22",
+          "url": "https://www.ithome.com/1/045/545.htm"
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "label": "创刊号 · 12 月 18–21 日精选",
       "cover": "2026-12-21.webp",
