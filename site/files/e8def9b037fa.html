@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FORM / ATELIER — 极限建模实验室</title>
+<style>
+:root{
+  --bg:#06080c;
+  --panel:rgba(11,14,20,.72);
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.18);
+  --txt:#eef2f7;
+  --dim:#8b95a6;
+  --faint:#596274;
+  --accent:#7dd3fc;
+  --accent-rgb:125,211,252;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#gl.dragging{cursor:grabbing}
+#fallback{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#0f1b2b,#06080c 70%)}
+#fallback.show{display:flex}
+
+/* 细腻的暗角与顶部光晕层 */
+.veil{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 42%,transparent 42%,rgba(3,5,9,.42) 100%),
+  linear-gradient(180deg,rgba(4,6,10,.55) 0%,transparent 16%,transparent 82%,rgba(4,6,10,.65) 100%)}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 顶栏 */
+header{position:fixed;top:0;left:0;right:0;height:76px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;z-index:10;pointer-events:none;animation:rise .9s .1s both}
+.brand{display:flex;align-items:center;gap:14px;pointer-events:auto}
+.mark{width:34px;height:34px;border:1px solid rgba(var(--accent-rgb),.45);border-radius:9px;display:grid;place-items:center;color:var(--accent);font-size:17px;box-shadow:0 0 24px rgba(var(--accent-rgb),.14),inset 0 0 14px rgba(var(--accent-rgb),.08);transition:color .5s,border-color .5s,box-shadow .5s}
+.brand-title{font-family:var(--mono);font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--txt)}
+.brand-sub{font-size:11px;color:var(--dim);letter-spacing:.08em;margin-top:3px}
+.status{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);pointer-events:auto}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes rise{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+/* 左侧控制台 */
+.panel{position:fixed;left:26px;top:96px;bottom:76px;width:274px;z-index:10;display:flex;flex-direction:column;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;animation:slideIn 1s .2s both;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.panel.collapsed{transform:translateX(calc(-100% - 34px));opacity:0;pointer-events:none}
+.panel-scroll{overflow-y:auto;overflow-x:hidden;padding:18px 20px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+.panel-scroll::-webkit-scrollbar{width:4px}
+.panel-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:4px}
+.sec+.sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sec-num{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.16em;transition:color .5s}
+.sec-name{font-size:11px;letter-spacing:.12em;color:var(--dim)}
+
+/* 模型卡片 */
+.models{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcard{position:relative;text-align:left;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:11px 10px 10px;cursor:pointer;transition:.25s;color:var(--txt);font-family:inherit;overflow:hidden}
+.mcard:hover{background:rgba(255,255,255,.055);border-color:var(--line-strong);transform:translateY(-1px)}
+.mcard.active{background:rgba(var(--accent-rgb),.10);border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 22px rgba(var(--accent-rgb),.10),inset 0 0 18px rgba(var(--accent-rgb),.05)}
+.mcard .idx{font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.1em}
+.mcard.active .idx{color:var(--accent)}
+.mcard .cn{font-size:12px;font-weight:600;margin-top:5px;letter-spacing:.03em}
+.mcard .en{font-family:var(--mono);font-size:8px;color:var(--faint);letter-spacing:.08em;margin-top:3px}
+.mcard .ico{position:absolute;right:9px;top:9px;width:16px;height:16px;opacity:.5}
+.mcard.active .ico{opacity:1}
+
+/* 材质 */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.swatch{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:9px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;transition:.25s;color:var(--dim);font-family:inherit}
+.swatch:hover{border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+.swatch.active{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.08);color:var(--txt)}
+.swatch .orb{width:24px;height:24px;border-radius:50%;box-shadow:inset -4px -5px 8px rgba(0,0,0,.6),inset 3px 3px 6px rgba(255,255,255,.45),0 2px 10px rgba(0,0,0,.4)}
+.swatch span{font-size:9px;letter-spacing:.06em}
+
+/* 滑块 */
+.slider{margin-bottom:8px}
+.slider:last-child{margin-bottom:0}
+.slider-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.slider-label{font-size:11px;color:var(--dim);letter-spacing:.04em}
+.slider-val{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.05s;transition:color .5s}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent;cursor:ew-resize;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.75) var(--p,50%),rgba(255,255,255,.13) var(--p,50%))}
+input[type=range]::-moz-range-track{height:2px;border-radius:2px;background:rgba(255,255,255,.13)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--accent);margin-top:-4.5px;box-shadow:0 0 12px rgba(var(--accent-rgb),.65);transition:transform .16s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.28)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+
+/* 显影模式 */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode{font-family:var(--mono);font-size:9px;letter-spacing:.09em;padding:8px 6px;text-align:center;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--dim);cursor:pointer;transition:.2s}
+.mode:hover{color:var(--txt);border-color:var(--line-strong)}
+.mode.active{color:var(--accent);border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.09)}
+.mode.wide{grid-column:span 2}
+
+/* 展开按钮 */
+#expandBtn{position:fixed;left:26px;top:96px;z-index:11;width:40px;height:40px;border-radius:11px;background:var(--panel);border:1px solid var(--line);color:var(--accent);backdrop-filter:blur(18px);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:16px;transition:.25s}
+#expandBtn:hover{border-color:var(--accent);transform:translateX(2px)}
+#expandBtn.show{display:flex}
+#collapseBtn{position:absolute;right:12px;top:12px;width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--dim);cursor:pointer;font-size:13px;line-height:1;transition:.2s;z-index:2}
+#collapseBtn:hover{color:var(--txt);border-color:var(--line-strong)}
+
+/* 右上 HUD */
+.hud{position:fixed;right:26px;top:96px;z-index:10;width:202px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 50px rgba(0,0,0,.35);animation:rise .9s .3s both}
+.hud-title{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--faint);margin-bottom:12px;display:flex;justify-content:space-between}
+.hud-row{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:var(--dim);margin-bottom:8px}
+.hud-row:last-child{margin-bottom:0}
+.hud-row b{font-family:var(--mono);font-size:11px;color:var(--txt);font-weight:500;letter-spacing:.04em}
+.hud-row b.hi{color:var(--accent);transition:color .5s}
+.hud-bar{height:2px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:12px;overflow:hidden}
+.hud-bar i{display:block;height:100%;background:var(--accent);width:60%;transition:width .4s,background .5s;box-shadow:0 0 10px var(--accent)}
+
+/* 右下工具条 */
+.toolbar{position:fixed;right:26px;bottom:26px;z-index:10;display:flex;gap:7px;align-items:center;animation:rise .9s .4s both}
+.tbtn{height:34px;padding:0 13px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.07em;cursor:pointer;display:flex;align-items:center;gap:7px;backdrop-filter:blur(18px);transition:.22s;white-space:nowrap}
+.tbtn:hover{color:var(--txt);border-color:var(--line-strong);background:rgba(255,255,255,.07);transform:translateY(-1px)}
+.tbtn.on{color:var(--accent);border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.10)}
+.tbtn .g{font-size:12px;line-height:1}
+
+/* 底部提示与署名 */
+.hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);white-space:nowrap;pointer-events:none;animation:rise .9s .5s both}
+.hint em{font-style:normal;color:var(--dim)}
+.sig{position:fixed;left:26px;bottom:26px;z-index:9;font-family:var(--mono);font-size:9px;letter-spacing:.13em;color:var(--faint);line-height:1.7;pointer-events:none;animation:rise .9s .45s both}
+.sig b{color:var(--dim);font-weight:500}
+
+/* 中央题注 */
+.caption{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:8;text-align:center;pointer-events:none;animation:capIn 1.3s .35s both}
+@keyframes capIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.caption .kicker{font-family:var(--mono);font-size:9px;letter-spacing:.32em;color:var(--accent);opacity:.85;transition:color .5s}
+.caption h1{font-size:clamp(18px,2.2vw,28px);font-weight:300;letter-spacing:.18em;margin-top:9px;color:rgba(255,255,255,.92);text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.caption p{font-size:11px;color:var(--faint);margin-top:8px;letter-spacing:.06em}
+
+/* 提示浮层 */
+.toast{position:fixed;left:50%;bottom:74px;transform:translate(-50%,10px);z-index:20;padding:9px 16px;border-radius:9px;background:rgba(14,18,26,.92);border:1px solid rgba(var(--accent-rgb),.4);color:var(--txt);font-size:11px;letter-spacing:.05em;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(12px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+#err{position:fixed;inset:auto 20px 90px 20px;z-index:30;background:#2a0d12;border:1px solid #7b2432;color:#ffd7dd;padding:14px 16px;border-radius:10px;font-family:var(--mono);font-size:11px;white-space:pre-wrap;display:none;max-height:30vh;overflow:auto}
+
+@media(max-width:900px){
+  .panel{left:12px;top:82px;bottom:106px;width:244px}
+  .hud{right:12px;top:82px;width:158px;padding:12px}
+  .toolbar{right:12px;bottom:14px}
+  .tbtn{padding:0 9px;font-size:9px}
+  .hint{display:none}
+  .sig{left:14px;bottom:16px}
+  .caption{top:76px}
+  .caption h1{font-size:18px}
+  header{padding:0 14px}
+}
+@media(max-width:620px){
+  .panel{width:220px}
+  .hud{display:none}
+  .caption p{display:none}
+  .tbtn span.lbl{display:none}
+  .tbtn{padding:0 11px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="fallback"><div style="text-align:center;font-family:var(--mono);font-size:12px;color:#8b95a6;letter-spacing:.1em">当前环境未启用 WebGL2<br><span style="font-size:10px;opacity:.6">请换用支持 WebGL2 的浏览器查看实时光线演算</span></div></div>
+<div class="veil"></div>
+<div class="grain"></div>
+
+<header>
+  <div class="brand">
+    <div class="mark">◈</div>
+    <div>
+      <div class="brand-title">FORM / ATELIER</div>
+      <div class="brand-sub">极限建模 · 实时光线演算</div>
+    </div>
+  </div>
+  <div class="status"><span class="dot"></span><span id="statusText">LIVE · 每帧实时生成</span></div>
+</header>
+
+<div class="caption" id="caption">
+  <div class="kicker" id="capKicker">SCULPTURE 01 / SIGNED DISTANCE FIELD</div>
+  <h1 id="capTitle">星 轨 核 心</h1>
+  <p>不是贴图，也不是模型文件。屏幕上的每一束光，都是此刻算出来的。</p>
+</div>
+
+<aside class="panel" id="panel">
+  <button id="collapseBtn" title="收起面板">−</button>
+  <div class="panel-scroll">
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">01 / GEOMETRY</span><span class="sec-name">参数化雕塑</span></div>
+      <div class="models" id="modelList"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">02 / MATERIAL</span><span class="sec-name">表面材质</span></div>
+      <div class="swatches" id="matList"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">03 / PARAMETERS</span><span class="sec-name">实时形变</span></div>
+      <div id="sliders"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">04 / RENDER PASS</span><span class="sec-name">显影方式</span></div>
+      <div class="modes" id="modeList"></div>
+    </div>
+  </div>
+</aside>
+<button id="expandBtn" title="展开面板">◈</button>
+
+<div class="hud">
+  <div class="hud-title"><span>TELEMETRY</span><span id="hudMode">FINAL</span></div>
+  <div class="hud-row"><span>帧率</span><b class="hi" id="hFps">—</b></div>
+  <div class="hud-row"><span>演算分辨率</span><b id="hRes">—</b></div>
+  <div class="hud-row"><span>光线步数上限</span><b id="hSteps">128</b></div>
+  <div class="hud-row"><span>SDF 基元</span><b id="hPrims">—</b></div>
+  <div class="hud-row"><span>渲染精度</span><b id="hAA">全分辨率</b></div>
+  <div class="hud-bar"><i id="hBar"></i></div>
+</div>
+
+<div class="sig"><b>PURE GLSL · NO ASSETS</b><br>0 个外部模型 · 0 张贴图 · 0 个依赖</div>
+<div class="hint"><em>拖拽</em> 旋转 &nbsp;·&nbsp; <em>滚轮</em> 缩放 &nbsp;·&nbsp; <em>空格</em> 暂停 &nbsp;·&nbsp; <em>双击</em> 复位</div>
+
+<div class="toolbar">
+  <button class="tbtn" id="btnDemo"><span class="g">▶</span><span class="lbl">自动巡展</span></button>
+  <button class="tbtn" id="btnPause"><span class="g">❚❚</span><span class="lbl">暂停</span></button>
+  <button class="tbtn" id="btnReset"><span class="g">↺</span><span class="lbl">复位</span></button>
+  <button class="tbtn" id="btnShot"><span class="g">⌑</span><span class="lbl">导出 PNG</span></button>
+</div>
+<div class="toast" id="toast"></div>
+<div id="err"></div>
+
+<script id="vs" type="x-shader/x-vertex">#version 300 es
+void main(){
+  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}
+</script>
+
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+out vec4 fragColor;
+
+uniform vec2  uRes;
+uniform float uTime;
+uniform float uYaw;
+uniform float uPitch;
+uniform float uDist;
+uniform int   uModel;
+uniform int   uMat;
+uniform int   uMode;
+uniform float uComplex;
+uniform float uTwist;
+uniform float uGap;
+uniform float uGlow;
+uniform float uLight;
+uniform float uFrame;
+
+const float PI  = 3.14159265359;
+const float TAU = 6.28318530718;
+const float FLOOR_Y = -1.62;
+
+mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+float smin(float a,float b,float k){ float h=clamp(0.5+0.5*(b-a)/k,0.0,1.0); return mix(b,a,h)-k*h*(1.0-h); }
+float smax(float a,float b,float k){ return -smin(-a,-b,k); }
+
+float sdSphere(vec3 p,float r){ return length(p)-r; }
+float sdBox(vec3 p,vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0); }
+float sdRoundBox(vec3 p,vec3 b,float r){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0)-r; }
+float sdTorus(vec3 p,vec2 t){ vec2 q=vec2(length(p.xz)-t.x,p.y); return length(q)-t.y; }
+float sdOcta(vec3 p,float s){ p=abs(p); return (p.x+p.y+p.z-s)*0.57735027; }
+vec3 rep3(vec3 p,vec3 c){ return mod(p+0.5*c,c)-0.5*c; }
+vec3 polarRep(vec3 p,float n){
+  float a=atan(p.z,p.x);
+  float s=TAU/n;
+  a=mod(a+0.5*s,s)-0.5*s;
+  float r=length(p.xz);
+  return vec3(cos(a)*r,p.y,sin(a)*r);
+}
+
+vec3 glowColor(){
+  if(uMat==0) return vec3(0.18,0.68,1.00);
+  if(uMat==1) return vec3(0.42,0.82,1.00);
+  if(uMat==2) return vec3(1.00,0.50,0.12);
+  return vec3(0.32,0.90,1.00);
+}
+
+float glowCoreDist(vec3 p){
+  if(uModel==0) return sdSphere(p,0.40);
+  if(uModel==1) return max(length(p.xz)-0.058,abs(p.y)-(1.18+uGap*0.12+0.05));
+  if(uModel==2) return sdSphere(p,0.47);
+  return sdBox(p,vec3(0.022,1.00,0.245));
+}
+
+/* ── 模型 00：星轨核心 ───────────────────────────── */
+vec2 map0(vec3 p,float t){
+  vec3 q=p;
+  q.yz*=rot(0.20);
+  q.xz*=rot(t*0.085);
+  float d=1e5, m=1.0;
+
+  for(int i=0;i<3;i++){
+    float fi=float(i);
+    vec3 r=q;
+    float dir=(i==1)?-1.0:1.0;
+    r.xz*=rot(t*(0.13+0.045*fi)*dir+fi*0.95);
+    r.xy*=rot((fi-1.0)*0.40+0.09*sin(t*0.4+fi*1.7));
+    float R=1.10+fi*0.27+uGap*0.10;
+    float th=0.036+0.008*(2.0-fi);
+    float ring=sdTorus(r,vec2(R,th));
+    float teethN=floor(20.0+5.0*uComplex+fi*6.0);
+    vec3 rp=polarRep(r,teethN);
+    float tooth=sdBox(rp-vec3(R+th*0.40,0.0,0.0),vec3(0.028,0.022,0.040));
+    d=smin(d,min(ring,tooth),0.012);
+  }
+
+  vec3 c=q;
+  c.xz*=rot(-t*0.20);
+  c.yz*=rot(uTwist*0.55+0.30);
+  float R2=0.75+uGap*0.045;
+  for(int i=0;i<4;i++){
+    vec3 a=c;
+    a.xz*=rot(float(i)*0.785398163);
+    d=min(d,sdTorus(a,vec2(R2,0.013)));
+  }
+  for(int i=0;i<2;i++){
+    vec3 a=c;
+    a.xy*=rot(float(i)*1.5707963+0.785398);
+    d=min(d,sdTorus(a,vec2(R2,0.013)));
+  }
+
+  vec3 g=q;
+  g.xz*=rot(t*0.26);
+  vec3 gp=polarRep(g,floor(6.0+uComplex*2.0));
+  gp.yz*=rot(0.30*max(gp.x-0.30,0.0));
+  float claw=sdBox(gp-vec3(0.50,0.0,0.0),vec3(0.18,0.022,0.026));
+  claw=max(claw,length(gp)-0.86);
+  d=smin(d,claw,0.018);
+
+  vec3 s=q;
+  s.xz*=rot(-t*0.12);
+  vec3 sp=polarRep(s,8.0);
+  d=min(d,sdOcta(sp-vec3(1.80+uGap*0.10,0.0,0.0),0.068));
+
+  vec3 k=q;
+  k.xz*=rot(t*0.50);
+  k.yz*=rot(t*0.33);
+  float core=smin(sdOcta(k,0.31+0.014*sin(t*2.0)),sdBox(k,vec3(0.16)),0.05);
+  if(core<d){ d=core; m=2.0; }
+  return vec2(d,m);
+}
+
+/* ── 模型 01：双螺旋塔 ───────────────────────────── */
+vec2 map1(vec3 p,float t){
+  vec3 q=p;
+  q.xz*=rot(t*0.16);
+  float span=1.18+uGap*0.12;
+  float a=atan(q.z,q.x);
+  float r=length(q.xz);
+  float k=2.4+1.3*uComplex+uTwist*0.6;
+  float d=1e5,m=1.0;
+
+  for(int i=0;i<2;i++){
+    float target=q.y*k+t*0.45+float(i)*PI;
+    float da=mod(a-target+PI,TAU)-PI;
+    float R=0.78+0.06*sin(q.y*1.8)+uGap*0.04;
+    vec2 u=vec2(r-R,da*R);
+    float ribbon=sdRoundBox(vec3(u.x,q.y,u.y),vec3(0.032,span,0.074),0.008);
+    d=min(d,ribbon);
+  }
+  vec3 rq=q;
+  rq.y=mod(rq.y+0.23,0.46)-0.23;
+  float rung=max(sdBox(rq,vec3(0.78,0.012,0.012)),abs(q.y)-span);
+  d=min(d,rung);
+
+  d=min(d,sdTorus(q-vec3(0.0,span,0.0),vec2(0.80,0.032)));
+  d=min(d,sdTorus(q+vec3(0.0,span,0.0),vec2(0.80,0.032)));
+
+  vec3 cq=q;
+  cq.y=mod(cq.y+0.72,1.44)-0.72;
+  d=min(d,max(sdTorus(cq,vec2(0.60,0.020)),abs(q.y)-span));
+
+  float spine=max(length(q.xz)-0.055,abs(q.y)-(span+0.06));
+  if(spine<d){ d=spine; m=2.0; }
+  return vec2(d,m);
+}
+
+/* ── 模型 02：晶格晶体 ───────────────────────────── */
+vec2 map2(vec3 p,float t){
+  vec3 q=p;
+  q.xz*=rot(t*0.12);
+  q.yz*=rot(t*0.07);
+  float cell=0.22+uGap*0.04;
+  float R=1.04+uComplex*0.09;
+  vec3 rp=rep3(q,vec3(cell));
+  float bx=sdBox(rp,vec3(cell*0.52,0.017,0.017));
+  float by=sdBox(rp,vec3(0.017,cell*0.52,0.017));
+  float bz=sdBox(rp,vec3(0.017,0.017,cell*0.52));
+  float lattice=max(min(min(bx,by),bz),length(q)-R);
+
+  float belt=sdTorus(q,vec2(R+0.045,0.026));
+  float frame=min(min(sdBox(q,vec3(R+0.06,0.022,0.022)),
+                      sdBox(q,vec3(0.022,R+0.06,0.022))),
+                      sdBox(q,vec3(0.022,0.022,R+0.06)));
+  float d=min(min(lattice,belt),frame), m=1.0;
+
+  vec3 k=q; k.xz*=rot(t*0.35);
+  float core=max(sdSphere(k,0.47+0.018*sin(t*2.0)),-sdOcta(k,0.34));
+  if(core<d){ d=core; m=2.0; }
+  return vec2(d,m);
+}
+
+/* ── 模型 03：悬浮单石 ───────────────────────────── */
+vec2 map3(vec3 p,float t){
+  vec3 q=p;
+  q.xz*=rot(t*0.10);
+  float slab=sdRoundBox(q-vec3(0.0,0.08,0.0),vec3(0.58,0.96,0.19),0.045);
+  vec3 g=q; g.y=mod(g.y+0.085,0.17)-0.085;
+  float groove=max(sdBox(g,vec3(0.62,0.010,0.24)),abs(q.y)-0.96);
+  slab=max(slab,-groove);
+  float hole=length(q.xy-vec2(0.0,0.36))-0.19;
+  slab=max(slab,-hole);
+  float d=slab,m=1.0;
+
+  vec3 h=q;
+  h.xy*=rot(0.38+uTwist*0.25);
+  h.yz*=rot(-t*0.18);
+  float halo=sdTorus(h,vec2(1.26+uGap*0.12,0.022));
+  float feet=sdTorus(q,vec2(0.74+uComplex*0.06,0.016));
+  d=min(d,min(halo,feet));
+
+  float seam=sdBox(q,vec3(0.010,1.02,0.242));
+  if(seam<d){ d=seam; m=2.0; }
+  return vec2(d,m);
+}
+
+vec2 mapScene(vec3 p){
+  if(uModel==0) return map0(p,uTime);
+  if(uModel==1) return map1(p,uTime);
+  if(uModel==2) return map2(p,uTime);
+  return map3(p,uTime);
+}
+
+vec3 calcNormal(vec3 p){
+  const vec2 e=vec2(1.0,-1.0)*0.0006;
+  return normalize(e.xyy*mapScene(p+e.xyy).x+e.yyx*mapScene(p+e.yyx).x+
+                   e.yxy*mapScene(p+e.yxy).x+e.xxx*mapScene(p+e.xxx).x);
+}
+
+float softShadow(vec3 ro,vec3 rd,float mint,float maxt,float k){
+  float res=1.0,t=mint;
+  for(int i=0;i<26;i++){
+    float h=mapScene(ro+rd*t).x;
+    if(h<0.001) return 0.0;
+    res=min(res,k*h/t);
+    t+=clamp(h,0.02,0.28);
+    if(t>maxt) break;
+  }
+  return clamp(res,0.0,1.0);
+}
+
+float calcAO(vec3 p,vec3 n){
+  float occ=0.0,sca=1.0;
+  for(int i=0;i<5;i++){
+    float h=0.015+0.125*float(i)/4.0;
+    occ+=(h-mapScene(p+n*h).x)*sca;
+    sca*=0.85;
+  }
+  return clamp(1.0-2.6*occ,0.0,1.0);
+}
+
+float trace(vec3 ro,vec3 rd,float maxT,int steps,
+            out float glow,out float vol,out float matID,out float hitType){
+  float t=0.0;
+  glow=0.0; vol=0.0; matID=-1.0; hitType=0.0;
+  float xray=(uMode==4)?1.0:0.0;
+  for(int i=0;i<128;i++){
+    if(i>=steps) break;
+    vec3 p=ro+rd*t;
+    float dg=glowCoreDist(p);
+    vec2 h=mapScene(p);
+    float pl=p.y-FLOOR_Y;
+    float dt=min(h.x,pl);
+    float stepLen;
+    if(xray>0.5){
+      stepLen=clamp(abs(dt)*0.55,0.016,0.24);
+      glow+=stepLen*0.006*uGlow/(0.045+dg*dg*1.9);
+      vol +=stepLen*(dt<0.0?0.075:0.020/(0.012+h.x*h.x*7.0));
+    } else {
+      stepLen=min(max(dt*0.58,0.004),0.60);
+      glow+=stepLen*0.0060*uGlow/(0.045+dg*dg*1.9);
+      vol +=stepLen*0.024/(0.012+h.x*h.x*7.0);
+      if(dt<max(0.0008,0.0004*t)){
+        if(pl<h.x){ hitType=2.0; matID=3.0; }
+        else { hitType=1.0; matID=h.y; }
+        break;
+      }
+    }
+    t+=stepLen;
+    if(t>maxT) break;
+  }
+  return t;
+}
+
+vec3 env(vec3 d){
+  float h=clamp(d.y*0.5+0.5,0.0,1.0);
+  vec3 col=mix(vec3(0.002,0.003,0.006),vec3(0.010,0.016,0.028),h);
+  vec3 L1=normalize(vec3(cos(uLight)*0.85,0.72,sin(uLight)*0.85));
+  vec3 side=normalize(cross(L1,vec3(0.0,1.0,0.0)));
+  float strip=smoothstep(0.86,0.985,dot(d,L1))*smoothstep(0.42,0.04,abs(dot(d,side)));
+  col+=vec3(1.00,0.89,0.74)*strip*3.2;
+  vec3 L2=normalize(vec3(-0.72,0.42,-0.62));
+  float strip2=smoothstep(0.89,0.997,dot(d,L2))*smoothstep(0.55,0.08,abs(dot(d,normalize(cross(L2,vec3(0.0,1.0,0.0))))));
+  col+=vec3(0.28,0.58,1.00)*strip2*2.0;
+  col+=vec3(0.75,0.88,1.00)*smoothstep(0.972,0.999,dot(d,normalize(vec3(0.12,1.0,0.08))))*1.3;
+  col+=glowColor()*0.035*smoothstep(0.1,-0.7,d.y);
+  return col;
+}
+
+void getMat(out vec3 base,out float rough,out float metal){
+  if(uMat==0){ base=vec3(0.46,0.52,0.60); rough=0.14; metal=0.96; }
+  else if(uMat==1){ base=vec3(0.035,0.042,0.055); rough=0.08; metal=0.52; }
+  else if(uMat==2){ base=vec3(0.94,0.62,0.22); rough=0.12; metal=1.00; }
+  else { base=vec3(0.48,0.80,0.95); rough=0.06; metal=0.26; }
+}
+
+vec3 shadeModel(vec3 p,vec3 rd,vec3 n,float matID,float ao,float shadow,vec3 lightDir){
+  if(matID>1.5){
+    float bands=0.72+0.28*sin(p.y*30.0+uTime*2.6)*sin(p.x*16.0-uTime*1.4);
+    float face=0.78+0.22*max(dot(n,lightDir),0.0);
+    return glowColor()*(1.20+1.60*uGlow)*bands*face;
+  }
+  vec3 base; float rough,metal;
+  getMat(base,rough,metal);
+  float micro=sin(p.x*78.0)*sin(p.y*78.0)*sin(p.z*78.0);
+  rough=clamp(rough+micro*0.006,0.04,0.9);
+  vec3 V=-rd;
+  vec3 F0=mix(vec3(0.04),base,metal);
+  float ndv=max(dot(n,V),0.001);
+  vec3 F=F0+(1.0-F0)*pow(1.0-ndv,5.0);
+  vec3 col=vec3(0.0);
+
+  {
+    vec3 L=lightDir;
+    float ndl=max(dot(n,L),0.0);
+    vec3 H=normalize(L+V);
+    float ndh=max(dot(n,H),0.0);
+    float vdh=max(dot(V,H),0.0);
+    float a=rough*rough, a2=a*a;
+    float den=ndh*ndh*(a2-1.0)+1.0;
+    float D=a2/(PI*den*den+1e-5);
+    float k=(rough+1.0)*(rough+1.0)/8.0;
+    float G=(ndl/(ndl*(1.0-k)+k))*(ndv/(ndv*(1.0-k)+k));
+    vec3 spec=D*G*F/(4.0*ndl*ndv+0.002);
+    vec3 kd=(1.0-F)*(1.0-metal);
+    col+=(kd*base/PI+spec)*vec3(1.00,0.94,0.86)*2.6*ndl*shadow;
+  }
+  {
+    vec3 L=normalize(vec3(-0.65,0.35,-0.75));
+    float ndl=max(dot(n,L),0.0);
+    vec3 H=normalize(L+V);
+    float sp=pow(max(dot(n,H),0.0),mix(18.0,95.0,1.0-rough))*0.55;
+    col+=(base*0.07+vec3(0.42,0.72,1.0)*sp)*ndl*vec3(0.36,0.62,1.0)*0.85*ao;
+  }
+  vec3 R=reflect(rd,n);
+  col+=env(R)*F*ao*(1.0-rough*0.62);
+  col+=env(n)*base*(1.0-metal)*(1.0-F)*0.18*ao;
+  float dc=glowCoreDist(p);
+  col+=glowColor()*(1.0-F)*(base+0.15)*0.90/(1.0+dc*dc*3.0)*ao;
+  return col;
+}
+
+vec3 shadeFloor(vec3 p,vec3 rd,vec3 lightDir,float glow){
+  vec3 n=vec3(0.0,1.0,0.0);
+  float sh=softShadow(p+n*0.012,lightDir,0.025,6.0,8.0);
+  vec2 g=abs(fract(p.xz*0.5+0.5)-0.5)/max(fwidth(p.xz*0.5),vec2(0.0005));
+  float line=1.0-min(min(g.x,g.y),1.0);
+  float rad=length(p.xz);
+  vec3 base=vec3(0.005,0.007,0.011)+vec3(0.04,0.07,0.10)*line*0.14;
+  float dial=1.0-smoothstep(0.0,0.045,abs(fract(rad*0.45)-0.5)*2.0);
+  dial*=smoothstep(1.1,1.35,rad)*(1.0-smoothstep(3.3,3.8,rad));
+  base+=glowColor()*dial*0.018;
+
+  vec3 rrd=reflect(rd,n);
+  float rg,rv,rm,rt;
+  float dist=trace(p+n*0.01,rrd,7.5,54,rg,rv,rm,rt);
+  vec3 refl=vec3(0.0);
+  if(rt>0.0 && dist<7.4){
+    vec3 rp=p+n*0.01+rrd*dist;
+    vec3 rn=calcNormal(rp);
+    refl=shadeModel(rp,rrd,rn,rm,0.85,softShadow(rp+n*0.01,lightDir,0.02,5.0,8.0),lightDir);
+    refl+=glowColor()*rg*0.28;
+  } else {
+    refl=env(rrd)*0.24+glowColor()*glow*0.22;
+  }
+  float fres=0.04+0.96*pow(1.0-max(dot(n,-rd),0.0),5.0);
+  float fade=exp(-dist*0.16);
+  vec3 col=base*max(dot(n,lightDir),0.0)*sh*vec3(1.0,0.94,0.86)*0.85;
+  col+=refl*clamp(fres*1.5+0.06,0.0,0.68)*fade;
+  col+=base*env(n)*0.7;
+  col+=glowColor()*0.022/(0.35+rad*rad)*uGlow;
+  return col;
+}
+
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
+
+void main(){
+  vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;
+  vec3 ro=vec3(sin(uYaw)*cos(uPitch),sin(uPitch),cos(uYaw)*cos(uPitch))*uDist;
+  ro.y+=0.30;
+  vec3 ta=vec3(0.0,0.04,0.0);
+  vec3 ww=normalize(ta-ro);
+  vec3 uu=normalize(cross(ww,vec3(0.0,1.0,0.0)));
+  vec3 vv=cross(uu,ww);
+  vec3 rd=normalize(uv.x*uu+uv.y*vv+1.65*ww);
+  vec3 lightDir=normalize(vec3(cos(uLight)*0.85,0.78,sin(uLight)*0.85));
+
+  float glow,vol,matID,hitType;
+  int steps=(uMode==4)?96:128;
+  float t=trace(ro,rd,18.0,steps,glow,vol,matID,hitType);
+  vec3 col=vec3(0.0);
+
+  if(uMode==4){
+    float trans=exp(-vol*0.38);
+    vec3 xr=glowColor()*(glow*0.35+0.03)+vec3(0.30,0.70,1.0)*min(vol*0.18,1.2);
+    col=mix(vec3(0.012,0.020,0.032),xr,1.0-trans)+glowColor()*glow*0.22;
+    float scan=0.90+0.10*sin(gl_FragCoord.y*1.4+uTime*2.0);
+    col*=scan;
+  } else if(hitType>0.5){
+    vec3 p=ro+rd*t;
+    if(hitType>1.5){
+      col=shadeFloor(p,rd,lightDir,glow);
+    } else {
+      vec3 n=calcNormal(p);
+      float ao=calcAO(p,n);
+      float sh=softShadow(p+n*0.020,lightDir,0.03,5.5,11.0);
+      if(uMode==0) col=shadeModel(p,rd,n,matID,ao,sh,lightDir);
+      else if(uMode==1){
+        float ndv=max(dot(n,-rd),0.0);
+        float fres=pow(1.0-ndv,2.0);
+        float grid=pow(abs(sin(p.x*22.0))*abs(sin(p.y*22.0))*abs(sin(p.z*22.0)),0.4);
+        col=mix(vec3(0.018,0.055,0.105),vec3(0.14,0.58,0.88),clamp(fres*0.85+grid*0.28+ao*0.14,0.0,1.0));
+        col+=vec3(0.55,0.92,1.0)*pow(1.0-ndv,5.0)*0.8;
+      }
+      else if(uMode==2){ col=(n*0.5+0.5)*mix(0.45,1.0,ao); }
+      else {
+        float ndl=max(dot(n,lightDir),0.0);
+        col=vec3(0.80,0.81,0.84)*(0.16+0.84*ndl*sh)*ao;
+      }
+    }
+  } else {
+    col=env(rd)*0.55;
+  }
+
+  col+=glowColor()*glow*0.24;
+
+  // ACES + gamma + 暗角 + 抖动
+  col=aces(col*1.06);
+  col=pow(col,vec3(1.0/2.2));
+  float vig=1.0-0.28*dot(uv*vec2(0.85,1.0),uv*vec2(0.85,1.0));
+  col*=clamp(vig,0.55,1.0);
+  float dither=(fract(sin(dot(gl_FragCoord.xy+uFrame*0.37,vec2(12.9898,78.233)))*43758.5453)-0.5)/255.0;
+  col+=dither;
+  fragColor=vec4(col,1.0);
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const canvas=$('gl');
+  const errBox=$('err');
+  const toastEl=$('toast');
+  let toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove('show'),1900);
+  }
+  function fail(msg){
+    console.error(msg);
+    errBox.style.display='block';
+    errBox.textContent='渲染器提示：\n'+msg;
+    $('fallback').classList.add('show');
+    canvas.style.display='none';
+  }
+
+  const MODELS=[
+    {cn:'星轨核心',en:'ORBITAL CORE',kicker:'SCULPTURE 01 / SIGNED DISTANCE FIELD',prims:'28+',ico:'◎'},
+    {cn:'双螺旋塔',en:'DOUBLE HELIX',kicker:'SCULPTURE 02 / PARAMETRIC HELIX',prims:'14+',ico:'∿'},
+    {cn:'晶格晶体',en:'LATTICE CRYSTAL',kicker:'SCULPTURE 03 / DOMAIN REPETITION',prims:'22+',ico:'▦'},
+    {cn:'悬浮单石',en:'THE MONOLITH',kicker:'SCULPTURE 04 / BOOLEAN CARVING',prims:'12+',ico:'▯'}
+  ];
+  const MATS=[
+    {name:'钛银',orb:'radial-gradient(circle at 30% 25%,#ffffff,#a8b4c4 42%,#4c5564 78%,#222833)',accent:'#7dd3fc',rgb:'125,211,252'},
+    {name:'黑曜',orb:'radial-gradient(circle at 30% 25%,#8fa4bd,#2d3442 40%,#0e1118 78%,#05070a)',accent:'#93c5fd',rgb:'147,197,253'},
+    {name:'熔金',orb:'radial-gradient(circle at 30% 25%,#fff3cb,#f7c35c 40%,#a4631c 78%,#4d2a08)',accent:'#f5c473',rgb:'245,196,115'},
+    {name:'冰晶',orb:'radial-gradient(circle at 30% 25%,#ffffff,#b9ecff 40%,#4e9fc4 78%,#1c4a63)',accent:'#a5f3fc',rgb:'165,243,252'}
+  ];
+  const MODES=[
+    {id:'final',label:'最终成片'},
+    {id:'blue',label:'蓝图线稿'},
+    {id:'normal',label:'法线场'},
+    {id:'clay',label:'白模光影'},
+    {id:'xray',label:'透视扫描',wide:true}
+  ];
+  const MODE_IDX={final:0,blue:1,normal:2,clay:3,xray:4};
+
+  const S={
+    model:0,mat:0,mode:0,
+    complex:0.55,twist:0.45,gap:0.50,glow:0.65,light:0.85,
+    yaw:0.58,pitch:0.24,dist:6.05,
+    tyaw:0.58,tpitch:0.24,tdist:6.05,
+    auto:true,autoSpeed:0.11,paused:false,demo:false,
+    quality:1.0,frame:0,time:0,demoClock:0
+  };
+
+  const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  if(!gl){ fail('WebGL2 不可用。'); return; }
+
+  function compile(type,src){
+    const sh=gl.createShader(type);
+    gl.shaderSource(sh,src); gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){
+      const log=gl.getShaderInfoLog(sh); gl.deleteShader(sh); throw new Error(log);
+    }
+    return sh;
+  }
+  let prog;
+  try{
+    const vs=compile(gl.VERTEX_SHADER,$('vs').textContent.trim());
+    const fs=compile(gl.FRAGMENT_SHADER,$('fs').textContent.trim());
+    prog=gl.createProgram();
+    gl.attachShader(prog,vs); gl.attachShader(prog,fs); gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  }catch(e){ fail('着色器编译失败：\n'+e.message); return; }
+  gl.useProgram(prog);
+  const vao=gl.createVertexArray(); gl.bindVertexArray(vao);
+  const U={};
+  ['uRes','uTime','uYaw','uPitch','uDist','uModel','uMat','uMode','uComplex','uTwist','uGap','uGlow','uLight','uFrame']
+    .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
+
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    const w=Math.max(1,Math.floor(canvas.clientWidth*dpr*S.quality));
+    const h=Math.max(1,Math.floor(canvas.clientHeight*dpr*S.quality));
+    if(canvas.width!==w||canvas.height!==h){ canvas.width=w; canvas.height=h; }
+    gl.viewport(0,0,canvas.width,canvas.height);
+    $('hRes').textContent=canvas.width+' × '+canvas.height;
+  }
+  window.addEventListener('resize',resize);
+
+  /* ── UI 构建 ─────────────────────────────── */
+  function accent(){
+    const m=MATS[S.mat];
+    document.documentElement.style.setProperty('--accent',m.accent);
+    document.documentElement.style.setProperty('--accent-rgb',m.rgb);
+  }
+  function syncCaption(){
+    const m=MODELS[S.model];
+    $('capKicker').textContent=m.kicker;
+    $('capTitle').textContent=m.cn.split('').join(' ');
+    $('hPrims').textContent=m.prims;
+    $('hSteps').textContent=S.mode===4?'96':'128';
+    $('hudMode').textContent=MODES[S.mode].id.toUpperCase();
+    document.querySelectorAll('.mcard').forEach((el,i)=>el.classList.toggle('active',i===S.model));
+    document.querySelectorAll('.swatch').forEach((el,i)=>el.classList.toggle('active',i===S.mat));
+    document.querySelectorAll('.mode').forEach((el,i)=>el.classList.toggle('active',i===S.mode));
+    const bar=$('hBar'); bar.style.width=(28+S.model*16+Math.round(S.complex*20))+'%';
+    accent();
+  }
+
+  const modelList=$('modelList');
+  MODELS.forEach((m,i)=>{
+    const b=document.createElement('button');
+    b.className='mcard';
+    b.innerHTML='<span class="idx">0'+i+'</span><span class="ico">'+m.ico+'</span>'+
+                '<div class="cn">'+m.cn+'</div><div class="en">'+m.en+'</div>';
+    b.onclick=()=>{ S.model=i; S.demo=false; $('btnDemo').classList.remove('on'); syncCaption(); toast('已切换模型 · '+m.cn); };
+    modelList.appendChild(b);
+  });
+  const matList=$('matList');
+  MATS.forEach((m,i)=>{
+    const b=document.createElement('button');
+    b.className='swatch';
+    b.innerHTML='<div class="orb" style="background:'+m.orb+'"></div><span>'+m.name+'</span>';
+    b.onclick=()=>{ S.mat=i; syncCaption(); };
+    matList.appendChild(b);
+  });
+  const modeList=$('modeList');
+  MODES.forEach((m,i)=>{
+    const b=document.createElement('button');
+    b.className='mode'+(m.wide?' wide':'');
+    b.textContent=m.label;
+    b.onclick=()=>{ S.mode=i; syncCaption(); };
+    modeList.appendChild(b);
+  });
+
+  const SLIDERS=[
+    {k:'complex',label:'结构密度',min:0,max:1,step:.01},
+    {k:'twist',label:'空间扭转',min:0,max:1,step:.01},
+    {k:'gap',label:'层间间隙',min:0,max:1,step:.01},
+    {k:'glow',label:'核心能量',min:0,max:1.2,step:.01},
+    {k:'light',label:'主光方位',min:0,max:6.28,step:.01}
+  ];
+  const slidersBox=$('sliders');
+  SLIDERS.forEach(cfg=>{
+    const wrap=document.createElement('div'); wrap.className='slider';
+    wrap.innerHTML='<div class="slider-top"><span class="slider-label">'+cfg.label+
+      '</span><span class="slider-val" id="v_'+cfg.k+'"></span></div>'+
+      '<input type="range" min="'+cfg.min+'" max="'+cfg.max+'" step="'+cfg.step+'" value="'+S[cfg.k]+'">';
+    const inp=wrap.querySelector('input'), val=wrap.querySelector('.slider-val');
+    const upd=()=>{
+      S[cfg.k]=parseFloat(inp.value);
+      const p=(S[cfg.k]-cfg.min)/(cfg.max-cfg.min)*100;
+      inp.style.setProperty('--p',p+'%');
+      val.textContent=cfg.k==='light'?(S[cfg.k]*57.3).toFixed(0)+'°':S[cfg.k].toFixed(2);
+    };
+    inp.addEventListener('input',upd); upd();
+    slidersBox.appendChild(wrap);
+  });
+
+  /* ── 相机交互 ────────────────────────────── */
+  let dragging=false,lx=0,ly=0;
+  canvas.addEventListener('pointerdown',e=>{ dragging=true; lx=e.clientX; ly=e.clientY; canvas.classList.add('dragging'); canvas.setPointerCapture(e.pointerId); S.auto=false; });
+  canvas.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+    S.tyaw-=dx*0.0065;
+    S.tpitch=Math.max(-0.85,Math.min(1.15,S.tpitch+dy*0.0055));
+  });
+  const endDrag=()=>{ dragging=false; canvas.classList.remove('dragging'); };
+  canvas.addEventListener('pointerup',endDrag);
+  canvas.addEventListener('pointercancel',endDrag);
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();
+    S.tdist=Math.max(2.55,Math.min(9.0,S.tdist*Math.exp(e.deltaY*0.0009)));
+  },{passive:false});
+  canvas.addEventListener('dblclick',()=>{ S.tyaw=0.58; S.tpitch=0.24; S.tdist=6.05; S.auto=true; toast('视角已复位'); });
+
+  /* ── 工具按钮 ────────────────────────────── */
+  $('btnDemo').onclick=function(){
+    S.demo=!S.demo; this.classList.toggle('on',S.demo);
+    S.auto=true; S.paused=false; $('btnPause').classList.remove('on');
+    toast(S.demo?'自动巡展开启 · 每 7 秒切换一件雕塑':'自动巡展关闭');
+  };
+  $('btnPause').onclick=function(){
+    S.paused=!S.paused; this.classList.toggle('on',S.paused);
+    $('statusText').textContent=S.paused?'PAUSED · 已暂停':'LIVE · 每帧实时生成';
+    toast(S.paused?'已冻结当前光线':'继续实时演算');
+  };
+  $('btnReset').onclick=function(){
+    S.tyaw=0.58; S.tpitch=0.24; S.tdist=6.05; S.auto=true;
+    S.model=0; S.mat=0; S.mode=0; S.complex=.55; S.twist=.45; S.gap=.50; S.glow=.65; S.light=.85;
+    S.demo=false; $('btnDemo').classList.remove('on');
+    SLIDERS.forEach(c=>{ const inp=slidersBox.querySelector('#v_'+c.k).previousElementSibling; inp.value=S[c.k]; inp.dispatchEvent(new Event('input')); });
+    syncCaption(); toast('全部参数已复位');
+  };
+  $('btnShot').onclick=function(){
+    const a=document.createElement('a');
+    a.download='FORM-ATELIER-'+MODELS[S.model].en.replace(/\s+/g,'-')+'.png';
+    a.href=canvas.toDataURL('image/png'); a.click();
+    toast('当前帧已导出为 PNG');
+  };
+  $('collapseBtn').onclick=()=>{ $('panel').classList.add('collapsed'); $('expandBtn').classList.add('show'); };
+  $('expandBtn').onclick=()=>{ $('panel').classList.remove('collapsed'); $('expandBtn').classList.remove('show'); };
+  window.addEventListener('keydown',e=>{
+    if(e.code==='Space'){ e.preventDefault(); $('btnPause').click(); }
+    if(e.key==='r'||e.key==='R') $('btnReset').click();
+    if(e.key==='h'||e.key==='H') $('collapseBtn').click();
+  });
+
+  window.FORM_STATE=S;
+  syncCaption(); resize();
+
+  /* ── 主循环 + 自适应画质 ─────────────────── */
+  let last=performance.now(), smoothFps=60, fpsFrames=0, fpsClock=0, adaptClock=0;
+  function render(now){
+    requestAnimationFrame(render);
+    const rawDt=(now-last)/1000;
+    const dt=Math.min(rawDt,0.06); last=now;
+    if(!S.paused){
+      S.time+=dt;
+      S.frame++;
+      if(S.auto&&!dragging) S.tyaw+=dt*S.autoSpeed;
+      if(S.demo){
+        S.demoClock+=dt;
+        if(S.demoClock>7){
+          S.demoClock=0;
+          S.model=(S.model+1)%MODELS.length;
+          S.mat=(S.mat+1)%MATS.length;
+          syncCaption();
+        }
+      }
+    }
+    const ease=1-Math.exp(-dt*9);
+    S.yaw+=(S.tyaw-S.yaw)*ease;
+    S.pitch+=(S.tpitch-S.pitch)*ease;
+    S.dist+=(S.tdist-S.dist)*ease;
+
+    resize();
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+    gl.uniform1f(U.uTime,S.time);
+    gl.uniform1f(U.uYaw,S.yaw);
+    gl.uniform1f(U.uPitch,S.pitch);
+    gl.uniform1f(U.uDist,S.dist);
+    gl.uniform1i(U.uModel,S.model);
+    gl.uniform1i(U.uMat,S.mat);
+    gl.uniform1i(U.uMode,S.mode);
+    gl.uniform1f(U.uComplex,S.complex);
+    gl.uniform1f(U.uTwist,S.twist);
+    gl.uniform1f(U.uGap,S.gap);
+    gl.uniform1f(U.uGlow,S.glow);
+    gl.uniform1f(U.uLight,S.light);
+    gl.uniform1f(U.uFrame,S.frame);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+
+    smoothFps=smoothFps*0.9+(1/Math.max(rawDt,0.001))*0.1;
+    fpsFrames++; fpsClock+=dt; adaptClock+=dt;
+    if(fpsClock>=0.4){
+      $('hFps').textContent=Math.round(smoothFps)+' fps';
+      $('hAA').textContent=S.quality<0.95?'动态降采样':'全分辨率';
+      fpsFrames=0; fpsClock=0;
+    }
+    if(adaptClock>2.2){
+      adaptClock=0;
+      if(smoothFps<24&&S.quality>0.50){ S.quality=Math.max(0.50,S.quality-0.14); }
+      else if(smoothFps>50&&S.quality<1.0){ S.quality=Math.min(1.0,S.quality+0.08); }
+    }
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

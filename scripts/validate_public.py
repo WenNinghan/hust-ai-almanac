@@ -87,7 +87,7 @@ def validate_daily(path: Path) -> None:
         assert not re.search(pattern, raw), label
     for term in BLOCKLIST_LITERALS + CURATED_NICKNAMES_AND_MISCONDUCT:
         assert term.lower() not in raw.lower(), "Blocked personal or internal data"
-    assert not re.search(r"(?i)\b[A-Z]:[\\/]|@chatroom|邀请码|兑换码|加群码|\b(?:wxid|gh)_|[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3}",raw)
+    assert not re.search(r"(?i)\b[A-Z]:[\\/]|@chatroom|邀请码|兑换码|加群码|\b(?:wxid|gh)_|(?-i:\b[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3}\b)",raw)
     for kind, issues in feed.items():
         assert isinstance(issues, list)
         assert len({item["date"] for item in issues}) == len(issues)
