@@ -1,6 +1,77 @@
 {
   "frontier": [
     {
+      "date": "2026-12-23",
+      "label": "午间增补版 · 北京时间 16:50 截稿",
+      "cover": "2026-12-23.webp",
+      "intro": "从断网还能对话的车载助手，到能接手电脑任务的手机，今天看看 AI 在哪些设备上有了新用法。另有 Kimi 会员额度和国内生成式 AI 用户统计。",
+      "stories": [
+        {
+          "title": "通用汽车将把 Gemini 接入车载助手",
+          "text": "在山路上开车，信号断了，语音助手还能接着聊吗？Google 表示，通用汽车的新款安吉星助手支持断网续聊，还能调空调、找目的地和控制音乐。首款搭载车型将是 2027 款凯迪拉克 LYRIQ。",
+          "source": "Google",
+          "published": "2026-12-22",
+          "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"
+        },
+        {
+          "title": "中国生成式 AI 用户达 7.11 亿",
+          "text": "据 IT之家转述 CNNIC 报告，截至 9 月，国内生成式 AI 用户较去年底增加 1.09 亿，占总人口的 50.6%。查信息和辅助学习是两大用途。",
+          "source": "IT之家",
+          "published": "2026-12-23",
+          "url": "https://www.ithome.com/1/046/234.htm"
+        },
+        {
+          "title": "手机接手电脑上的任务",
+          "text": "LM Studio 推出 iOS 版 Bionic。在电脑上启动的智能体任务，可以用 iPhone 或 iPad 接着做。手机也能独立运行部分适配的本地模型。",
+          "source": "LM Studio",
+          "published": "2026-12-22",
+          "url": "https://lmstudio.ai/blog/bionic-ios"
+        },
+        {
+          "title": "开完会，待办自动列好",
+          "text": "经全体参会者同意，ChatGPT 的 dot 可以转录会议并整理待办。功能正向部分 Mac 端企业和商业用户开放，企业版需管理员先启用。",
+          "source": "OpenAI",
+          "published": "2026-12-22",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "title": "Kimi 宣布为全体会员重置周额度",
+          "text": "据 IT之家报道，月之暗面宣布将在 23 日为所有 Kimi 会员重置本周额度。准备试用 K3.2 Flash 的同学，可以先看账户里的剩余额度有没有刷新。",
+          "source": "IT之家",
+          "published": "2026-12-23",
+          "url": "https://www.ithome.com/1/046/204.htm"
+        },
+        {
+          "title": "在 Word 和 Excel 里也能选 Claude 5.6",
+          "text": "微软正向符合条件的 Copilot 用户推送 Opus 5.6 和 Sonnet 5.6，覆盖 Word、Excel 和 PowerPoint 等应用。可选模型还取决于所在地区和组织的管理员设置。",
+          "source": "微软",
+          "published": "2026-12-22",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-anthropics-claude-opus-5-6-and-claude-sonnet-5-6-in-microsoft-co/4584239"
+        },
+        {
+          "title": "一台电脑跑多个智能体，谁该先让出内存？",
+          "text": "CoPack-Agents 尝试让空闲虚拟机退出，只把改动过的内存页写入硬盘。它也让长任务少被短请求插队。预印本 21 日提交，23 日列入新稿。",
+          "source": "arXiv",
+          "published": "2026-12-23",
+          "url": "https://arxiv.org/abs/2612.35695"
+        },
+        {
+          "title": "改图可以直接引用上一次请求",
+          "text": "OpenAI 的 Python 开发包 3.75.0 支持用已保存的请求编号或图片引用来编辑图像。连续改图时，可以用编号追踪各版素材。",
+          "source": "OpenAI · GitHub",
+          "published": "2026-12-22",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.75.0"
+        },
+        {
+          "title": "八部门支持民企发起人工智能重大项目",
+          "text": "据 IT之家报道，国家发展改革委等八部门公布实施方案，支持民营企业主动谋划人工智能、集成电路和具身智能等领域的重大项目，并支持企业牵头承担科研任务。",
+          "source": "IT之家",
+          "published": "2026-12-23",
+          "url": "https://www.ithome.com/1/046/362.htm"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "label": "全日版 · 2026-12-22 全球前沿精选",
       "cover": "2026-12-22.webp",
