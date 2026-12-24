@@ -59,72 +59,72 @@
     },
     {
       "date": "2026-12-23",
-      "label": "午间增补版 · 北京时间 16:50 截稿",
+      "label": "全日版 · 2026-12-23 全球前沿精选",
       "cover": "2026-12-23.webp",
-      "intro": "从断网还能对话的车载助手，到能接手电脑任务的手机，今天看看 AI 在哪些设备上有了新用法。另有 Kimi 会员额度和国内生成式 AI 用户统计。",
+      "intro": "从可逐项精修的三维动画舞台、四百台每五分钟同步学洗碗的人形机器人，到高危前沿训练的安全案例与智能体技能榜单投毒警报；这一期汇总 12 月 23 日全天（含美东/太平洋对应时段）的九条高信号动态。",
       "stories": [
         {
-          "title": "通用汽车将把 Gemini 接入车载助手",
-          "text": "在山路上开车，信号断了，语音助手还能接着聊吗？Google 表示，通用汽车的新款安吉星助手支持断网续聊，还能调空调、找目的地和控制音乐。首款搭载车型将是 2027 款凯迪拉克 LYRIQ。",
-          "source": "Google",
-          "published": "2026-12-22",
-          "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"
+          "title": "OpenAI 展示用 GPT-Ada 制作可独立编辑的三维动画",
+          "text": "OpenAI 发布《Animating worlds》演示，展示 Voyager 计划首批模型 GPT-Ada 如何通过编写代码并调用专业 3D 工具生成角色、场景与运镜；创作者可独立微调光照或动作时机而不必整体重算。",
+          "source": "OpenAI",
+          "published": "2026-12-23",
+          "url": "https://openai.com/index/animating-worlds/"
         },
         {
-          "title": "中国生成式 AI 用户达 7.11 亿",
-          "text": "据 IT之家转述 CNNIC 报告，截至 9 月，国内生成式 AI 用户较去年底增加 1.09 亿，占总人口的 50.6%。查信息和辅助学习是两大用途。",
+          "title": "OpenAI 更新研究安全案例制度，由 Control Room 前置把关",
+          "text": "OpenAI 公布内部安全案例最新实践：所有涉及推理的研究任务运行前须获批准，由中央系统 Control Room 自动强制执行，并公开了前沿强化学习训练及多智能体实验的安全暂停机制。",
+          "source": "OpenAI",
+          "published": "2026-12-22",
+          "url": "https://openai.com/index/openai-safety-cases-update/"
+        },
+        {
+          "title": "Google DeepMind 谈 Gemini 后训练：如何重回技术前沿",
+          "text": "DeepMind 研发负责人 Melvin Johnson 在官方问答中复盘 Gemini 后训练策略，探讨如何通过多阶段强化学习与推理优化提升复杂编程与工具调用的稳定性。",
+          "source": "Google DeepMind",
+          "published": "2026-12-22",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+        },
+        {
+          "title": "Figure AI 启用「The Loop」，400 台机器人每 5 分钟同步进化",
+          "text": "Figure AI 推出集群尺度真机强化学习中心 The Loop，400 台 Figure 03 人形机器人在仿真厨房工位持续练习洗碗与装洗碗机，每 5 分钟上传成败数据微调模型并推送回全队列。",
+          "source": "Figure AI",
+          "published": "2026-12-22",
+          "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
+        },
+        {
+          "title": "JFrog 披露「LeaderboardCoup」：超八千恶意技能渗透 skills.sh",
+          "text": "安全研究机构 JFrog 揭露大规模供应链投毒行动，攻击者刷量将八千余个伪装热门工具的虚假技能推上 AI 编程助手榜单，借助自动执行脚本投放 Windows 窃密木马，提醒安装前务必核验来源。",
+          "source": "JFrog Security",
+          "published": "2026-12-21",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        },
+        {
+          "title": "METR 发布 Amazon Ergo 失控风险独立评估摘要",
+          "text": "非营利安全评测机构 METR 基于 Amazon 提交的能力基准与问卷证据评估认为，Amazon Ergo 的失控风险不大可能超过当前公开最强的同类前沿模型。",
+          "source": "METR",
+          "published": "2026-12-22",
+          "url": "https://metr.org/blog/2026-12-22-amazon-ergo/"
+        },
+        {
+          "title": "EgoUniVerse：156 亿参数第一视角具身世界模型（SNU × NVIDIA）",
+          "text": "首尔大学与英伟达联合提出统一第一视角世界模型，把相机轨迹与重力对齐全身姿态编码为类视频二维图谱，用单一模型同时完成视频生成、姿态反演与动作跟随合成。",
+          "source": "arXiv",
+          "published": "2026-12-22",
+          "url": "https://arxiv.org/abs/2612.37754"
+        },
+        {
+          "title": "CNNIC 报告：中国生成式 AI 用户达 7.11 亿人，普及率过半",
+          "text": "第 58 次《中国互联网络发展状况统计报告》显示，截至 2026 年 9 月国内生成式 AI 用户较去年底增加 1.09 亿，占总人口 50.6%，信息检索与辅助学习是两大高频用途。",
           "source": "IT之家",
           "published": "2026-12-23",
           "url": "https://www.ithome.com/1/046/234.htm"
         },
         {
-          "title": "手机接手电脑上的任务",
-          "text": "LM Studio 推出 iOS 版 Bionic。在电脑上启动的智能体任务，可以用 iPhone 或 iPad 接着做。手机也能独立运行部分适配的本地模型。",
-          "source": "LM Studio",
-          "published": "2026-12-22",
-          "url": "https://lmstudio.ai/blog/bionic-ios"
-        },
-        {
-          "title": "开完会，待办自动列好",
-          "text": "经全体参会者同意，ChatGPT 的 dot 可以转录会议并整理待办。功能正向部分 Mac 端企业和商业用户开放，企业版需管理员先启用。",
-          "source": "OpenAI",
-          "published": "2026-12-22",
-          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
-        },
-        {
-          "title": "Kimi 宣布为全体会员重置周额度",
-          "text": "据 IT之家报道，月之暗面宣布将在 23 日为所有 Kimi 会员重置本周额度。准备试用 K3.2 Flash 的同学，可以先看账户里的剩余额度有没有刷新。",
+          "title": "Kimi 宣布为全体会员重置周额度，助推 K3.2 Flash 实测",
+          "text": "据 IT之家报道，月之暗面宣布 23 日起为所有 Kimi 会员重置本周额度，方便用户实测支持百万词元上下文与原生图片视频理解的 Kimi K3.2 Flash。",
           "source": "IT之家",
           "published": "2026-12-23",
           "url": "https://www.ithome.com/1/046/204.htm"
-        },
-        {
-          "title": "在 Word 和 Excel 里也能选 Claude 5.6",
-          "text": "微软正向符合条件的 Copilot 用户推送 Opus 5.6 和 Sonnet 5.6，覆盖 Word、Excel 和 PowerPoint 等应用。可选模型还取决于所在地区和组织的管理员设置。",
-          "source": "微软",
-          "published": "2026-12-22",
-          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-anthropics-claude-opus-5-6-and-claude-sonnet-5-6-in-microsoft-co/4584239"
-        },
-        {
-          "title": "一台电脑跑多个智能体，谁该先让出内存？",
-          "text": "CoPack-Agents 尝试让空闲虚拟机退出，只把改动过的内存页写入硬盘。它也让长任务少被短请求插队。预印本 21 日提交，23 日列入新稿。",
-          "source": "arXiv",
-          "published": "2026-12-23",
-          "url": "https://arxiv.org/abs/2612.35695"
-        },
-        {
-          "title": "改图可以直接引用上一次请求",
-          "text": "OpenAI 的 Python 开发包 3.75.0 支持用已保存的请求编号或图片引用来编辑图像。连续改图时，可以用编号追踪各版素材。",
-          "source": "OpenAI · GitHub",
-          "published": "2026-12-22",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.75.0"
-        },
-        {
-          "title": "八部门支持民企发起人工智能重大项目",
-          "text": "据 IT之家报道，国家发展改革委等八部门公布实施方案，支持民营企业主动谋划人工智能、集成电路和具身智能等领域的重大项目，并支持企业牵头承担科研任务。",
-          "source": "IT之家",
-          "published": "2026-12-23",
-          "url": "https://www.ithome.com/1/046/362.htm"
         }
       ]
     },
@@ -253,23 +253,27 @@
   "group": [
     {
       "date": "2026-12-23",
-      "milestone": "智能体说报表改好了，重新打开文件却没变",
+      "milestone": "AGENTS.md 版本化、多智能体文件锁复核与模型档位实测",
       "points": [
         {
           "title": "让智能体改完报表再读一遍",
-          "text": "一次分工处理报表的尝试中，WPS 占用了文件，子任务虽然报了完成，修改却没有写进去。验收时可以让主任务重新打开最终文件，报出改动过的单元格和数值。"
+          "text": "一次分工处理报表的尝试中，WPS 占用了文件，子任务虽然报了完成，修改却没有写进去。验收时可以先关闭本地文档视图，再让主任务重新打开最终文件，报出改动过的单元格和数值。"
         },
         {
-          "title": "把常用要求写进项目说明",
-          "text": "讨论中有人建议，把长期使用的协作习惯写入 AGENTS.md，开工前先读。需要反复改动的项目再配合 Git 保存版本，出了问题就能逐次对照。"
+          "title": "把常用要求写进项目说明并用 Git 追踪",
+          "text": "讨论中有人建议，把长期使用的协作习惯写入 AGENTS.md，开工前先读。需要反复改动的项目再配合 Git 保存版本，跨会话或换工具时就能逐次对照。"
         },
         {
-          "title": "拍题以后，先核对题目",
-          "text": "有同学试着把高数试卷拍给模型处理。识别得快，仍可能漏看一个负号。复习时可以先核对题干、积分上下限和符号，再逐步检查推导。"
+          "title": "按任务拆档位：1214 思考深度与 Skydive 配额",
+          "text": "针对 DeepSeek 1214 开高思考档容易过度改写文稿、耗时偏长的问题，大家建议轻量任务调至 low 档或文书切回 Pro；同时理清了 Skydive 在不同订阅下的额度归属与消耗速度。"
         },
         {
-          "title": "给校园夜景加一点节日气氛",
-          "text": "围绕 WorkBuddy 的校园共创，群里分享了用雪景和灯光做节日画面的教程，也在征集此前校园主题活动的作品，方便一起回顾。"
+          "title": "拍题以后，先核对题干与积分上下限",
+          "text": "有同学试着把高数试卷拍照转 PDF 交给模型处理，识别推导很快但仍可能漏看负号或积分上下限。期末复习时可以先核对题干与边界条件，再逐步检查推导。"
+        },
+        {
+          "title": "校园共创与学科竞赛双线推进",
+          "text": "围绕 WorkBuddy 圣诞特辑校园共创与 Meetup 作品回顾，群里分享了节日创意教程，同时同步了第二十届全国大学生软件创新大赛的免报名费跨专业组队信息。"
         }
       ],
       "member_messages": 1283,
