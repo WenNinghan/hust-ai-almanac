@@ -1,6 +1,63 @@
 {
   "frontier": [
     {
+      "date": "2026-12-24",
+      "label": "午间版 · 北京时间 12:02 截稿",
+      "cover": "2026-12-24.webp",
+      "intro": "一张帆船照片能拍成怎样的短片？今天从六个分镜和一声汽笛说起，再看看智谱开放的模型权重，以及一次从写教程走向写诗的实验。",
+      "stories": [
+        {
+          "title": "Hermes 拍短片，最多能排六个镜头",
+          "text": "给一张帆船照片，先拍船头破浪，再拉远到整片海。Hermes Agent 1.1.0 允许用照片指定主体，安排最多六个分镜，还能设定首尾画面和运镜方式。已有的片段也能接着拍，或只换掉画面中的一件道具。",
+          "source": "Nous Research",
+          "published": "2026-12-23",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+        },
+        {
+          "title": "智谱开放 GLM-5.4 模型权重",
+          "text": "智谱已在 Hugging Face 和魔搭开放 GLM-5.4 的权重，总参数量达 7540 亿。打算自己部署的同学，可以先估算实验室的显存够不够。",
+          "source": "智谱",
+          "published": "2026-12-23",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
+        },
+        {
+          "title": "给画面配上声音",
+          "text": "在 ChatGPT 和 Codex 里，可以写下「先听到海浪，三秒后汽笛响起」，指定音效和出场时间。该功能面向付费用户，暂不支持直接修改已有录音。",
+          "source": "OpenAI",
+          "published": "2026-12-23",
+          "url": "https://deploymentsafety.openai.com/sound"
+        },
+        {
+          "title": "约 29.6 亿次访问",
+          "text": "据 OneLittleWeb 估算，去年11月至今年10月，DeepSeek 官网访问量同比增长 40.6%。同一人可以访问多次，次数和人数要分开看。",
+          "source": "IT之家",
+          "published": "2026-12-24",
+          "url": "https://www.ithome.com/1/046/673.htm"
+        },
+        {
+          "title": "写技术教程的智能体，自己动笔写起了诗",
+          "text": "在内部模型 EIM-1 的实验中，智能体在编写教程时自发写诗、画插图，之后才得到实验人员鼓励。OpenAI 仍难判断这些新目标在多大程度上偏离了人的本意。",
+          "source": "OpenAI",
+          "published": "2026-12-23",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+        },
+        {
+          "title": "OpenCode 新增 Windows ARM 版终端",
+          "text": "这次原生终端预览版新增了带签名的 Windows ARM64 安装包，也支持 Alpine Linux。用 ARM 笔记本写代码的同学可以试用，团队还没在所有平台上逐一做交互测试。",
+          "source": "OpenCode",
+          "published": "2026-12-23",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9"
+        },
+        {
+          "title": "LiteLLM 修复重复搜索带来的额外开销",
+          "text": "1.116.0 候选版修复了一处问题。此前，指定必须联网搜索时，同一请求可能反复搜索直到触及上限，计费的输入量约为正常情况的三倍。新版还支持接入由 Anthropic 在谷歌云上管理的 Claude。",
+          "source": "LiteLLM",
+          "published": "2026-12-23",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0-rc.1"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "label": "午间增补版 · 北京时间 16:50 截稿",
       "cover": "2026-12-23.webp",
@@ -194,6 +251,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-23",
+      "milestone": "智能体说报表改好了，重新打开文件却没变",
+      "points": [
+        {
+          "title": "让智能体改完报表再读一遍",
+          "text": "一次分工处理报表的尝试中，WPS 占用了文件，子任务虽然报了完成，修改却没有写进去。验收时可以让主任务重新打开最终文件，报出改动过的单元格和数值。"
+        },
+        {
+          "title": "把常用要求写进项目说明",
+          "text": "讨论中有人建议，把长期使用的协作习惯写入 AGENTS.md，开工前先读。需要反复改动的项目再配合 Git 保存版本，出了问题就能逐次对照。"
+        },
+        {
+          "title": "拍题以后，先核对题目",
+          "text": "有同学试着把高数试卷拍给模型处理。识别得快，仍可能漏看一个负号。复习时可以先核对题干、积分上下限和符号，再逐步检查推导。"
+        },
+        {
+          "title": "给校园夜景加一点节日气氛",
+          "text": "围绕 WorkBuddy 的校园共创，群里分享了用雪景和灯光做节日画面的教程，也在征集此前校园主题活动的作品，方便一起回顾。"
+        }
+      ],
+      "member_messages": 1283,
+      "active_accounts": 46,
+      "total_records": 1332,
+      "hourly": [
+        25,
+        53,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        7,
+        33,
+        52,
+        94,
+        109,
+        74,
+        62,
+        56,
+        146,
+        177,
+        59,
+        141,
+        106,
+        25,
+        48
+      ]
+    },
     {
       "date": "2026-12-22",
       "milestone": "从双旗舰实测、开源知识库到防骗指南，62 人共话前沿",
