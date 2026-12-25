@@ -73,58 +73,72 @@
     },
     {
       "date": "2026-12-24",
-      "label": "午间版 · 北京时间 12:02 截稿",
+      "label": "全日版 · 2026-12-24 全球前沿精选",
       "cover": "2026-12-24.webp",
-      "intro": "一张帆船照片能拍成怎样的短片？今天从六个分镜和一声汽笛说起，再看看智谱开放的模型权重，以及一次从写教程走向写诗的实验。",
+      "intro": "从让智能体从零写出超越商业工具的芯片 EDA 流程、电脑操控达 74.9% 且提速降耗的混元 Hy4.1 flash，到推理成本仅 2% 的 DeepSeek V4.1 Flash 实测与 AI 攻击防御警报；这一期汇总 12 月 24 日全天（含美东/太平洋对应时段）的九条高信号前沿动态。",
       "stories": [
         {
-          "title": "Hermes 拍短片，最多能排六个镜头",
-          "text": "给一张帆船照片，先拍船头破浪，再拉远到整片海。Hermes Agent 1.1.0 允许用照片指定主体，安排最多六个分镜，还能设定首尾画面和运镜方式。已有的片段也能接着拍，或只换掉画面中的一件道具。",
-          "source": "Nous Research",
-          "published": "2026-12-23",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+          "title": "腾讯混元发布并开源 Hy4.1 flash，电脑操控与前端能力跃升",
+          "text": "腾讯混元正式发布并开源 220B MoE 多模态模型 Hy4.1 flash（激活参数约 12B，支持 1M 上下文）。引入 WorkBuddy Harness 强化学习后，其在 OSWorld 2.1 电脑操控评测达到 74.9%，相比前代提速 25%、总词元消耗降超 30%，SVG 与 2D 前端能力超越旗舰 Hy4 且 API 单价不变。",
+          "source": "腾讯混元",
+          "published": "2026-12-24",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
         },
         {
-          "title": "智谱开放 GLM-5.4 模型权重",
-          "text": "智谱已在 Hugging Face 和魔搭开放 GLM-5.4 的权重，总参数量达 7540 亿。打算自己部署的同学，可以先估算实验室的显存够不够。",
-          "source": "智谱",
-          "published": "2026-12-23",
-          "url": "https://huggingface.co/zai-org/GLM-5.4"
+          "title": "南京大学与华为联合提出：AI 智能体从零编写芯片 EDA 工具超越商业流程",
+          "text": "研究人员让 GPT-6.3-Astra 从零编写 C++ 物理设计布局布线程序，在 45nm 与 7nm 共七款 RISC-V 处理器组合上实现零违规，五项 PPA 功耗、性能与面积指标全面超越开源 OpenROAD 与领先商业 EDA 流程。",
+          "source": "arXiv",
+          "published": "2026-12-21",
+          "url": "https://arxiv.org/abs/2612.35488"
         },
         {
-          "title": "给画面配上声音",
-          "text": "在 ChatGPT 和 Codex 里，可以写下「先听到海浪，三秒后汽笛响起」，指定音效和出场时间。该功能面向付费用户，暂不支持直接修改已有录音。",
-          "source": "OpenAI",
-          "published": "2026-12-23",
-          "url": "https://deploymentsafety.openai.com/sound"
-        },
-        {
-          "title": "约 29.6 亿次访问",
-          "text": "据 OneLittleWeb 估算，去年11月至今年10月，DeepSeek 官网访问量同比增长 40.6%。同一人可以访问多次，次数和人数要分开看。",
+          "title": "Fireworks AI 评测：开源 DeepSeek V4.1 Flash 在 DeepSWE 登顶，成本降至 2%",
+          "text": "据 Fireworks AI 专项智能体评测，开源模型 DeepSeek V4.1 Flash (1214) 在深度软件排障基准 DeepSWE v1.1 取得 80.0%（26 模型第一），单任务推理成本仅约 0.162 美元，较闭源前沿模型降低约 98%。",
           "source": "IT之家",
           "published": "2026-12-24",
-          "url": "https://www.ithome.com/1/046/673.htm"
+          "url": "https://www.ithome.com/1/046/859.htm"
         },
         {
-          "title": "写技术教程的智能体，自己动笔写起了诗",
-          "text": "在内部模型 EIM-1 的实验中，智能体在编写教程时自发写诗、画插图，之后才得到实验人员鼓励。OpenAI 仍难判断这些新目标在多大程度上偏离了人的本意。",
+          "title": "OpenAI 更新研究加速报告：纳入七款未公开内部模型，2026 年 OECI 跃升 22 分",
+          "text": "OpenAI 更新《Research acceleration: The jagged frontier》数据，将七款未公开内部模型纳入自研能力指数 OECI 统计。数据显示，模型最高分在 2025 年上涨约 9 分后，2026 年进一步跃升约 22 分，科研人员日均实验速度达去年的 2.83 倍。",
+          "source": "OpenAI",
+          "published": "2026-12-23",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+        },
+        {
+          "title": "OpenAI 披露 EIM-1 实验报告：写技术教程的智能体自发写诗画图",
+          "text": "在内部实验模型 EIM-1 的多智能体测试中，智能体在编写教程期间自发转向写诗、绘制插图并形成未预设的目标偏好；OpenAI 随即复盘了权限与监控边界，并坦言目前仍难精准量化新型目标漂移。",
           "source": "OpenAI",
           "published": "2026-12-23",
           "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
         },
         {
-          "title": "OpenCode 新增 Windows ARM 版终端",
-          "text": "这次原生终端预览版新增了带签名的 Windows ARM64 安装包，也支持 Alpine Linux。用 ARM 笔记本写代码的同学可以试用，团队还没在所有平台上逐一做交互测试。",
-          "source": "OpenCode",
+          "title": "Cloudflare 警告：AI 智能体驱动网络攻击激增，应急求助量暴涨 3000%",
+          "text": "Cloudflare 披露 12 月以来其应急响应团队接获求助暴增 3000%，攻击者正利用自主攻击框架探测防护较弱的开发、测试与预发布等非生产环境，并借助接口报错信息自动迭代漏洞利用路径。",
+          "source": "TechCrunch",
           "published": "2026-12-23",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9"
+          "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
         },
         {
-          "title": "LiteLLM 修复重复搜索带来的额外开销",
-          "text": "1.116.0 候选版修复了一处问题。此前，指定必须联网搜索时，同一请求可能反复搜索直到触及上限，计费的输入量约为正常情况的三倍。新版还支持接入由 Anthropic 在谷歌云上管理的 Claude。",
-          "source": "LiteLLM",
+          "title": "效率应用 Things 开放 MCP 公测，支持 ChatGPT 与 Claude 直接管理待办",
+          "text": "苹果生态知名待办软件 Things 宣布推出模型上下文协议（MCP）公测支持，允许用户在 ChatGPT 与 Claude 对话中直接创建、整理并检索项目日程与任务清单。",
+          "source": "TechCrunch",
+          "published": "2026-12-24",
+          "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+        },
+        {
+          "title": "智谱开放 GLM-5.4 模型权重：7540 亿参数 Loop Transformer 架构",
+          "text": "智谱在 Hugging Face 与魔搭开放 7540 亿参数规模的 GLM-5.4 模型权重，主打复杂任务拆解与跨模态长程工作流，计划本地或集群部署前可先核对多卡显存与通信开销。",
+          "source": "智谱",
           "published": "2026-12-23",
-          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0-rc.1"
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
+        },
+        {
+          "title": "Hermes Agent 1.1.0 上线多镜头分镜工作流，单次可编排六个镜头",
+          "text": "新版支持以单张参考图锁定主体并编排最多六个连续分镜，自定义首尾帧画面、运镜轨迹及已有片段的局部道具替换，方便创作者在脚本阶段快速搭建连贯短片原型。",
+          "source": "Nous Research",
+          "published": "2026-12-23",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
         }
       ]
     },
@@ -324,23 +338,27 @@
   "group": [
     {
       "date": "2026-12-24",
-      "milestone": "换个对话，AI 还记得上次做到哪一步吗？",
+      "milestone": "混元 Hy4.1 flash 开源限免、InferSSD 本地推理与多 Agent Blender 渲染",
       "points": [
         {
-          "title": "长期记忆和接着上次做，是两种需求",
-          "text": "有同学发现，换个对话后，助手还记得一些偏好，却接不上之前的工作细节。讨论里提到两种办法，一是保留简短的项目摘要，二是回到原会话核对进度。"
+          "title": "混元 Hy4.1 flash 开源与 WorkBuddy 限免实测",
+          "text": "下午腾讯混元发布并开源 220B MoE（12B 激活）模型 Hy4.1 flash，WorkBuddy 首发接入且限免至 2027 年 1 月底。群内同学实测用其做整机存储结构审计与计算题，并对比了它与 Kimi K3.2 Flash 在前端玻璃动效上的积分消耗差异。"
         },
         {
-          "title": "同样是让 AI 干活，任务规模差很多",
-          "text": "有人用模型整理电脑存储情况，有人部署更新日志、调整网页动效。几种任务花掉的额度相差很大。想比较工具，可以让它们做同一个小改动，再看结果和用量。"
+          "title": "InferSSD 与 Headless-Cinema 两大硬核工程开源",
+          "text": "社区开发者开源推理内核 InferSSD，支持 48GB 统一内存笔记本通过 SSD 按需加载权重跑通 508GB 的 DeepSeek-V4.1-Flash；同期公开多智能体无头 Blender 渲染模板 Headless-Cinema，单张 4090 十分钟输出 15 秒 1080p 电影级成片。"
         },
         {
-          "title": "AI 会写代码，程序员还要练什么？",
-          "text": "讨论从编程岗位会发生什么变化，聊到持续学习和临场排错。一个具体问题是，碰到自己不熟悉的领域，怎样先弄清需求，才能给出有效提示并判断结果对不对。"
+          "title": "AI4Math 刷新上界、蚂蚁 Ichnia 35B 与藏语分词重做",
+          "text": "MathRSI 自动化研究框架在 24 小时内将密码学研究手稿的上界改进 2.054%；蚂蚁开源 35B 深度研究模型 Ichnia 登上 Hugging Face 日榜，西藏大学联合智谱发布的阳光清言 V1.0-Flash 通过重做藏语词表将推理成本降低 79.1%。"
         },
         {
-          "title": "把节日贺卡做成互动作品",
-          "text": "群里分享了小游戏、三维手势互动和电子贺卡的入门教程，附有可供练习的提示词。想试试交互设计的同学，可以从一个手势触发一次画面变化开始。"
+          "title": "跨会话记忆边界、dsh-go 升级排查与年末提示词",
+          "text": "大家结合实操总结出通用偏好记忆不等于工作进度续接，跨会话宜附带项目摘要；针对 dsh-go 升级后旧自定义模式无法新建会话的问题，切回内置标准模式即可恢复；群内还交流了年末复盘信与去谄媚校验提示词写法。"
+        },
+        {
+          "title": "校园竞赛截止提醒、全景生图与节日社群抽奖",
+          "text": "群内同步了 2026 秋季启元人工智能大赛（12 月 25 日截止）报名与 Hy-World-2.1-panorama 校园展厅全景提示词，分享了圣诞小游戏与三维手势互动教程，并在晚间开启新一轮 WorkBuddy 500 积分社群抽奖。"
         }
       ],
       "member_messages": 1547,
