@@ -73,72 +73,72 @@
     },
     {
       "date": "2026-12-25",
-      "label": "午间版 · 北京时间 12:00 截稿",
+      "label": "全日版 · 2026-12-25 全球前沿精选",
       "cover": "2026-12-25.webp",
-      "intro": "一份长报告，结论写在开头，证据藏在几十页后的图里。今天从混元的图文阅读谈起，再看 Grok 的架构调整、智能体的断线续接，以及 AI 在数学研究中的角色。",
+      "intro": "从英伟达开源用代码在 Blender 搭出三维片场的 Nano Code2Video、千余次提交落地 Qwen4 MoE 与 FlashAttention-4 的 vLLM v0.36.0，到 DeepSeek 局部圈选搜图、Antigravity 上线简体中文与插件智能体跨载体攻击预警；这一期汇总 12 月 25 日全天（含美东/太平洋对应时段）的九条高信号前沿动态。",
       "stories": [
         {
-          "title": "混元新模型能一起读长文和图表",
-          "text": "腾讯公开了混元 Hy4.1 flash 的模型权重。它能同时读文字和图片，一次最多容纳约 100 万个词元。读长报告时，可以把正文和图表一起交给它，要求它逐条列出结论对应的图号，再回到原文核对。",
-          "source": "腾讯混元",
-          "published": "2026-12-24",
-          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+          "title": "英伟达开源 Nano Code2Video：多智能体用代码在 Blender 搭出三维片场",
+          "text": "英伟达研究团队开源 nanolize（Nano Code2Video），由多名智能体分工编写代码在 Blender 中构建三维场景、比对机位并完成渲染，还同步了运行看板与轨迹回放演示。需要更换镜头时，直接回到三维工程里重拍即可。",
+          "source": "NVIDIA",
+          "url": "https://github.com/NVlabs/nanolize",
+          "published": "2026-12-25"
         },
         {
-          "title": "Grok 4.8 计划改用循环架构",
-          "text": "据 IT之家报道，马斯克计划让 Grok 4.8 采用循环架构，让数据在同一组网络层中多走几遍。模型还在训练，测试版计划在圣诞节后推出。",
+          "title": "vLLM v0.36.0 发布：千余次提交新增 Qwen4 MoE 与 FlashAttention-4 FP8 KV",
+          "text": "vLLM 推出 v0.36.0 圣诞版本，汇集 427 位贡献者的 1,055 次提交：首日支持 Qwen4 MoE 跨 NVIDIA、AMD ROCm 与 Intel XPU 运行及 Amazon-FMR Ergo，并在 Hopper 架构通过 FlashAttention-4 原生支持 FP8-KV 注意力与 NVFP4 混合缓存。",
+          "source": "vLLM",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "published": "2026-12-25"
+        },
+        {
+          "title": "DeepSeek Search API 正式支持以图搜图与局部框选检索",
+          "text": "DeepSeek 更新搜索接口文档，由自研搜索引擎支持以文搜图与以图搜图，可附带文字描述辅助检索，或仅框选图片中的指定区域进行搜索；返回结果同时涵盖图片与文字，计费标准与文本搜索一致。",
+          "source": "DeepSeek",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "published": "2026-12-25"
+        },
+        {
+          "title": "Google Antigravity 桌面端正式上线简体中文等 30 种界面语言",
+          "text": "Google Antigravity 桌面端新增包含简体中文在内的 30 种语言支持，默认跟随系统语言，也可在设置「外观」中直接手动切换而无需重启应用，大幅降低中文开发者的上手与日常操作门槛。",
+          "source": "Google Antigravity",
+          "url": "https://antigravity.google/docs/settings/",
+          "published": "2026-12-25"
+        },
+        {
+          "title": "马斯克预告 Grok 4.8 改用循环架构，原定 Grok 4.9 提前并入新代次",
+          "text": "据 IT之家报道，马斯克确认 xAI 下一代旗舰将由原定 Grok 4.9 提前命名为 Grok 4.8，采用循环（Looped）架构使数据在网络层中多次往复计算，目前模型仍在训练中，测试版计划于圣诞节后开放。",
           "source": "IT之家",
-          "published": "2026-12-25",
-          "url": "https://www.ithome.com/1/047/273.htm"
+          "url": "https://www.ithome.com/1/047/273.htm",
+          "published": "2026-12-25"
         },
         {
-          "title": "终端里查周用量",
-          "text": "Qwen Code 0.31.1 可以在命令行查看本周订阅用量。准备让它处理整个项目之前，先看本周用了多少，再决定要不要拆成几次做。",
-          "source": "Qwen Code",
-          "published": "2026-12-24",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1"
+          "title": "arXiv 2612.41397：揭露插件化智能体系统的「跨载体组合攻击」新风险",
+          "text": "安全研究论文指出，当前针对技能、记忆库与 MCP 工具的防御多聚焦单一载体；当两个经微调的组件分别通过单载体安全审查后，在同一次智能体任务中组合调用仍可能突破权限边界，提示多插件编排须强化联合审计。",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2612.41397",
+          "published": "2026-12-24"
         },
         {
-          "title": "离线也能留草稿",
-          "text": "OpenClaw 测试版会保留断网或等待连接时写下的草稿。服务重启后，部分中断的任务也能继续，包括正在等待工具返回结果的 Codex 任务。",
-          "source": "OpenClaw",
-          "published": "2026-12-24",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.3"
+          "title": "arXiv 2612.40964：MoRA-World 用视频生成与 3D 引导搭建机器人练级世界",
+          "text": "针对真机试错成本高、场景重置繁琐的痛点，研究者提出混合神经仿真器 MoRA-World，将视频生成与显式 3D 几何引导相结合，低成本提供可并行采集数据、训练策略与评测的交互仿真环境。",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2612.40964",
+          "published": "2026-12-24"
         },
         {
-          "title": "AI 解数学难题入选年度国际十大科技新闻",
-          "text": "在科技日报社的年度评选中，AI 辅助数学证明的进展入选。读这类研究时，可以对照论文和验证代码，看看计算机核验的命题与原题是否一致。",
-          "source": "科技日报",
-          "published": "2026-12-25",
-          "url": "https://www.stdaily.com/web/gdxw/2026-12/25/content_635798.html"
-        },
-        {
-          "title": "OpenAI 为筹建中的 AI 转型学院招负责人",
-          "text": "OpenAI 正在招聘学院全球负责人。按招聘说明，负责人将组织内外部教师开发课程，让不同行业自行授课，研究企业引入 AI 后如何重新分工。",
+          "title": "阿里发布快乐虾米 HappyShrimp 2.0 音乐模型：音色旋律歌词可独立精编",
+          "text": "阿里巴巴发布音乐生成模型 HappyShrimp（快乐虾米）2.0，支持人声精准模仿、全能参考与长达 10 分钟生成，可单独调整音色、旋律与歌词片段，适合短片配乐时保留主旋律对比不同编曲效果。",
           "source": "IT之家",
-          "published": "2026-12-25",
-          "url": "https://www.ithome.com/1/047/260.htm"
+          "url": "https://www.ithome.com/1/047/576.htm",
+          "published": "2026-12-25"
         },
         {
-          "title": "世界模型在昇腾上跑完训练和仿真评测",
-          "text": "据华为计算介绍，潞晨科技与昇腾在 Colossal-AI 上接通了世界模型训练和仿真评测。以机器人为例，研究者可以让它在模拟环境里连续行动，观察上一步的误差是否影响下一步。",
-          "source": "IT之家",
-          "published": "2026-12-24",
-          "url": "https://www.ithome.com/1/047/237.htm"
-        },
-        {
-          "title": "铭凡展示单槽算力卡，配备 96 GB 内存",
-          "text": "铭凡在展会预告中展示了半高、单槽的 AI 6000 算力卡。对小机箱用户来说，尺寸是一项优势。厂商尚未公布芯片方案和功耗，实际跑模型的速度还得等实测。",
-          "source": "IT之家",
-          "published": "2026-12-25",
-          "url": "https://www.ithome.com/1/047/337.htm"
-        },
-        {
-          "title": "Hermes 修复手机端登录问题",
-          "text": "昨天介绍了 Hermes 的视频分镜功能。新版 1.1.1 修复了手机应用连接 1.1.0 网关时的登录问题。遇到这种情况，可以先核对服务器上的网关版本。",
-          "source": "Nous Research",
-          "published": "2026-12-24",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
+          "title": "sanoTTS 把语音合成模型压缩进 2,795 字节二维码，扫码即可离线朗读",
+          "text": "尼泊尔团队 Ampixa Labs 利用 2.5-bit 量化压缩，将 8,979 参数的语音合成模型完整装入一枚仅 2,795 字节的二维码中；扫码打开网页即可直接生成语音，无须联网下载模型权重，探索极小存储端侧潜力。",
+          "source": "Tom’s Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download",
+          "published": "2026-12-25"
         }
       ]
     },
@@ -409,23 +409,23 @@
   "group": [
     {
       "date": "2026-12-25",
-      "milestone": "已经有 Gemini，还需要再订阅 ChatGPT 吗？",
+      "milestone": "Antigravity 上线简体中文、双模型交叉审阅与圣诞共创推进",
       "points": [
         {
-          "title": "先想清楚第二个模型能帮什么忙",
-          "text": "有人主要做推理题和小网页，想知道再订一款工具值不值。有同学分享了自己的做法，让两个助手交叉审阅同一份作品，看能否发现对方漏掉的问题。"
+          "title": "Antigravity 上线简体中文，多代理额度配比怎么看",
+          "text": "中午群内第一时间发现 Google Antigravity 桌面端正式支持简体中文，在设置的外观面板即可切换。大家也对照了圣诞重置后的周额度与不同推理档位消耗节奏，交流多代理并发时的用量观察。"
         },
         {
-          "title": "短时额度和周额度分开看",
-          "text": "同学们交流了连续使用后的额度变化。有人很快用掉一大半短时额度，也有人一周都用不完。比较用量时，记得区分五小时窗口和整周上限。"
+          "title": "已经有 Gemini，再订 ChatGPT 值不值？",
+          "text": "有同学主做推理与小网页开发，向群友请教是否需要双持。使用双工具的同学分享了让两个模型交叉审阅同一份作品、互相查漏补缺的做法，并提醒比较用量时要区分五小时短时窗口与整周上限。"
         },
         {
-          "title": "写实验报告，截图这一步交给谁？",
-          "text": "有同学比较了两种方式，发现让助手直接截取实验画面并整理报告，比自己逐张上传更省时间和用量。这是一次个人体验，交稿前仍要核对截图和实验记录。"
+          "title": "圣诞共创、三创赛与物理实验自测包",
+          "text": "下午腾讯云 AI 校园大使在群内推进圣诞特辑共创活动，鼓励用 WorkBuddy 制作贺卡或三维圣诞树并投稿赢取积分；校园日报同步提示第 17 届三创赛报名节点，也有同学分享了整理好的物理实验复习资料与双模式交互自测网页。"
         },
         {
-          "title": "C++ 期末考，手写和上机怎么练？",
-          "text": "大家聊到不同课程的考试方式，有的要求手写程序，有的在电脑上答题。刚接触指针的同学可以先在纸上跟踪变量的变化，再上机验证。"
+          "title": "自动截图写实验报告与开源插件上新",
+          "text": "晚间有同学实测让助手直接截取实验画面并整理报告，比手动逐张上传截图更省时间与词元，交稿前仍需人工核对原始记录。同期群内还交流了新开源的双轨可视化思维白板插件 Thinking Harness 与密码学笔记解题进展。"
         }
       ],
       "member_messages": 750,
