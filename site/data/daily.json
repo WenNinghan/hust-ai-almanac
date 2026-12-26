@@ -1,6 +1,77 @@
 {
   "frontier": [
     {
+      "date": "2026-12-26",
+      "label": "午间版 · 北京时间 12:00 截稿",
+      "cover": "2026-12-26.webp",
+      "intro": "一场雨中拉力赛，换个机位还能再拍一遍。今天看看智能体如何搭建三维片场、DeepSeek 怎样只搜图中一角，以及一张二维码怎么装下一个朗读模型。",
+      "stories": [
+        {
+          "title": "智能体用代码搭出雨中赛车场",
+          "text": "一辆赛车冲过泥水，雨刷扫过挡风玻璃。英伟达研究团队公开了 nano-code2video，多名智能体分工写代码，在 Blender 里搭场景、比对镜头并渲染。想换个机位，可以回到三维场景里重新拍。",
+          "source": "英伟达",
+          "published": "2026-12-25",
+          "url": "https://github.com/NVlabs/nanolize"
+        },
+        {
+          "title": "DeepSeek 能圈出局部搜图了",
+          "text": "DeepSeek 搜索接口支持用文字或图片找图。想查实验台上的某个零件，可以只框选它，再补一句描述。搜索结果同时包含图片和文字。",
+          "source": "DeepSeek",
+          "published": "2026-12-25",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "Codex 额度将重置",
+          "text": "据 OpenAI 产品负责人预告，第二轮 Codex 额度重置预计在北京时间 12 月 27 日早上 8 点前完成。实际可用量以账号页面为准。",
+          "source": "IT之家",
+          "published": "2026-12-26",
+          "url": "https://www.ithome.com/1/047/771.htm"
+        },
+        {
+          "title": "谷歌编程工具添中文",
+          "text": "谷歌 Antigravity 桌面版支持简体中文等 30 种语言。启动时会跟随系统，也可以在设置的「外观」里手动切换，无需重启应用。",
+          "source": "谷歌",
+          "published": "2026-12-25",
+          "url": "https://antigravity.google/docs/settings/"
+        },
+        {
+          "title": "一个二维码能装下朗读模型吗？",
+          "text": "尼泊尔团队 Ampixa Labs 把语音合成模型 sanoTTS 压到 2,795 字节。扫码打开网页后，无须另下模型就能朗读。团队希望把这项技术用在存储空间有限的小设备上。",
+          "source": "Tom’s Hardware",
+          "published": "2026-12-25",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+        },
+        {
+          "title": "研究员谈 Claude 过度谨慎的代价",
+          "text": "Anthropic 研究员道格拉斯表示，Opus 5.6 对规则和安全限制过于谨慎，拖慢了内部工作。这是研究员分享的使用体验，尚不能据此判断所有任务的表现。",
+          "source": "IT之家",
+          "published": "2026-12-26",
+          "url": "https://www.ithome.com/1/047/797.htm"
+        },
+        {
+          "title": "新一轮 Grok 训练预计要用多久？",
+          "text": "据马斯克介绍，团队正动用约 22 万块 GB300 芯片训练一个 3.6 万亿参数的循环模型。他估计需要约 20 天。这个时间指训练周期，模型何时开放仍待公布。",
+          "source": "IT之家",
+          "published": "2026-12-26",
+          "url": "https://www.ithome.com/1/047/767.htm"
+        },
+        {
+          "title": "快乐虾米 2.0 支持分开调整音色和旋律",
+          "text": "阿里发布音乐模型 HappyShrimp 2.0，可分别编辑音色、旋律和歌词，最长能生成 10 分钟的作品。做原创短片配乐时，可以保留一段旋律，比较不同音色的效果。",
+          "source": "IT之家",
+          "published": "2026-12-25",
+          "url": "https://www.ithome.com/1/047/576.htm"
+        },
+        {
+          "title": "成都启动建设科研算力互联节点",
+          "text": "中科院计算机网络信息中心联合 17 家科研单位建设这一节点。以山地灾害研究为例，团队计划接入山地观测和灾害监测数据，利用跨机构算力模拟灾害过程。",
+          "source": "央视网",
+          "published": "2026-12-25",
+          "url": "https://news.cctv.com/2026/12/25/ARTItUGWGXUPmpFXKnbStVcO261225.shtml"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "label": "午间版 · 北京时间 12:00 截稿",
       "cover": "2026-12-25.webp",
@@ -336,6 +407,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-25",
+      "milestone": "已经有 Gemini，还需要再订阅 ChatGPT 吗？",
+      "points": [
+        {
+          "title": "先想清楚第二个模型能帮什么忙",
+          "text": "有人主要做推理题和小网页，想知道再订一款工具值不值。有同学分享了自己的做法，让两个助手交叉审阅同一份作品，看能否发现对方漏掉的问题。"
+        },
+        {
+          "title": "短时额度和周额度分开看",
+          "text": "同学们交流了连续使用后的额度变化。有人很快用掉一大半短时额度，也有人一周都用不完。比较用量时，记得区分五小时窗口和整周上限。"
+        },
+        {
+          "title": "写实验报告，截图这一步交给谁？",
+          "text": "有同学比较了两种方式，发现让助手直接截取实验画面并整理报告，比自己逐张上传更省时间和用量。这是一次个人体验，交稿前仍要核对截图和实验记录。"
+        },
+        {
+          "title": "C++ 期末考，手写和上机怎么练？",
+          "text": "大家聊到不同课程的考试方式，有的要求手写程序，有的在电脑上答题。刚接触指针的同学可以先在纸上跟踪变量的变化，再上机验证。"
+        }
+      ],
+      "member_messages": 750,
+      "active_accounts": 55,
+      "total_records": 777,
+      "hourly": [
+        20,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        9,
+        25,
+        27,
+        50,
+        61,
+        74,
+        108,
+        26,
+        70,
+        5,
+        91,
+        53,
+        38,
+        51,
+        25,
+        11
+      ]
+    },
     {
       "date": "2026-12-24",
       "milestone": "混元 Hy4.1 flash 开源限免、InferSSD 本地推理与多 Agent Blender 渲染",
