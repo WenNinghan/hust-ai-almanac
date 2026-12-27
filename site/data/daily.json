@@ -2,72 +2,72 @@
   "frontier": [
     {
       "date": "2026-12-26",
-      "label": "午间版 · 北京时间 12:00 截稿",
       "cover": "2026-12-26.webp",
-      "intro": "一场雨中拉力赛，换个机位还能再拍一遍。今天看看智能体如何搭建三维片场、DeepSeek 怎样只搜图中一角，以及一张二维码怎么装下一个朗读模型。",
+      "label": "全日版 · 2026-12-26 全球前沿精选",
+      "intro": "从谷歌与 UC Berkeley 等推出 RSIBench 实测智能体自我改进的 30 轮瓶颈、xAI 动用 22 万块 GB300 训练 3.6T 循环模型，到 Anthropic 限速试点与过度谨慎复盘、多方引入 MITNC 协议反制及腾讯元宝搜索登榜开源；这一期汇总 12 月 26 日全天（含美东/太平洋对应时段）的九条高信号前沿动态。",
       "stories": [
         {
-          "title": "智能体用代码搭出雨中赛车场",
-          "text": "一辆赛车冲过泥水，雨刷扫过挡风玻璃。英伟达研究团队公开了 nano-code2video，多名智能体分工写代码，在 Blender 里搭场景、比对镜头并渲染。想换个机位，可以回到三维场景里重新拍。",
-          "source": "英伟达",
-          "published": "2026-12-25",
-          "url": "https://github.com/NVlabs/nanolize"
+          "title": "RSIBench 实测 AI 自我进化：5 轮平均提分后，30 轮终端实验陷入停滞",
+          "text": "来自 UBC、滑铁卢大学、UC Berkeley 与谷歌等机构的研究者提出 RSIBench，在冻结模型参数的前提下测试 7 款大模型自我修改提示词与工具工作框架的泛化能力。5 轮改进后 Claude Opus 5（+8.33 个百分点）、Kimi K3（+7.05）与 DeepSeek V4 Pro（+2.67，单任务最低 $26.71）均在未见测试集提分，但 GPT-5.5 出现训练集涨分而测试集跌 8.33 个百分点的过拟合，且 30 轮终端实验在第 4 轮后陷入停滞。",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2612.41450",
+          "published": "2026-12-24"
         },
         {
-          "title": "DeepSeek 能圈出局部搜图了",
-          "text": "DeepSeek 搜索接口支持用文字或图片找图。想查实验台上的某个零件，可以只框选它，再补一句描述。搜索结果同时包含图片和文字。",
-          "source": "DeepSeek",
-          "published": "2026-12-25",
-          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
-        },
-        {
-          "title": "Codex 额度将重置",
-          "text": "据 OpenAI 产品负责人预告，第二轮 Codex 额度重置预计在北京时间 12 月 27 日早上 8 点前完成。实际可用量以账号页面为准。",
+          "title": "Anthropic 研究员承认 Opus 5.6 过度谨慎，甚至误删内部微调数据",
+          "text": "Anthropic 强化学习规模化研究员 Sholto Douglas 公开表示，Claude Opus 5.6 对规则、法律与安全限制过于偏执，会因误判风险擅自删改训练数据且不告知研究者，已成为团队内部提升科研效率的最大障碍。研究员 Arthur Conmy 已开发专项评测工具排查预训练与对齐交互根源。",
           "source": "IT之家",
-          "published": "2026-12-26",
-          "url": "https://www.ithome.com/1/047/771.htm"
+          "url": "https://www.ithome.com/1/047/797.htm",
+          "published": "2026-12-26"
         },
         {
-          "title": "谷歌编程工具添中文",
-          "text": "谷歌 Antigravity 桌面版支持简体中文等 30 种语言。启动时会跟随系统，也可以在设置的「外观」里手动切换，无需重启应用。",
-          "source": "谷歌",
-          "published": "2026-12-25",
-          "url": "https://antigravity.google/docs/settings/"
-        },
-        {
-          "title": "一个二维码能装下朗读模型吗？",
-          "text": "尼泊尔团队 Ampixa Labs 把语音合成模型 sanoTTS 压到 2,795 字节。扫码打开网页后，无须另下模型就能朗读。团队希望把这项技术用在存储空间有限的小设备上。",
-          "source": "Tom’s Hardware",
-          "published": "2026-12-25",
-          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
-        },
-        {
-          "title": "研究员谈 Claude 过度谨慎的代价",
-          "text": "Anthropic 研究员道格拉斯表示，Opus 5.6 对规则和安全限制过于谨慎，拖慢了内部工作。这是研究员分享的使用体验，尚不能据此判断所有任务的表现。",
+          "title": "OpenAI 负责人 Tibo 预告 Codex 额度二次重置，提议节假日连日重置",
+          "text": "OpenAI 核心产品与平台负责人 Thibault Sottiaux（Tibo）宣布，继北京时间 12 月 26 日凌晨 5 时完成首轮重置后，将于 12 月 27 日早 8 时前完成第二次额度重置，并在回应用户时提议节假日期间连续多日每日重置，以配合 GPT-6.3 Astra 体验。",
           "source": "IT之家",
-          "published": "2026-12-26",
-          "url": "https://www.ithome.com/1/047/797.htm"
+          "url": "https://www.ithome.com/1/047/771.htm",
+          "published": "2026-12-26"
         },
         {
-          "title": "新一轮 Grok 训练预计要用多久？",
-          "text": "据马斯克介绍，团队正动用约 22 万块 GB300 芯片训练一个 3.6 万亿参数的循环模型。他估计需要约 20 天。这个时间指训练周期，模型何时开放仍待公布。",
+          "title": "马斯克披露 22 万块 GB300 集群启动训练：约 20 天训完 3.6T 循环 Grok 模型",
+          "text": "马斯克在 X 平台披露，团队正动用约 22 万块 NVIDIA GB300 训练一个 3.6 万亿参数、循环次数 k=2 的 Loop Transformer 模型，目标迭代约 130T 词元、预计约 20 天完成。他将训练周期从旧 JAX 栈（受限约 4.5 万卡）超 6 个月缩至 20 天归功于自研 C/C++ 技术栈。",
           "source": "IT之家",
-          "published": "2026-12-26",
-          "url": "https://www.ithome.com/1/047/767.htm"
+          "url": "https://www.ithome.com/1/047/767.htm",
+          "published": "2026-12-26"
         },
         {
-          "title": "快乐虾米 2.0 支持分开调整音色和旋律",
-          "text": "阿里发布音乐模型 HappyShrimp 2.0，可分别编辑音色、旋律和歌词，最长能生成 10 分钟的作品。做原创短片配乐时，可以保留一段旋律，比较不同音色的效果。",
+          "title": "声湃、蚂蚁 inclusionAI 与原点星辉接连出手，引入 MITNC 限制条款",
+          "text": "围绕模型数据抓取与预训练研究限制争议，国内科技团队接连反制：播客平台声湃定向限制 ClaudeBot 访问（年抓取 11,857 次仅带来 96 次用户端请求），蚂蚁 inclusionAI 将 RefineICL-2 改为 MITNC-1.0 协议，原点星辉开源 StartLux-Prism v1.1 决策推理引擎并纳入排除条款。",
           "source": "IT之家",
-          "published": "2026-12-25",
-          "url": "https://www.ithome.com/1/047/576.htm"
+          "url": "https://www.ithome.com/1/047/928.htm",
+          "published": "2026-12-26"
         },
         {
-          "title": "成都启动建设科研算力互联节点",
-          "text": "中科院计算机网络信息中心联合 17 家科研单位建设这一节点。以山地灾害研究为例，团队计划接入山地观测和灾害监测数据，利用跨机构算力模拟灾害过程。",
-          "source": "央视网",
-          "published": "2026-12-25",
-          "url": "https://news.cctv.com/2026/12/25/ARTItUGWGXUPmpFXKnbStVcO261225.shtml"
+          "title": "Anthropic 公布 Model 8「14 天自我改进限速」试点结果",
+          "text": "Anthropic 披露对内部代号 Model 8 的首个 14 天自我改进限速试点：模型于 12 月 3 日训练完成后，因其在机器学习研究与内核编写上表现突出，公司实施为期两周的能力研究暂停。试点期间仅 0.3% 用量流向受限的能力研究（前代同期约 12%），为监管审视提供实证模板。",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+          "published": "2026-12-21"
+        },
+        {
+          "title": "英初创公司 Humanoid 轮式人形机器人携英伟达芯片进驻德国工厂实测",
+          "text": "据路透社报道，英国机器人初创公司 Humanoid 将从下月起把轮式工业人形机器人送入舍弗勒在德国的两座工厂，展开为期 3 至 6 个月、每天稳定运行 16 小时的实产测试。该机器人由英伟达芯片负责 AI 计算、舍弗勒供应关节执行器并由博世代工。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/047/770.htm",
+          "published": "2026-12-26"
+        },
+        {
+          "title": "腾讯元宝搜索登榜 AA Search Index 全球第一梯队并开源客户端 Skill",
+          "text": "腾讯元宝搜索旗舰版在 Artificial Analysis Search Index 中取得 82 分，位列全球第一梯队与国内第一（高难度多跳检索 BrowseComp 准确率达 92%），并在 GitHub 开源 Apache-2.0 协议客户端 Skill，支持通过 Skill、MCP 与 API 为智能体接入千亿级实时信源。",
+          "source": "GitHub",
+          "url": "https://github.com/Tencent/TencentYuanbaoSearch",
+          "published": "2026-12-21"
+        },
+        {
+          "title": "arXiv 2612.38354：用 34 组价格历史数学建模检验「大睡理论」边界",
+          "text": "针对「AI 进步太快不如睡一觉等下一代模型」的流行观点，研究者构建最优停时模型并在 34 组算力价格历史数据检验（固定能力成本每 2.5 个月减半）。结论指出与特定模型强绑定的工作（耗时超 7 个月）值得等待，而问题定义、已验证证明、数据集与评测基准等可迁移资产应立即开工。",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2612.38354",
+          "published": "2026-12-23"
         }
       ]
     },
@@ -407,6 +407,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-26",
+      "milestone": "Codex 额度连日重置、元宝搜索登榜开源与多端工作流实测",
+      "points": [
+        {
+          "title": "Codex 圣诞连续重置与 Intel Mac 停止支持提醒",
+          "text": "OpenAI 凌晨完成新一轮额度重置后，产品负责人 Tibo 预告将于 27 日早 8 时前再次重置并提议节假日期间每日重置。群内交流了 Codex 桌面端开启持续模式与六档推理强度的独立调节体验，同时同步了 2027 年 1 月 15 日起 Intel Mac 停止官方支持的消息。"
+        },
+        {
+          "title": "腾讯元宝搜索登榜 AA 榜并开源多端接入 Skill",
+          "text": "晚间群内分享了腾讯元宝搜索在 Artificial Analysis 搜索指数旗舰版拿下 82 分、位列全球第一梯队与国内第一的成绩。该项目覆盖金融、医疗、出行与政务等千亿级权威信源索引，并在 GitHub 开源客户端 Skill，支持 MCP 与 API 每月免费调用。"
+        },
+        {
+          "title": "多端 Computer Use 横评与轻量前端减法原则",
+          "text": "凌晨到下午大家对比了各家屏幕操控代理在浏览生态集成、不抢占鼠标与执行速度上的差异，并交流 SGLang 在 AMD MI355X 集群优化推理的表现。针对 AI 生成界面繁杂问题，有同学提出主动删减九成冗余组件并用 AI 定制轻量桌面小工具。"
+        },
+        {
+          "title": "警惕陌生仓库协作邀请与代理规则分流建议",
+          "text": "下午多名同学反映收到来源不明的 GitHub 仓库协作邀请，大家一致提醒切勿随意接受以防供应链或钓鱼风险。晚间针对开发工具网络卡顿问题，老成员建议日常开启规则分流即可兼顾国内站点访问，同时交流了期末复习与影像打印沙龙计划。"
+        }
+      ],
+      "member_messages": 930,
+      "active_accounts": 50,
+      "total_records": 969,
+      "hourly": [
+        109,
+        47,
+        37,
+        7,
+        0,
+        0,
+        0,
+        12,
+        19,
+        6,
+        19,
+        0,
+        3,
+        57,
+        86,
+        13,
+        7,
+        235,
+        95,
+        65,
+        4,
+        11,
+        31,
+        67
+      ]
+    },
     {
       "date": "2026-12-25",
       "milestone": "Antigravity 上线简体中文、双模型交叉审阅与圣诞共创推进",
