@@ -1,6 +1,70 @@
 {
   "frontier": [
     {
+      "date": "2026-12-27",
+      "label": "午间版 · 北京时间 12:09 截稿",
+      "cover": "2026-12-27.webp",
+      "intro": "课堂演示前，怎样把自己电脑上的应用变成同学能打开的链接？今天从云端部署讲起，再看长视频笔记、旧对话搜索和表格分析。",
+      "stories": [
+        {
+          "title": "Antigravity 能直接把应用发到云端",
+          "text": "做完课程小项目，怎样让同学点开就能试？现在可以让 Antigravity 的远程智能体部署网页，生成可分享的链接。符合地区和账号条件的 Google AI Pro 或 Ultra 个人用户，最多可免费托管 10 个应用。学校账号不适用。",
+          "source": "谷歌",
+          "published": "2026-12-27",
+          "url": "https://antigravity.google/docs/apps/"
+        },
+        {
+          "title": "百灵新模型能一起读视频和讲义",
+          "text": "蚂蚁百灵开放了 Ling-3.3-flash 的模型权重。它支持文字、图片和视频输入，最多容纳 100 万个词元。做课堂笔记时，可以让它对照课件整理演示步骤。",
+          "source": "蚂蚁百灵",
+          "published": "2026-12-26",
+          "url": "https://www.modelscope.cn/models/inclusionAI/Ling-3.3-flash"
+        },
+        {
+          "title": "旧对话能全文搜了",
+          "text": "DeepSeek Harness 0.4.0 首个候选版能搜索消息正文和工具调用记录。想找上次调试时执行过的命令，记得其中一个文件名就能试着搜。",
+          "source": "DeepSeek",
+          "published": "2026-12-26",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+        },
+        {
+          "title": "选中几行再分析",
+          "text": "Qwen Code 0.32.0 的网页聊天支持选取表格内容。预览时只分析画面里列出的行，也不会重算公式。核对整表前，先看清这次选了哪些数据。",
+          "source": "Qwen Code",
+          "published": "2026-12-26",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+        },
+        {
+          "title": "Codex 的 Plus 额度重置有了后续",
+          "text": "据 NextReset 收录的原帖，产品负责人表示，延迟的 Plus 额度重置已完成。下一轮预计在北京时间 12 月 28 日早 8 点前完成，暂未说明覆盖哪些套餐。",
+          "source": "NextReset",
+          "published": "2026-12-26",
+          "url": "https://nextreset.org/tibo-updates/"
+        },
+        {
+          "title": "我国日均词元调用量超过 1200 万亿",
+          "text": "国家数据局披露，截至 11 月底，我国日均词元调用量已是 6 月的两倍多。词元是模型处理内容时使用的小单位，一次长对话就可能消耗上万个词元。",
+          "source": "新华社",
+          "published": "2026-12-26",
+          "url": "https://www.news.cn/fortune/20261226/75139023109544d88fe5840d95ec5b92/c.html"
+        },
+        {
+          "title": "SK 海力士开始量产八层高带宽内存",
+          "text": "首批量产的 HBM4E 将八颗芯片垂直堆叠，单个堆栈容量为 32 GB。与此前送样的十二层版本相比，这次量产的是层数更少、容量更小的版本。",
+          "source": "IT之家",
+          "published": "2026-12-27",
+          "url": "https://www.ithome.com/1/048/009.htm"
+        },
+        {
+          "title": "OpenCode 让本地插件更容易被找到",
+          "text": "原生终端预览版现在能识别全局配置中以 ~/ 开头的插件路径。把插件放在自己的用户目录里，换台电脑时就不必在路径里逐个修改用户名了。",
+          "source": "OpenCode",
+          "published": "2026-12-26",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "cover": "2026-12-26.webp",
       "label": "全日版 · 2026-12-26 全球前沿精选",
