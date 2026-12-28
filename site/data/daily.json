@@ -1,6 +1,70 @@
 {
   "frontier": [
     {
+      "date": "2026-12-28",
+      "label": "午间版 · 北京时间 12:05 截稿",
+      "cover": "2026-12-28.webp",
+      "intro": "人工智能法草案进入初次审议。用 AI 做过课程项目的同学，还可以看看 WorkBuddy 大赛如何评价学习案例。今天也关注两个相距很远的机器人应用场景，舞台和工厂。",
+      "stories": [
+        {
+          "title": "人工智能法草案提请初次审议",
+          "text": "12 月 28 日，人工智能法草案提请十四届全国人大常委会第二十六次会议初次审议。草案共 6 章 81 条，提出对人工智能分级分类治理，并对关键人工智能作出特别规定。草案仍在审议中，尚未成为生效法律。",
+          "source": "中国新闻网",
+          "published": "2026-12-28",
+          "url": "https://www.chinanews.com/gn/2026/12-28/10755837.shtml"
+        },
+        {
+          "title": "WorkBuddy 实战大赛开始征集",
+          "text": "个人赛道接受学习场景案例，须由本人主导，用 WorkBuddy 完成并验证效果。申报截至 2027 年 2 月 22 日，可准备一份使用前后的对比记录。",
+          "source": "央广网",
+          "published": "2026-12-27",
+          "url": "https://m.sohu.com/a/1120536198_362042"
+        },
+        {
+          "title": "备份不覆盖旧文件",
+          "text": "Qwen Code 在最新夜间测试版中加入加密备份快照，支持在目录中保存新备份而不覆盖旧文件。大改项目前，可以先给自己留一个回退点。",
+          "source": "Qwen Code",
+          "published": "2026-12-27",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4"
+        },
+        {
+          "title": "Hermes 发补丁",
+          "text": "Hermes Agent 发布 1.1.2，汇集上个版本以来合并的 343 项代码变更。桌面端、命令行和云端同步更新，详细说明将随 1.2.0 发布。",
+          "source": "Nous Research",
+          "published": "2026-12-27",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+        },
+        {
+          "title": "Codex 节日额度重置有了新消息",
+          "text": "北京时间 28 日早上 8 点，OpenAI 产品负责人暗示已触发操作。追踪网站将其记为节日额度重置，原帖未说明覆盖哪些套餐。",
+          "source": "Retro AI Tracker",
+          "published": "2026-12-28",
+          "url": "https://retroaitracker.com/codex-resets/2026-12-28-reset-completed"
+        },
+        {
+          "title": "北京移动「京芯」智算中心首月满载",
+          "text": "据摩尔线程介绍，中心一期于 11 月启用，采用国产 MTT S5000 芯片。强化训练任务占首月负载的 65%，客户来自教育、能源等行业。",
+          "source": "证券时报",
+          "published": "2026-12-27",
+          "url": "https://www.stcn.com/article/detail/4397486.html"
+        },
+        {
+          "title": "智元预告明天发布人形机器人 NORA",
+          "text": "智元计划在 12 月 29 日 14 时 30 分发布 NORA，主打偶像表演。看演示时可以留意，机器人能否根据现场观众的反应调整动作，哪些环节需要预先编排。",
+          "source": "IT之家",
+          "published": "2026-12-27",
+          "url": "https://www.ithome.com/1/048/237.htm"
+        },
+        {
+          "title": "工厂里的机器人，一定要长得像人吗？",
+          "text": "川崎重工首席执行官桥本康彦认为，专用设备有时还能省去吊装或搭脚手架的工序。比较它和人形机器人时，得看整条生产线的效率。",
+          "source": "IT之家",
+          "published": "2026-12-27",
+          "url": "https://www.ithome.com/1/048/206.htm"
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "label": "全日版 · 2026-12-27 全球前沿精选",
       "cover": "2026-12-27.webp",
