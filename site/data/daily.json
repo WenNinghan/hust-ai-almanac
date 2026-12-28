@@ -2,65 +2,72 @@
   "frontier": [
     {
       "date": "2026-12-27",
-      "label": "午间版 · 北京时间 12:09 截稿",
+      "label": "全日版 · 2026-12-27 全球前沿精选",
       "cover": "2026-12-27.webp",
-      "intro": "课堂演示前，怎样把自己电脑上的应用变成同学能打开的链接？今天从云端部署讲起，再看长视频笔记、旧对话搜索和表格分析。",
+      "intro": "从 Google DeepMind 为 Gemini 上线密码分析专项防护、Antigravity 开放云端远程代理免费托管应用，到马斯克披露 Grok 4.8 基准并预告 3.6T 冲刺、国内支付端口 AI 入侵预警与 DeepSeek Harness / 腾讯网盘新动态；这一期汇总 12 月 27 日全天（含美东/太平洋对应时段）的九条高信号前沿动态。",
       "stories": [
         {
-          "title": "Antigravity 能直接把应用发到云端",
-          "text": "做完课程小项目，怎样让同学点开就能试？现在可以让 Antigravity 的远程智能体部署网页，生成可分享的链接。符合地区和账号条件的 Google AI Pro 或 Ultra 个人用户，最多可免费托管 10 个应用。学校账号不适用。",
-          "source": "谷歌",
-          "published": "2026-12-27",
-          "url": "https://antigravity.google/docs/apps/"
+          "title": "Google DeepMind 为 Gemini 新增密码分析防护：禁用模型破解主流加密体系",
+          "text": "Google DeepMind 更新《生成式 AI 禁用政策》并在 Gemini Carbon 与 Neon 上推出专项密码分析防护，阻止模型被用于破解广泛部署的加密方案或削弱底层数学困难性假设；同时保留后量子加密迁移、安全审计与密码学教学研究等防御用途。",
+          "source": "Google DeepMind",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "published": "2026-12-27"
         },
         {
-          "title": "百灵新模型能一起读视频和讲义",
-          "text": "蚂蚁百灵开放了 Ling-3.3-flash 的模型权重。它支持文字、图片和视频输入，最多容纳 100 万个词元。做课堂笔记时，可以让它对照课件整理演示步骤。",
-          "source": "蚂蚁百灵",
-          "published": "2026-12-26",
-          "url": "https://www.modelscope.cn/models/inclusionAI/Ling-3.3-flash"
+          "title": "Google Antigravity 开放云端远程代理部署，Pro/Ultra 可免绑卡托管 10 个应用",
+          "text": "谷歌 Antigravity 负责人瓦伦·莫汉宣布所有用户现可直接通过 Google Cloud 远程代理部署应用而无需本地配置云工具，自动编排 Cloud Run、Firestore 与谷歌登录并生成 HTTPS 链接；符合条件的个人 Pro 或 Ultra 账号可免绑信用卡免费托管最多 10 个线上应用。",
+          "source": "Google Antigravity",
+          "url": "https://antigravity.google/docs/apps/",
+          "published": "2026-12-27"
         },
         {
-          "title": "旧对话能全文搜了",
-          "text": "DeepSeek Harness 0.4.0 首个候选版能搜索消息正文和工具调用记录。想找上次调试时执行过的命令，记得其中一个文件名就能试着搜。",
-          "source": "DeepSeek",
-          "published": "2026-12-26",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+          "title": "马斯克披露 Grok 4.8 内部 AA 基准：1.8T 循环版达 56.8 分，3.6T 已启动",
+          "text": "马斯克在 X 平台公布 Artificial Analysis Intelligence Index v5.1.1 内部柱状图，显示 Grok 4.8 1.8T 循环候选版综合得分 56.8（位列第 6，较 Grok 4.7 的 34.4 分提升 22.4 分），领先 Gemini 4 Carbon（55.3）、Helium（55.3）与 Claude Opus 5.5（55.1）；他同时透露已启动 3.6T 模型训练。",
+          "source": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/",
+          "published": "2026-12-27"
         },
         {
-          "title": "选中几行再分析",
-          "text": "Qwen Code 0.32.0 的网页聊天支持选取表格内容。预览时只分析画面里列出的行，也不会重算公式。核对整表前，先看清这次选了哪些数据。",
-          "source": "Qwen Code",
-          "published": "2026-12-26",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
-        },
-        {
-          "title": "Codex 的 Plus 额度重置有了后续",
-          "text": "据 NextReset 收录的原帖，产品负责人表示，延迟的 Plus 额度重置已完成。下一轮预计在北京时间 12 月 28 日早 8 点前完成，暂未说明覆盖哪些套餐。",
-          "source": "NextReset",
-          "published": "2026-12-26",
-          "url": "https://nextreset.org/tibo-updates/"
-        },
-        {
-          "title": "我国日均词元调用量超过 1200 万亿",
-          "text": "国家数据局披露，截至 11 月底，我国日均词元调用量已是 6 月的两倍多。词元是模型处理内容时使用的小单位，一次长对话就可能消耗上万个词元。",
-          "source": "新华社",
-          "published": "2026-12-26",
-          "url": "https://www.news.cn/fortune/20261226/75139023109544d88fe5840d95ec5b92/c.html"
-        },
-        {
-          "title": "SK 海力士开始量产八层高带宽内存",
-          "text": "首批量产的 HBM4E 将八颗芯片垂直堆叠，单个堆栈容量为 32 GB。与此前送样的十二层版本相比，这次量产的是层数更少、容量更小的版本。",
+          "title": "国内 50 余家支付机构银企直联端口遭 AI 工具自动化入侵，多家机构证实遇袭",
+          "text": "据财新与每日经济新闻报道，50 多家第三方支付机构的银企直联结算账户近期遭到黑客借助 AI 工具发起自动化攻击，个别企业资金被盗划数百万元。金蝶软件已发出紧急风险提示建议增加银行端二次确认，成为去年 9 月以来全球 AI 金融攻击潮的首个中国大陆案例。",
           "source": "IT之家",
-          "published": "2026-12-27",
-          "url": "https://www.ithome.com/1/048/009.htm"
+          "url": "https://www.ithome.com/1/048/264.htm",
+          "published": "2026-12-27"
         },
         {
-          "title": "OpenCode 让本地插件更容易被找到",
-          "text": "原生终端预览版现在能识别全局配置中以 ~/ 开头的插件路径。把插件放在自己的用户目录里，换台电脑时就不必在路径里逐个修改用户名了。",
-          "source": "OpenCode",
-          "published": "2026-12-26",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10"
+          "title": "DeepSeek Harness 0.4.0 首个 RC 版发布：新增会话全文搜索与辅助模型配置",
+          "text": "深度求索在 GitHub 发布 DeepSeek Harness dsh-v0.4.0-rc.1，侧边栏新增可检索会话标题、正文、思考过程与工具调用的全文搜索并接入模型搜索工具，支持按标题、翻译与自动审查分设辅助模型及多目录工作区配置。",
+          "source": "DeepSeek",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+          "published": "2026-12-26"
+        },
+        {
+          "title": "腾讯网盘启动面向 Agent 的内测：连接 WorkBuddy、DeepSeek Harness 与 OpenClaw",
+          "text": "腾讯网盘开始向申请用户发放内测名额（免费用户 5GB、Buddy One 会员 1024GB），定位面向 Agent 的统一上下文与存储基座，官方连接 WorkBuddy 资料库与腾讯文档，并支持 DeepSeek Harness、OpenClaw 及自定义 MCP 连接器。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/048/181.htm",
+          "published": "2026-12-27"
+        },
+        {
+          "title": "首尔大学计算生物学家宣布停用 Claude，担忧科研构想归属与安全限制阻碍",
+          "text": "首尔大学生命科学部副教授马丁·施泰因内格向韩联社表示，自己在 Claude 讨论未公开科研构想后不久收到 Anthropic 员工内容重合的邮件（坦言无法证明因果），加之 Anthropic 自建生物实验室及安全护栏频繁拦截正当计算生物学研究，遂决定停用 Claude。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/048/160.htm",
+          "published": "2026-12-27"
+        },
+        {
+          "title": "SK 海力士完成 HBM4E 研发并率先量产 8 层 32GB 版本，单引脚速率超 16Gbps",
+          "text": "SK 海力士宣布 HBM4E 研发完成并率先进入 8 层 32GB（8×32Gb 1c DRAM 裸片 + 12nm 基底裸片）量产，继 6 月送样 12 层 48GB 版本后顺应客户堆叠需求，单引脚速率突破 16Gbps 且能效较 HBM4 提升超 20%。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/048/009.htm",
+          "published": "2026-12-27"
+        },
+        {
+          "title": "蚂蚁百灵开源 Ling-3.3-flash 多模态模型：支持文本图片视频与 100 万词元上下文",
+          "text": "蚂蚁百灵在魔搭社区开放 560B 参数多模态 MoE 模型 Ling-3.3-flash 权重，原生支持文字、图像与长视频理解并容纳 100 万词元上下文，大幅降低多模态长程推理幻觉率，方便科研与课堂场景直接对照课件与演示视频做梳理。",
+          "source": "蚂蚁百灵",
+          "url": "https://www.modelscope.cn/models/inclusionAI/Ling-3.3-flash",
+          "published": "2026-12-26"
         }
       ]
     },
@@ -471,6 +478,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-27",
+      "milestone": "WorkBuddy AI 实战大赛启动、Codex 连续重置与社交账号防封警示",
+      "points": [
+        {
+          "title": "切勿将自主智能体直接接入个人社交软件",
+          "text": "凌晨有同学询问为何编程智能体无法直接读取群聊消息，群友一致提醒直接挂接个人社交客户端极易触发账号风控封禁。安全稳妥的做法是仅对本地合规导出的离线聊天副本进行分析与检索。"
+        },
+        {
+          "title": "Codex 连续重置、GPT-6.3 Astra 与 6.2 选型对比",
+          "text": "伴随节假日额度连续重置，群内交流了不同订阅池的消耗节奏，并对比指出 GPT-6.3 Astra 在办公总结场景输出稳定、比 6.2 更省词元。针对异常重复吐长数字串或英文思考切换，可通过新开会话与模型指纹自检排查，并勿轻信第三方中转站宣传路由。"
+        },
+        {
+          "title": "Gemini 4 Neon 2 传闻求证：知识库时间戳实测",
+          "text": "下午群内热议网传 Gemini 4 Neon 2 灰测与对比跑分图，多名同学用时间截止点与客户端实际交互核验，发现当前后端知识库仍停留在三月，提醒大家对未经官方模型卡确认的偷跑跑分保持谨慎。"
+        },
+        {
+          "title": "WorkBuddy AI 实战大赛启动与 HorizonGraph 开源协作",
+          "text": "傍晚群内同步了腾讯云 WorkBuddy AI 实战大赛于十二月二十七日启动征集的消息，晚间大家还分享了学习图谱开源项目 HorizonGraph（借助编程智能体自动补全节点并提 PR）、数学小引理验证与自费沙龙影像打印的极客实践。"
+        }
+      ],
+      "member_messages": 562,
+      "active_accounts": 45,
+      "total_records": 590,
+      "hourly": [
+        22,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        9,
+        8,
+        23,
+        3,
+        18,
+        2,
+        54,
+        45,
+        29,
+        49,
+        20,
+        76,
+        79,
+        35,
+        74
+      ]
+    },
     {
       "date": "2026-12-26",
       "milestone": "Codex 额度连日重置、元宝搜索登榜开源与多端工作流实测",
