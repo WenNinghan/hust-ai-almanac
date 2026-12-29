@@ -1,6 +1,77 @@
 {
   "frontier": [
     {
+      "date": "2026-12-29",
+      "label": "午间版 · 北京时间 13:18 截稿",
+      "cover": "2026-12-29.webp",
+      "intro": "人形机器人抬脚的那一刻，谁来控制平衡？今天从机器人身上的计算模组讲起，再看能同时生成声音和画面的开源模型，以及两款智能体工具怎样处理掉线和追问。",
+      "stories": [
+        {
+          "title": "机器人在云端学动作，在机身上做决定",
+          "text": "人形机器人抬腿时，怎样让全身配合？摩尔线程今天发布 MT LambdaX 平台，把仿真、训练和部署连起来。工程师先在云端训练全身运动控制模型，再把它放到机器人身上的 E300 模组里运行。",
+          "source": "IT之家",
+          "published": "2026-12-29",
+          "url": "https://www.ithome.com/1/049/001.htm"
+        },
+        {
+          "title": "MAGI-2 同时生成画面和声音",
+          "text": "三呆科技公开了 MAGI-2 的模型权重和推理代码。除了输入文字，还能指定第一帧，或用图片、视频和声音作参考，让模型一次生成带声音的视频。",
+          "source": "Sand.ai",
+          "published": "2026-12-29",
+          "url": "https://github.com/SandAI-org/MAGI-2"
+        },
+        {
+          "title": "工具掉线后能重连",
+          "text": "在后台服务和编辑器会话中，Qwen Code 0.34.0 能自动重连掉线的 MCP 工具服务。连接恢复后，还会重新订阅之前关注的事件。",
+          "source": "Qwen Code",
+          "published": "2026-12-29",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0"
+        },
+        {
+          "title": "追问不再被漏掉",
+          "text": "你刚按下发送，上一条回复正好结束，追问可能就没了下文。OpenClaw 测试版修复了这个问题，也改进了平台中断后排队消息的补发。",
+          "source": "OpenClaw",
+          "published": "2026-12-28",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.3"
+        },
+        {
+          "title": "Claude 已停用手机端反欺诈测试",
+          "text": "Anthropic 更新说明，iOS 和安卓客户端曾包含类似桌面端的反欺诈测试代码。公司称，相关测试已关闭，正在删除收集的数据，后续更新将移除代码。",
+          "source": "Anthropic",
+          "published": "2026-12-29",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "title": "用手机拍一圈，能还原出怎样的卧室？",
+          "text": "在一次媒体实测中，作者把手机拍摄的卧室视频交给 GPT-6.3 Astra，得到能在里面走动的三维场景，还尝试更换书桌布局。单次演示尚不能说明尺寸还原有多准。",
+          "source": "IT之家",
+          "published": "2026-12-29",
+          "url": "https://www.ithome.com/1/048/865.htm"
+        },
+        {
+          "title": "让谷歌搜索帮你把兴趣课排进日历",
+          "text": "谷歌在新年指南里演示了搜索的 AI 模式。想学网球或烹饪，可以先查附近的课程，再通过个性化功能连接谷歌日历，找出不和现有日程冲突的时间。",
+          "source": "Google",
+          "published": "2026-12-28",
+          "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+        },
+        {
+          "title": "腾讯语音助手 Chatterfly 登陆鸿蒙",
+          "text": "Chatterfly 鸿蒙版已上架华为应用市场。除了把语音转成文字，它还能按要求翻译、提炼信息。小组讨论结束后，可以口述几条结论，让它整理成会议纪要。",
+          "source": "IT之家",
+          "published": "2026-12-29",
+          "url": "https://www.ithome.com/1/049/009.htm"
+        },
+        {
+          "title": "上海提出两万台机器人应用目标",
+          "text": "上海公布智能经济发展方案解读，提出到 2028 年推动两万台具身智能机器人进入实际场景。方案还计划开放更多行业场景，让研发团队和使用单位对接。",
+          "source": "上海市政府",
+          "published": "2026-12-29",
+          "url": "https://www.shanghai.gov.cn/wzjd/20261229/64ffb7e418e64ab888e4de1234fb1db2.html"
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "label": "午间版 · 北京时间 12:05 截稿",
       "cover": "2026-12-28.webp",
@@ -542,6 +613,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-28",
+      "milestone": "期末复习用哪个模型？先拿一道真题试试",
+      "points": [
+        {
+          "title": "把复习资料和真题对起来",
+          "text": "有同学要整理多套模电真题，也有人问 WorkBuddy 里哪个模型适合归纳知识点。讨论中提到了混元和 DeepSeek。可以先拿同一道题试试，看谁能把解题步骤和讲义里的公式对应起来。"
+        },
+        {
+          "title": "会写代码的助手，能不能顺手把应用发出去？",
+          "text": "围绕编程助手和云平台的分工，大家讨论了写代码、部署应用和托管数据库分别交给谁。选择开发工具时，还要考虑项目做完以后由谁维护。"
+        },
+        {
+          "title": "做得来科研，就一定喜欢科研吗？",
+          "text": "有人回顾参与研究的经历，谈到完成任务的能力、对问题的兴趣和长时间专注的难度。讨论也延伸到投稿数量和深入研究一个问题之间的取舍。"
+        },
+        {
+          "title": "想做个小项目，从哪里开始？",
+          "text": "有同学想动手做点东西，一时想不到题目。群里有人建议从熟悉的小游戏入手。先挑一个喜欢的玩法，自己设计规则和画面，做出能试玩的第一版。"
+        }
+      ],
+      "member_messages": 847,
+      "active_accounts": 61,
+      "total_records": 882,
+      "hourly": [
+        69,
+        7,
+        44,
+        0,
+        4,
+        0,
+        0,
+        3,
+        10,
+        9,
+        9,
+        4,
+        8,
+        39,
+        143,
+        137,
+        31,
+        18,
+        20,
+        39,
+        52,
+        63,
+        44,
+        94
+      ]
+    },
     {
       "date": "2026-12-27",
       "milestone": "WorkBuddy AI 实战大赛启动、Codex 连续重置与社交账号防封警示",
