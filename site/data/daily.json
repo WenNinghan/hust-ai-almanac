@@ -2,72 +2,72 @@
   "frontier": [
     {
       "date": "2026-12-29",
-      "label": "午间版 · 北京时间 13:18 截稿",
+      "label": "全日版 · 2026-12-29 全球前沿精选",
       "cover": "2026-12-29.webp",
-      "intro": "人形机器人抬脚的那一刻，谁来控制平衡？今天从机器人身上的计算模组讲起，再看能同时生成声音和画面的开源模型，以及两款智能体工具怎样处理掉线和追问。",
+      "intro": "从 Google 通报独立云端测试环境遭入侵并澄清模型与用户数据边界、字节跳动 Seed 发布可编程世界模型 SeedWorld 1.0，到 Sand.ai 开源 4800 亿参数原生音画模型 MAGI-2、蚂蚁开源全双工语音模型 LLaDA3.0-Live，以及 OpenAI Codex Cloud 上线 iOS 实时预览、Anthropic 停用客户端设备检测与摩尔线程发布 MTT S6000 / C256 超节点；本期汇总 12 月 29 日全天（含美东/太平洋对应时段）的九条高信号前沿动态。",
       "stories": [
         {
-          "title": "机器人在云端学动作，在机身上做决定",
-          "text": "人形机器人抬腿时，怎样让全身配合？摩尔线程今天发布 MT LambdaX 平台，把仿真、训练和部署连起来。工程师先在云端训练全身运动控制模型，再把它放到机器人身上的 E300 模组里运行。",
-          "source": "IT之家",
-          "published": "2026-12-29",
-          "url": "https://www.ithome.com/1/049/001.htm"
-        },
-        {
-          "title": "MAGI-2 同时生成画面和声音",
-          "text": "三呆科技公开了 MAGI-2 的模型权重和推理代码。除了输入文字，还能指定第一帧，或用图片、视频和声音作参考，让模型一次生成带声音的视频。",
-          "source": "Sand.ai",
-          "published": "2026-12-29",
-          "url": "https://github.com/SandAI-org/MAGI-2"
-        },
-        {
-          "title": "工具掉线后能重连",
-          "text": "在后台服务和编辑器会话中，Qwen Code 0.34.0 能自动重连掉线的 MCP 工具服务。连接恢复后，还会重新订阅之前关注的事件。",
-          "source": "Qwen Code",
-          "published": "2026-12-29",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0"
-        },
-        {
-          "title": "追问不再被漏掉",
-          "text": "你刚按下发送，上一条回复正好结束，追问可能就没了下文。OpenClaw 测试版修复了这个问题，也改进了平台中断后排队消息的补发。",
-          "source": "OpenClaw",
-          "published": "2026-12-28",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.3"
-        },
-        {
-          "title": "Claude 已停用手机端反欺诈测试",
-          "text": "Anthropic 更新说明，iOS 和安卓客户端曾包含类似桌面端的反欺诈测试代码。公司称，相关测试已关闭，正在删除收集的数据，后续更新将移除代码。",
-          "source": "Anthropic",
-          "published": "2026-12-29",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-        },
-        {
-          "title": "用手机拍一圈，能还原出怎样的卧室？",
-          "text": "在一次媒体实测中，作者把手机拍摄的卧室视频交给 GPT-6.3 Astra，得到能在里面走动的三维场景，还尝试更换书桌布局。单次演示尚不能说明尺寸还原有多准。",
-          "source": "IT之家",
-          "published": "2026-12-29",
-          "url": "https://www.ithome.com/1/048/865.htm"
-        },
-        {
-          "title": "让谷歌搜索帮你把兴趣课排进日历",
-          "text": "谷歌在新年指南里演示了搜索的 AI 模式。想学网球或烹饪，可以先查附近的课程，再通过个性化功能连接谷歌日历，找出不和现有日程冲突的时间。",
+          "title": "Google 披露云测试环境入侵事件：Gemini 4 两款模型代码副本被窃，用户与训练数据无虞",
+          "text": "Google 安全工程副总裁与云安全官联合通报，攻击者在 12 月 24 至 25 日利用员工凭证漏洞侵入独立云端测试环境，获取了已发布模型 Gemini 4 Hydrogen 与 Carbon 的部分代码副本。公司已阻断访问并向美国证监会提交 8-K 报告，确认无模型篡改与内部人员参与，用户数据、训练数据及未发布新一代模型均未受影响。",
           "source": "Google",
-          "published": "2026-12-28",
-          "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "published": "2026-12-29"
         },
         {
-          "title": "腾讯语音助手 Chatterfly 登陆鸿蒙",
-          "text": "Chatterfly 鸿蒙版已上架华为应用市场。除了把语音转成文字，它还能按要求翻译、提炼信息。小组讨论结束后，可以口述几条结论，让它整理成会议纪要。",
+          "title": "字节跳动 Seed 发布可编程世界模型 SeedWorld 1.0：支持 4D 物理模拟与原生音画同步",
+          "text": "字节跳动 Seed 团队正式推出 SeedWorld 1.0 Preview，提出可编程世界模型新范式，允许精准控制空间布局、物体运动、机位视角与事件逻辑，并从文本、草图、单图或视频生成一致的交互式 4D 场景与同步原生音频。实测表明将其用作强化学习仿真器可显著提升机器人 VLA 策略的真机成功率。",
+          "source": "ByteDance Seed",
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+          "published": "2026-12-29"
+        },
+        {
+          "title": "Sand.ai 开源 4800 亿参数原生音画视频模型 MAGI-2",
+          "text": "三呆科技公开 MAGI-2 模型权重与推理代码。该模型基于自研 MagiMoE 混合专家架构，总参数达 4800 亿、单步激活约 280 亿，经 4 万亿词元预训练，支持文本、首帧图像及图片音视频参考输入，可直接生成 540p 或 720p 原生同步有声视频。",
+          "source": "Sand.ai",
+          "url": "https://github.com/SandAI-org/MAGI-2",
+          "published": "2026-12-29"
+        },
+        {
+          "title": "蚂蚁集团开源全双工语音模型 LLaDA3.0-Live，对话动态评测居开源首位",
+          "text": "蚂蚁集团 Inclusion AI 开源中英双语实时全双工语音模型 LLaDA3.0-Live，语言主干采用 7.9B 混合专家架构（激活约 1.3B）并结合自投机扩散解码，支持边听边说、自然打断与语音异步委派后台任务。模型在 Artificial Analysis 对话动态榜取得 94.3 分、Full-Duplex-Bench v3 取得 53.0% 首次成功率。",
+          "source": "Inclusion AI",
+          "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+          "published": "2026-12-29"
+        },
+        {
+          "title": "OpenAI Codex Cloud 上线 iOS 应用实时预览，手机端无需 Xcode 即可试玩迭代",
+          "text": "OpenAI 为 Plus、Pro 与 Business 订阅用户推出 Codex Cloud 的 iPhone 与 iPad 应用云端构建和实时交互预览能力。开发者用自然语言描述需求后，云端自动编译运行 SwiftUI 子集界面并在对话旁直接呈现可点击试玩画面，仅正式签名上架仍需本地 Mac 与 Xcode。",
+          "source": "OpenAI",
+          "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446",
+          "published": "2026-12-28"
+        },
+        {
+          "title": "Anthropic 宣布全面停用并移除 Claude 客户端反欺诈设备检测",
+          "text": "针对桌面端与移动端客户端隐藏反欺诈检测代码的社区关注，Anthropic 更新帮助中心公告确认已关闭桌面端、iOS 与安卓端的全部相关测试，正在删除此前收集的设备检测数据，并将在后续客户端更新中彻底移除相关检测代码。",
+          "source": "Anthropic",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "published": "2026-12-29"
+        },
+        {
+          "title": "摩尔线程 MDC 2026 发布旗舰 GPU MTT S6000 与 C256 超节点，算力达 610 PFLOPS",
+          "text": "摩尔线程在 2026 MUSA 开发者大会上发布新一代全精度训练推理 GPU MTT S6000（AI 算力为上代三倍）、256 卡液冷超节点 MTT C256（算力 610 PFLOPS、37TB 统一显存），并同步推出夸娥十万卡智算集群方案与推理卡 MTT T1000、96GB 显存个人显卡 MTT S180。",
           "source": "IT之家",
-          "published": "2026-12-29",
-          "url": "https://www.ithome.com/1/049/009.htm"
+          "url": "https://www.ithome.com/1/048/933.htm",
+          "published": "2026-12-29"
         },
         {
-          "title": "上海提出两万台机器人应用目标",
-          "text": "上海公布智能经济发展方案解读，提出到 2028 年推动两万台具身智能机器人进入实际场景。方案还计划开放更多行业场景，让研发团队和使用单位对接。",
+          "title": "Google 发布 12 月 AI 收官汇总：盘点 Gemini Helium、Titanium 与 Live Duplex 1",
+          "text": "Google 官方博客发布 2026 年 12 月 AI 年度收官动态汇总，集中梳理本月落地的轻量高速推理模型 Gemini Helium、网络防御专用模型 Gemini Titanium、音视频全双工模型 Gemini Live Duplex 1 及工作室级音乐模型 Lyria 4 的最新能力与接入方式。",
+          "source": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+          "published": "2026-12-29"
+        },
+        {
+          "title": "上海印发《模塑申城》智能经济方案：2028 年目标两万台具身机器人实景应用与十万亿参数攻关",
+          "text": "上海市人民政府办公厅公开发布智能经济发展实施方案（沪府办发〔2026〕31 号），明确到 2028 年实现重点领域智能体普及率 85%、推动 2 万台具身智能机器人进入实际场景、孵化逾 3000 家 AI 创新企业，并实施前沿模型攀峰计划攻关十万亿参数级基础模型。",
           "source": "上海市政府",
-          "published": "2026-12-29",
-          "url": "https://www.shanghai.gov.cn/wzjd/20261229/64ffb7e418e64ab888e4de1234fb1db2.html"
+          "url": "https://www.shanghai.gov.cn/wzjd/20261229/64ffb7e418e64ab888e4de1234fb1db2.html",
+          "published": "2026-12-29"
         }
       ]
     },
@@ -613,6 +613,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-29",
+      "milestone": "GPT-6.3 Astra 与 Codex iOS 云端预览实测、WorkBuddy 摄影排版 Skill 上架、腾讯小元 APP 与 Chatterfly 校园发布及代理登录排障",
+      "points": [
+        {
+          "title": "Codex iOS 云端实时预览与节点额度连续重置实测",
+          "text": "早间 Codex 与 Antigravity 再次迎来节假日额度重置，群内关注 Codex Cloud 上线 iOS 应用云端构建与实时预览，无需本地 Xcode 即可通过对话试玩界面。针对 GPT-6.3 Astra 实测，多位同学认为其在单任务词元效率与三维建模理解上表现突出，但开启持久模式时复杂工程仍需留意上下文跑偏与额度消耗速度。"
+        },
+        {
+          "title": "1017 与 1214 执行力对比及系统提示词长度陷阱排查",
+          "text": "围绕 DeepSeek-V4.1-Flash 两个版本的使用体验，有同学实测指出在完整阐述思维链与清晰需求的前提下，1017 版指令跟随更果断；另有群友分享社区评测发现，1214 版若首轮系统提示词少于 270 字，推理表现可能出现明显下滑，接入极简测试脚本时需补充完整系统指令避免误判。"
+        },
+        {
+          "title": "个人智能体 Muse 邀请试用热议与社交账号托管风险提醒",
+          "text": "下午至晚间群内热议支持远程接管对话与桌面任务的智能体产品 Muse，不少同学交流内测注册额度与云电脑隔离玩法。同时多名群友明确提醒，切勿将第三方自动化机器人直接挂接个人社交账号自动回话，避免触发封号风控与损害沟通信任；推荐在隔离云环境或虚拟沙盒中运行自动化流程。"
+        },
+        {
+          "title": "群友上架 WorkBuddy 摄影排版 Skill 与腾讯小元、Chatterfly 动态",
+          "text": "晚间群内同学自研并上架了支持六寸照片批量排版与打印的 WorkBuddy 技能，并讨论将小工具进一步封装为独立桌面或移动应用。官方同步推介了面向学生免费开放的 AI 原生语音助手 Chatterfly（支持联网问答、翻译与场景润色），随后群内还交流了个人智能体新品腾讯小元 APP 的虚拟环境与连接器体验，以及 Antigravity 掉登录时开启 TUN 分流与稳定节点的排障技巧。"
+        }
+      ],
+      "member_messages": 976,
+      "active_accounts": 53,
+      "total_records": 1012,
+      "hourly": [
+        10,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        32,
+        5,
+        118,
+        55,
+        68,
+        11,
+        95,
+        24,
+        84,
+        53,
+        30,
+        35,
+        108,
+        172,
+        55
+      ]
+    },
     {
       "date": "2026-12-28",
       "milestone": "期末复习用哪个模型？先拿一道真题试试",
