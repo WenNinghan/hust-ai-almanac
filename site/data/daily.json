@@ -1,6 +1,84 @@
 {
   "frontier": [
     {
+      "date": "2026-12-31",
+      "label": "年终版 · 北京时间 12:08 截稿",
+      "cover": "2026-12-31.webp",
+      "intro": "2026 年最后一天，我们从华科参与的年度趋势报告看向明年。谁来检查 AI 写出的代码？机器人怎样学会拧瓶盖？这一期从软件、实验室和日常使用里找答案。",
+      "stories": [
+        {
+          "title": "华科参与发布 2027 年 AI 十大趋势",
+          "text": "中央广播电视总台与华中科技大学等高校、机构联合发布 2027 年人工智能十大趋势。报告预计，软件团队将更关注怎样检查和维护 AI 写出的代码。科研中，自动化实验室有望承担更多操作，研究人员负责纠偏和决策。",
+          "source": "央视科教",
+          "published": "2026-12-31",
+          "url": "https://news.cctv.com/2026/12/31/ARTIGkTjS7CC64vL7WVeL50M261231.shtml"
+        },
+        {
+          "title": "Grok 5 向部分用户开放测试",
+          "text": "马斯克称，部分用户已获邀试用 Grok 5。他还称模型在特斯拉和 SpaceX 的部分工程测试中领先，这一说法仍待独立验证。",
+          "source": "IT之家",
+          "published": "2026-12-31",
+          "url": "https://www.ithome.com/1/050/104.htm"
+        },
+        {
+          "title": "跨目录读取先确认",
+          "text": "Gemini CLI 夜间测试版修复了读取项目目录外文件时可能跳过确认的问题。若助手需要查看相邻文件夹里的资料，留意它请求访问的具体路径。",
+          "source": "Google",
+          "published": "2026-12-31",
+          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb"
+        },
+        {
+          "title": "找出闲置运行环境",
+          "text": "Qwen Code 0.35.0 可按工作区查找和释放闲置的运行环境。做完几门课的项目后，可以先看看哪些环境还在占用资源，再逐个清理。",
+          "source": "Qwen Code",
+          "published": "2026-12-30",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0"
+        },
+        {
+          "title": "llama.cpp 开始适配文档识别模型",
+          "text": "新版加入对 Granite Docling V2 的首批支持。这类模型能从页面图像中提取表格、公式和文字，保留阅读顺序。此次更新只完成了部分适配。",
+          "source": "llama.cpp",
+          "published": "2026-12-31",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13844"
+        },
+        {
+          "title": "一只手套怎么记录拧瓶盖的力道？",
+          "text": "纬钛机器人发布 VT-TacGlove，可同步记录指尖接触图像、手掌压力分布和手部姿态。以拧瓶盖为例，除了手指怎么动，还能记录什么时候开始打滑。",
+          "source": "IT之家",
+          "published": "2026-12-31",
+          "url": "https://www.ithome.com/1/050/112.htm"
+        },
+        {
+          "title": "OpenCode 可以撤回对话，保留文件改动",
+          "text": "OpenCode 原生终端预览版把撤回消息和保留文件改动分开处理。比如代码已经改对了，只想换个思路继续问，就能留下现有修改。",
+          "source": "OpenCode",
+          "published": "2026-12-30",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11"
+        },
+        {
+          "title": "开源盘古公开六个昇腾实践代码库",
+          "text": "openPangu 团队把昇腾 950 和 A3 平台上的训练、推理、强化学习等实践分成六个仓库。只想跑一次模型推理的同学，可以从推理仓库看起。",
+          "source": "IT之家",
+          "published": "2026-12-30",
+          "url": "https://m.ithome.com/html/1049681.htm"
+        },
+        {
+          "title": "韩国公布前沿模型联合研发计划",
+          "text": "据韩联社报道，韩国政府与民间机构计划投入超过 9 万亿韩元，明年 7 月组建合资企业。首阶段目标是研发两万亿至四万亿参数的模型。",
+          "source": "IT之家",
+          "published": "2026-12-30",
+          "url": "https://www.ithome.com/1/049/956.htm"
+        },
+        {
+          "title": "AI 提出猜想后，谁来验证？",
+          "text": "《中国证券报》的年终观察指出，AI 正参与提出问题、寻找规律和生成假设。对科研团队来说，接下来要区分哪些猜想能被检验，哪些结论已有证据支持。",
+          "source": "中国证券报",
+          "published": "2026-12-31",
+          "url": "https://www.stcn.com/article/detail/4403030.html"
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "cover": "2026-12-30.webp",
       "label": "全日版 · 2026-12-30 全球前沿精选",
