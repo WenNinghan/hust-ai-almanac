@@ -2,79 +2,72 @@
   "frontier": [
     {
       "date": "2026-12-30",
-      "label": "午间版 · 北京时间 12:07 截稿",
       "cover": "2026-12-30.webp",
-      "intro": "谁来指挥一个智能体团队？华科参与的一项研究让每个成员都能决定何时请来帮手。今天也看看编程助手怎样处理临时改动，以及工厂为什么开始按工时验收机器人。",
+      "label": "全日版 · 2026-12-30 全球前沿精选",
+      "intro": "从小米开源导向通用具身基座模型 Xiaomi-Robotics-2 与阿里连发 Qwen-Image-3.5 / Qwen-Audio-4，到 SpaceX 借道 Claude 蒸馏训练 Grok 争议、Anthropic 宣布 2027 年安全优先于模型迭代速度、Moonshot Kimi K3.2 Flash 上线 Fireworks，以及微软亚研院联合华科提出自管理智能体框架 SMAT、甲骨文拟借 157 亿美元采购 OpenAI 定制芯片与元点 M1 迈过五千台量产门槛；本期汇总 12 月 30 日全天（含美东/太平洋对应时段）的九条高信号前沿动态。",
       "stories": [
         {
-          "title": "让智能体自己决定何时叫帮手",
-          "text": "据今日报道，华科、微软亚洲研究院和复旦团队让智能体自主组队，成员都能招募或唤醒队友。12 月 21 日提交的 SMAT 预印本显示，在五项编程难题上，自主组队的平均通过率比固定 32 个智能体的团队高约 9 个百分点。",
+          "title": "小米发布通用具身基座模型 Xiaomi-Robotics-2：单套权重零微调完成 200 余项开放任务",
+          "text": "小米正式发布通用具身基座模型 Xiaomi-Robotics-2（XR-2），无需针对新场景微调即可凭自然语言完成超 200 项开放任务，涵盖柔性物体操作、铰链开合与日用工具使用。实测在汽车超级工厂产线连续自主折箱作业 20 小时完成 3,294 个料箱，复杂新任务仅用 20% 微调数据即取得强基线两倍以上成功率，并宣布近期全面开源计划。",
+          "source": "Xiaomi Robotics",
+          "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+          "published": "2026-12-30"
+        },
+        {
+          "title": "阿里发布图像生成编辑模型 Qwen-Image-3.5：百轮连续修改不漂移并支持原生透明通道",
+          "text": "阿里巴巴发布新一代图像生成与编辑一体化模型 Qwen-Image-3.5，针对多轮改图常见的画面崩坏痛点实现超百轮连续编辑下的像素级一致性保持。模型支持单次融合最多 10 张参考图、直接输出带 Alpha 通道的原生 RGBA 透明图像，并覆盖数十种语言的高精度图内文字渲染。",
+          "source": "Unite.AI",
+          "url": "https://www.unite.ai/alibabas-qwen-image-3-5-targets-consistency-beyond-100-edits/",
+          "published": "2026-12-30"
+        },
+        {
+          "title": "阿里发布新一代语音模型家族 Qwen-Audio-4：TTS 登顶 Artificial Analysis 全球第一",
+          "text": "阿里同步推出 Qwen-Audio-4 系列三款专项语音模型，部分后训练基于自研真武 810 芯片完成。其中 Qwen-Audio-4-TTS 支持 138 种语言与 24 种方言，在 Artificial Analysis 榜单斩获语音合成与声音复刻双项全球第一；全双工模型 Qwen-Audio-4-Live 支持边听边说与语音委派后台编码任务，ASR 模型覆盖 153 种语言并支持实时多说话人分离。",
           "source": "IT之家",
-          "published": "2026-12-30",
-          "url": "https://www.ithome.com/1/049/480.htm"
+          "url": "https://www.ithome.com/1/049/674.htm",
+          "published": "2026-12-30"
         },
         {
-          "title": "Codex 假期额度重置进入尾声",
-          "text": "OpenAI 产品负责人称，本轮重置预计于北京时间 30 日上午 10 点前生效，之后会暂停一段时间。请以账号用量页为准。",
-          "source": "Retro AI Tracker",
-          "published": "2026-12-30",
-          "url": "https://retroaitracker.com/codex-resets/2026-12-30-reset-completed"
+          "title": "SpaceX 被曝长期借道 Claude 蒸馏训练 Grok，Anthropic 全面切断其团队访问权限",
+          "text": "据《纽约时报》与 Engadget 报道，SpaceX 工程师被指在过去一年多时间内通过多账号与第三方渠道规避限制，将 Anthropic Claude 模型输出用于蒸馏提升 xAI Grok 的编程能力，违反服务条款后遭 Anthropic 切断访问并牵连特斯拉团队短暂断连。马斯克随即回应否认依赖 Claude，称微弱比例编码示例对 130 万亿词元预训练无关紧要，并称特斯拉已签长期协议。",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+          "published": "2026-12-30"
         },
         {
-          "title": "电脑操作单独设限",
-          "text": "DeepSeek Harness 测试版允许按智能体预设开关电脑操作权限。可以让阅读助手专心读资料，只给需要操控桌面的助手开启这项功能。",
-          "source": "DeepSeek",
-          "published": "2026-12-29",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1"
+          "title": "Anthropic CEO 阿莫迪宣布 2027 年将安全置于模型开发速度之上，呼吁算力与安全标准挂钩",
+          "text": "继 Google 通报云端测试环境遭窃取事件后，Anthropic 首席执行官 Dario Amodei 宣布 2027 年公司首要任务将是全面升级安全防护，即便大幅增加投入会放缓模型研发节奏。他透露公司此前已将下一代模型预训练推迟至少六周并增调超百名技术人员专攻防窃密，同时呼吁全行业以立法将可部署算力规模与安全里程碑挂钩。",
+          "source": "TMC Insight",
+          "url": "https://insight.tmcnet.com/insight/security-takes-priority-over-faster-ai-development-at-anthropic-05439b",
+          "published": "2026-12-30"
         },
         {
-          "title": "排队消息可插话",
-          "text": "Qwen Code 预览版给网页端的排队消息加了「立即发送」。如果刚发现任务要求写错了，可以在当前一轮结束前把更正发出去。",
-          "source": "Qwen Code",
-          "published": "2026-12-29",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.1-preview.0"
+          "title": "Moonshot AI Kimi K3.2 Flash 上线 Fireworks AI，法律合同评测排名第一",
+          "text": "Fireworks AI 正式上线月之暗面轻量化多模态推理模型 Kimi K3.2 Flash 的 Serverless 服务，支持 100 万词元上下文与五档思考强度调节。官方基准显示，该模型在 Harvey LAB 法律合同评测中位居 29 款模型第一，在 9 项专业任务中有 4 项处于得分与成本帕累托前沿，标准输入与输出定价分别为每百万词元 0.30 与 1.20 美元。",
+          "source": "Fireworks AI",
+          "url": "https://fireworks.ai/blog/kimi-k3-2-flash-fireworks",
+          "published": "2026-12-30"
         },
         {
-          "title": "OpenCode 让子任务等后台工作结束再汇报",
-          "text": "OpenCode 2.7.0 调整了子智能体的汇报时机。比如助手在后台跑测试，需要等任务结束再回报，减少主助手拿着未完成的结果继续工作的情况。",
-          "source": "OpenCode",
-          "published": "2026-12-29",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+          "title": "微软亚研院、华中科技大学与复旦大学提出自管理智能体团队框架 SMAT",
+          "text": "微软亚洲研究院携手华中科技大学与复旦大学团队发表预印本论文（arXiv:2612.34628），提出去中心化的自管理智能体团队框架 SMAT。该框架取消固定角色与中央指挥官，让对等智能体自主招募、唤醒或退役队友，并通过可增删改查的共享看板协作；在五项编程测试中平均通过率较固定 32 智能体团队高约 9 个百分点并大幅降低调用开销。",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2612.34628",
+          "published": "2026-12-21"
         },
         {
-          "title": "Claude 工程师就设备检测范围过宽致歉",
-          "text": "继反欺诈测试停用后，Claude Code 团队工程师奥斯马尼公开致歉。他表示，测试代码检查的范围超出了实际需要，团队也应该更早向用户说明。",
+          "title": "甲骨文拟向博通借款至多 157 亿美元，采购 OpenAI 定制推理芯片 Jalapeño",
+          "text": "据 The Information 与 IT之家报道，甲骨文已安排向博通借款至多 157 亿美元（约合人民币 1049 亿元），用于采购由 OpenAI 与博通联合设计的定制数据中心推理芯片 Jalapeño，并可能以直接持有再出租方式交付 OpenAI 使用。同时甲骨文与英伟达就额外芯片融资结构的单独磋商仍存分歧。",
           "source": "IT之家",
-          "published": "2026-12-30",
-          "url": "https://www.ithome.com/1/049/444.htm"
+          "url": "https://www.ithome.com/1/049/591.htm",
+          "published": "2026-12-30"
         },
         {
-          "title": "五家科技公司负责人将出席 AI 听证会",
-          "text": "听证会定于 2027 年 2 月 9 日举行，议题包括 AI 治理规则。公布的名单包括 OpenAI、Anthropic、Alphabet、Meta 和 SpaceX 的负责人。",
-          "source": "美国众议院",
-          "published": "2026-12-29",
-          "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
-        },
-        {
-          "title": "腾讯个人助手「小元」登陆安卓",
-          "text": "腾讯小元已上架小米、华为和 vivo 等应用商店。它能按预算和时间筛选航班，也能帮忙找餐厅、订座。报道发布时，安卓端仍采用邀请制。",
-          "source": "IT之家",
-          "published": "2026-12-29",
-          "url": "https://www.ithome.com/1/049/362.htm"
-        },
-        {
-          "title": "元点 M1 举行五千台量产交付仪式",
-          "text": "乐享科技在苏州举行元点 M1 人形机器人量产下线交付仪式。M1 自 10 月起批量交付，已进入家庭、幼儿园和康养机构等场景。",
+          "title": "元点 M1 消费级人形机器人完成 5,000 台量产下线交付",
+          "text": "乐享科技旗下元点机器人在苏州举行元点 M1 人形机器人 5,000 台量产下线交付仪式，成为全球首款达成该量产规模的消费级人形机器人。现场 150 台 M1 机器人同步自主登车展示，产品自 10 月批量交付以来已进入家庭、幼儿园与康养机构等真实应用场景。",
           "source": "证券时报",
-          "published": "2026-12-30",
-          "url": "https://egs.stcn.com/news/detail/2378884.html"
-        },
-        {
-          "title": "机器人进厂，客户开始按工时验收",
-          "text": "杭州一家汽车零部件厂已让人形机器人按班次上下料、自动充电。有供应商说，部分客户把实际在岗时间写进合同，考核设备能否持续工作。",
-          "source": "新华社",
-          "published": "2026-12-29",
-          "url": "https://www.news.cn/fortune/20261229/b54c6c2a045349e28cce5101c349c60b/c.html"
+          "url": "https://egs.stcn.com/news/detail/2378884.html",
+          "published": "2026-12-30"
         }
       ]
     },
@@ -691,6 +684,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-30",
+      "milestone": "Codex 假期额度收官与模型路由实测、Gemini 4 伪权重辟谣、Qwen-Image-3.5 上线对比及 AI 论文润色核查提醒",
+      "points": [
+        {
+          "title": "Codex 额度重置收官与模型路由及思考耗时实测",
+          "text": "凌晨至午后群内跟进 Codex 年末连续重置进度，并对比 GPT-6.3、Gemini 4 Neon 与 Helium 的响应表现：有成员反馈 Neon 单轮思考与额度消耗明显增加、Helium 响应仍保持数秒级，同时提及旧版 5.6 Sol 下架后的默认路由切换与 Computer Use 自动调用耗额问题。"
+        },
+        {
+          "title": "所谓 Gemini 4 开源复现与权重泄露仓库真伪辨析",
+          "text": "下午围绕社交平台流传的 OpenNeon 复现及 Hugging Face 第三方同名权重仓库，群友结合参数量级、工程细节与安全风险展开查证，提示大家对来路不明的第三方模型权重保持警惕，避免盲目下载不可信文件或被标题党误导。"
+        },
+        {
+          "title": "学术论文幻觉引用警示与 GPT-6.3 上下文影响讨论",
+          "text": "晚间分享关于大模型幻觉导致虚假文献引用的研究报道，并结合开发者对 GPT-6.3 Astra 历史对话上下文影响模型输出状态的官方回应展开交流；有正在赶稿的同学实测指出，模型在反复润色论文时可能悄然引入原本不存在的错误表述，建议定稿前务必逐段人工核查。"
+        },
+        {
+          "title": "Qwen-Image-3.5 发布体验对比与年终科研创作交流",
+          "text": "深夜群内关注阿里图像新模型 Qwen-Image-3.5 上线动态，提醒通用网页端对话生图体验与阿里云百炼调用新版本存在差异，建议按需测试官方新接口；同日还交流了个人智能体生态适配、MiniMax 投研纪要与清华特奖等学术资料，并在活跃互动中分享高校 AI 能力建设与科研工具实践。"
+        }
+      ],
+      "member_messages": 511,
+      "active_accounts": 35,
+      "total_records": 529,
+      "hourly": [
+        20,
+        13,
+        12,
+        5,
+        3,
+        0,
+        2,
+        0,
+        2,
+        13,
+        14,
+        2,
+        0,
+        13,
+        21,
+        19,
+        4,
+        171,
+        85,
+        21,
+        25,
+        9,
+        34,
+        23
+      ]
+    },
     {
       "date": "2026-12-29",
       "milestone": "GPT-6.3 Astra 与 Codex iOS 云端预览实测、WorkBuddy 摄影排版 Skill 上架、腾讯小元 APP 与 Chatterfly 校园发布及代理登录排障",
