@@ -1,6 +1,84 @@
 {
   "frontier": [
     {
+      "date": "2027-01-01",
+      "label": "元旦版 · 北京时间 14:25 截稿",
+      "cover": "2027-01-01.webp",
+      "intro": "新年的第一场球赛，两边都是机器人。看完这次演示，再读读 OpenAI 的研究手稿和两篇新列出的预印本，看看哪些结果已经有数据支持，哪些还需要验证。",
+      "stories": [
+        {
+          "title": "机器人踢完足球，还能拧螺栓",
+          "text": "特斯拉发布第三代 Optimus 演示视频，两台机器人一对一踢球、合力搬沙发，片尾还有一双机械手拧螺栓。特斯拉称，动作由机身上的摄像头和计算设备自主完成。视频没有给出连续尝试的成功率。",
+          "source": "Tesla",
+          "published": "2026-12-31",
+          "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg"
+        },
+        {
+          "title": "OpenAI 公开 55 篇 AI 研究手稿",
+          "text": "这批手稿涉及数论、流体力学和引力等方向。OpenAI 同时公开了部分可供计算机核验的证明，并提醒读者，各项结果的验证进度不同。",
+          "source": "OpenAI",
+          "published": "2026-12-31",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "title": "工具在等谁放行？",
+          "text": "Qwen Code 元旦夜间测试版会提示工具正在等待工作区授权。任务看起来没动时，先查看哪个工具在等、它要访问哪里，再决定是否放行。",
+          "source": "Qwen Code",
+          "published": "2027-01-01",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1-nightly.20270101.c0e750e1"
+        },
+        {
+          "title": "答完掉线也能接上",
+          "text": "OpenClaw 修复了答案写完后、发送途中服务重启导致回复丢失的问题。它也会等正在生成的摘要完成，减少中断后重复发消息的情况。",
+          "source": "OpenClaw",
+          "published": "2026-12-31",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25"
+        },
+        {
+          "title": "Grok 5 公布测试期 API 价格安排",
+          "text": "Grok 5 面向编程、工程和知识工作。官方公布了测试申请入口，获准参与的开发者在测试期间可享受接口价格五折和更高的使用限额。",
+          "source": "SpaceXSI",
+          "published": "2026-12-31",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "title": "Claude 披露向反欺诈服务商误传数据",
+          "text": "Anthropic 表示，部分聊天、项目和作品标题被误传给 Sift，少数情况还涉及移动设备位置。官方称正在修复，并与对方合作删除相关数据。",
+          "source": "Anthropic",
+          "published": "2027-01-01",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        },
+        {
+          "title": "在本地运行 GLM 和 MiniCPM 有了新选择",
+          "text": "1.3.0 版新增对 MiniCPM-o 5.5、GLM-5.4 等模型的支持，还能用磁盘辅助缓存。实际运行速度仍取决于模型大小、内存和硬盘性能。",
+          "source": "llama.cpp",
+          "published": "2026-12-31",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+        },
+        {
+          "title": "改了一个词，AI 写作检测结果翻转",
+          "text": "一项公开测试只换了帖子里两处相同的产品名，Pangram 就改变了对作者身份的判定。评阅作业时，草稿和修改过程也值得参考。",
+          "source": "The Decoder",
+          "published": "2026-12-31",
+          "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/"
+        },
+        {
+          "title": "连续追问时，小模型能省下多少显存？",
+          "text": "元旦列入 arXiv 新文列表的 SLMCoach 尝试复用相邻对话轮次所需的部分参数。作者在一项多轮对话测试中测得峰值显存下降 51.5%，其他场景仍需验证。",
+          "source": "arXiv",
+          "published": "2027-01-01",
+          "url": "https://arxiv.org/abs/2612.49216"
+        },
+        {
+          "title": "模型说自己在想什么，能信几分？",
+          "text": "元旦新列出的一篇预印本研究了提示语对模型自述的影响。作者发现，直接暗示预期答案会改变部分模型的说法。仅凭自述，还难以判断模型内部实际发生了什么。",
+          "source": "arXiv",
+          "published": "2027-01-01",
+          "url": "https://arxiv.org/abs/2612.49305"
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "label": "年终版 · 北京时间 12:08 截稿",
       "cover": "2026-12-31.webp",
@@ -762,6 +840,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2026-12-31",
+      "milestone": "从物理模拟题聊到小模型，跨年夜大家在试什么？",
+      "points": [
+        {
+          "title": "给模型喂资料，能变成解题专家吗？",
+          "text": "有人想用专项资料训练答题助手。讨论中提到，整理和标注材料本身就需要投入，还得用没见过的题目和通用模型做对照，才能看出有没有进步。"
+        },
+        {
+          "title": "一套物理模拟题要花多少额度？",
+          "text": "有同学分享了生成模拟题的用量，也有人比较不同工具的积分和计费方式。各平台的积分口径不同，比较时可以固定题量、难度和是否需要解析。"
+        },
+        {
+          "title": "个人助手接入生活服务，方便和隐私都受关注",
+          "text": "围绕腾讯小元，大家聊到把出行和日常服务放在一个助手里是否方便，也有人关心个人数据会如何使用。"
+        },
+        {
+          "title": "跨年前一小时最热闹",
+          "text": "深夜的话题从工具体验转到年度回顾和新年祝福。有人分享社团一年的活动，也有人期待新年继续和同学交流 AI 使用心得。"
+        }
+      ],
+      "member_messages": 674,
+      "active_accounts": 51,
+      "total_records": 707,
+      "hourly": [
+        23,
+        10,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        7,
+        6,
+        5,
+        34,
+        9,
+        24,
+        40,
+        78,
+        45,
+        52,
+        33,
+        73,
+        46,
+        70,
+        111
+      ]
+    },
     {
       "date": "2026-12-30",
       "milestone": "Codex 假期额度收官与模型路由实测、Gemini 4 伪权重辟谣、Qwen-Image-3.5 上线对比及 AI 论文润色核查提醒",
