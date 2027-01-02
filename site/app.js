@@ -770,7 +770,7 @@
     });
 
     const inMore = state.view === "matrix" || state.view === "pulse";
-    const isSecondaryView = inMore || state.view === "daily";
+    const isSecondaryView = inMore || state.view === "daily" || state.view === "qa";
     const moreBtn = $("more-views-btn");
     const moreLbl = $("more-views-label");
     if (moreBtn) moreBtn.classList.toggle("active", inMore);
@@ -780,6 +780,9 @@
     }
 
     if (state.view !== "daily" && location.hash.startsWith("#daily")) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    if (state.view !== "qa" && location.hash.startsWith("#qa")) {
       history.replaceState(null, "", location.pathname + location.search);
     }
     const shell = $("app-shell");
@@ -867,6 +870,13 @@
       emptyEl?.classList.add("hidden");
       loadWrap?.classList.add("hidden");
       renderDaily(feed);
+      return;
+    }
+
+    if (state.view === "qa") {
+      emptyEl?.classList.add("hidden");
+      loadWrap?.classList.add("hidden");
+      window.AlmanacQA?.render(feed, state.qaPostRef || "");
       return;
     }
 
@@ -2233,6 +2243,11 @@
           location.hash = "#daily/frontier";
           return;
         }
+        if (tab.dataset.view === "qa") {
+          setMoreMenuOpen(false);
+          location.hash = "#qa";
+          return;
+        }
         state.view = tab.dataset.view || "archive";
         setMoreMenuOpen(false);
         resetPageLimit();
@@ -2423,6 +2438,10 @@
       }
 
       if (ev.key === "Escape") {
+        if (window.AlmanacQA?.isModalOpen?.()) {
+          window.AlmanacQA.closeModals();
+          return;
+        }
         if (window.AlmanacReader?.isOpen?.()) return;
         setFilterPopoverOpen(false);
         setMoreMenuOpen(false);
@@ -2446,6 +2465,14 @@
     state.view = "daily";
     state.edition = route[1] || "frontier";
     state.issueDate = route[2] || "";
+    return true;
+  }
+
+  function readQaRoute() {
+    const route = /^#qa(?:\/([A-Za-z0-9-]+))?$/.exec(location.hash);
+    if (!route) return false;
+    state.view = "qa";
+    state.qaPostRef = route[1] || "";
     return true;
   }
 
@@ -2522,10 +2549,10 @@
 
       await loadDaily(data);
       hydrateMeta();
-      readDailyRoute();
+      readDailyRoute() || readQaRoute();
       window.addEventListener("hashchange", () => {
-        if (!readDailyRoute()) {
-          if (state.view !== "daily") return;
+        if (!readDailyRoute() && !readQaRoute()) {
+          if (state.view !== "daily" && state.view !== "qa") return;
           state.view = "archive";
         }
         renderWorkspace();

@@ -1,0 +1,7 @@
+{
+  "supabaseUrl": "https://wsetnckeohzfmguxwrpr.supabase.co",
+  "supabaseAnonKey": "sb_publishable_yawxjML4O4cIUC3nwLceZw_IwKWdyGo",
+  "staleDays": 60,
+  "boardTitle": "同学问答广场",
+  "boardSubtitle": "免登录自由提问与楼层互答 · 像贴吧一样把用 AI 的疑问和想法留在楼里，大家一起补充最新做法"
+}
