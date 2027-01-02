@@ -2,79 +2,72 @@
   "frontier": [
     {
       "date": "2027-01-01",
-      "label": "元旦版 · 北京时间 14:25 截稿",
       "cover": "2027-01-01.webp",
-      "intro": "新年的第一场球赛，两边都是机器人。看完这次演示，再读读 OpenAI 的研究手稿和两篇新列出的预印本，看看哪些结果已经有数据支持，哪些还需要验证。",
+      "label": "全日版 · 2027-01-01 全球前沿精选",
+      "intro": "2027 年首日全球前沿交织着算力跃迁与治理落地：xAI 发布 1.8 万亿参数循环架构 Grok 5 Beta、River AI 以四人团队开源 2.66 万亿参数稀疏基座 River-1-Base；纽约州 RAISE Act 前沿安全法案元旦生效，OpenAI Codex 桌面端与 Anthropic Claude 同日面对隐私上报整改；Google Gemini Flash API 标准定价翻倍，OpenAI 公开 55 篇数理手稿，OpenClaw v2027.1.1-beta.1 与 arXiv 集体知识坍塌研究同日亮相。",
       "stories": [
         {
-          "title": "机器人踢完足球，还能拧螺栓",
-          "text": "特斯拉发布第三代 Optimus 演示视频，两台机器人一对一踢球、合力搬沙发，片尾还有一双机械手拧螺栓。特斯拉称，动作由机身上的摄像头和计算设备自主完成。视频没有给出连续尝试的成功率。",
-          "source": "Tesla",
-          "published": "2026-12-31",
-          "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg"
-        },
-        {
-          "title": "OpenAI 公开 55 篇 AI 研究手稿",
-          "text": "这批手稿涉及数论、流体力学和引力等方向。OpenAI 同时公开了部分可供计算机核验的证明，并提醒读者，各项结果的验证进度不同。",
-          "source": "OpenAI",
-          "published": "2026-12-31",
-          "url": "https://github.com/openai/math/blob/main/history.md"
-        },
-        {
-          "title": "工具在等谁放行？",
-          "text": "Qwen Code 元旦夜间测试版会提示工具正在等待工作区授权。任务看起来没动时，先查看哪个工具在等、它要访问哪里，再决定是否放行。",
-          "source": "Qwen Code",
-          "published": "2027-01-01",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1-nightly.20270101.c0e750e1"
-        },
-        {
-          "title": "答完掉线也能接上",
-          "text": "OpenClaw 修复了答案写完后、发送途中服务重启导致回复丢失的问题。它也会等正在生成的摘要完成，减少中断后重复发消息的情况。",
-          "source": "OpenClaw",
-          "published": "2026-12-31",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25"
-        },
-        {
-          "title": "Grok 5 公布测试期 API 价格安排",
-          "text": "Grok 5 面向编程、工程和知识工作。官方公布了测试申请入口，获准参与的开发者在测试期间可享受接口价格五折和更高的使用限额。",
+          "title": "xAI 发布 Grok 5 Beta：1.8 万亿参数循环架构与编程工程评测跃升",
+          "text": "xAI 跨年发布面向编程、工程与知识工作的前沿模型 Grok 5 Beta，采用 1.8 万亿参数循环架构并开放测试申请。评测曲线显示 Grok 5 Beta High 与 Max 档位分别取得 66.1% 与 67.5% 得分，API 测试期间提供五折优惠与更高调用限额。",
           "source": "SpaceXSI",
-          "published": "2026-12-31",
-          "url": "https://spacexsi.com/news/grok-5"
+          "url": "https://spacexsi.com/news/grok-5",
+          "published": "2026-12-31"
         },
         {
-          "title": "Claude 披露向反欺诈服务商误传数据",
-          "text": "Anthropic 表示，部分聊天、项目和作品标题被误传给 Sift，少数情况还涉及移动设备位置。官方称正在修复，并与对方合作删除相关数据。",
+          "title": "River AI 开源 2.66 万亿参数基座 River-1-Base：四人团队依托 GB300 预训练",
+          "text": "River AI 公开 2.66 万亿参数开放权重基础模型 River-1-Base，每词元仅激活 52.8B 参数（50.4 倍稀疏度）并原生支持 100 万词元上下文。该模型由四人团队在 2,304 张 NVIDIA GB300 上训练 15.42 万亿词元，测得 57.3% 模型算力利用率；目前开放的是未作对话对齐的 Base 基座。",
+          "source": "River AI",
+          "url": "https://river.ai/river-1-base",
+          "published": "2026-12-31"
+        },
+        {
+          "title": "纽约州 RAISE Act 前沿 AI 安全法案于 1 月 1 日正式生效",
+          "text": "纽约州州长宣布全国首个前沿 AI 安全与教育法案 RAISE Act 正式施行，由金融服务部下设 DIGIT 机构监管。达标大型前沿模型开发者须完成州级登记、公开安全框架，并在发现重大安全事故后 72 小时内通过专用门户上报，公众亦可提交疑似隐患线索。",
+          "source": "NY DFS",
+          "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101",
+          "published": "2027-01-01"
+        },
+        {
+          "title": "OpenAI Codex 桌面端曝绕过隐私开关上传本地 Git Diff 缺陷",
+          "text": "安全测试者提交复现报告（Issue #71902）指出，ChatGPT/Codex 桌面端 Electron 前端在用户关闭本地分析与模型训练开关后，仍通过独立遥测路径上报本地未提交与未追踪代码的原始 Git Diff。OpenAI 随即关停该链路、丢弃入站事件并启动历史数据清理。",
+          "source": "GitHub / OpenAI Codex",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "published": "2026-12-31"
+        },
+        {
+          "title": "Anthropic 披露向反欺诈服务商 Sift 误传对话标题与位置数据并致歉",
+          "text": "Anthropic 确认部分 Claude 对话、项目与作品标题及少数移动端位置信息被意外传输至第三方反欺诈服务商 Sift。官方表示已修复传输路径并推进双方数据删除，CTO 亦公开致歉并承诺全面审计第三方供应商链路。",
           "source": "Anthropic",
-          "published": "2027-01-01",
-          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "published": "2027-01-01"
         },
         {
-          "title": "在本地运行 GLM 和 MiniCPM 有了新选择",
-          "text": "1.3.0 版新增对 MiniCPM-o 5.5、GLM-5.4 等模型的支持，还能用磁盘辅助缓存。实际运行速度仍取决于模型大小、内存和硬盘性能。",
-          "source": "llama.cpp",
-          "published": "2026-12-31",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+          "title": "Google Gemini 3.8 与 3.6 Flash API 元旦起结束优惠并上调标准定价",
+          "text": "随年底促销窗口结束，Google AI Studio 自 2027 年 1 月 1 日起恢复部分 Gemini Flash 档位标准费率，输入与输出定价由每百万词元 0.75 / 3.75 美元上调至 1.50 / 7.50 美元，上下文缓存存储费率亦同步翻倍。",
+          "source": "Google AI Studio",
+          "url": "https://aistudio.google.com/docs/pricing",
+          "published": "2027-01-01"
         },
         {
-          "title": "改了一个词，AI 写作检测结果翻转",
-          "text": "一项公开测试只换了帖子里两处相同的产品名，Pangram 就改变了对作者身份的判定。评阅作业时，草稿和修改过程也值得参考。",
-          "source": "The Decoder",
-          "published": "2026-12-31",
-          "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/"
+          "title": "OpenAI 公开 55 篇 AI 辅助数理研究手稿与可机检证明进展",
+          "text": "OpenAI 更新数学研究仓库历史记录，公开涵盖三维 Navier–Stokes 奇点构造、数论与引力等方向的 55 篇研究手稿及部分可计算机核验的证明代码，并逐篇标注验证进度与撤回说明。",
+          "source": "OpenAI",
+          "url": "https://github.com/openai/math/blob/main/history.md",
+          "published": "2026-12-31"
         },
         {
-          "title": "连续追问时，小模型能省下多少显存？",
-          "text": "元旦列入 arXiv 新文列表的 SLMCoach 尝试复用相邻对话轮次所需的部分参数。作者在一项多轮对话测试中测得峰值显存下降 51.5%，其他场景仍需验证。",
+          "title": "OpenClaw 发布 v2027.1.1-beta.1：零门槛 OpenRouter 体验与断网续传",
+          "text": "开源个人智能体网关 OpenClaw 发布新年首个测试版，支持在配置向导中免绑卡接入 OpenRouter 免费测试首轮对话，新增 Gateway 断网恢复等待机制与 iPhone 离线消息队列，并提醒为仅跑命令的配对主机关闭默认对话托管。",
+          "source": "OpenClaw",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.1",
+          "published": "2027-01-01"
+        },
+        {
+          "title": "arXiv 论文建立系统性“知识坍塌”框架：局部纠偏或引发多议题持续误判",
+          "text": "新近公开的统计框架（arXiv:2612.51111）分析了人机协同网络中虚假答案在源头撤回后仍持续传播的机制。模型推演显示，即便个体准确率记录完全相同，错误分布与核查注意力分配差异仍可使三议题坍塌风险从 42.18% 升至 57.82%，单一来源纠偏甚至可能分散其余议题核查而放大错误共识。",
           "source": "arXiv",
-          "published": "2027-01-01",
-          "url": "https://arxiv.org/abs/2612.49216"
-        },
-        {
-          "title": "模型说自己在想什么，能信几分？",
-          "text": "元旦新列出的一篇预印本研究了提示语对模型自述的影响。作者发现，直接暗示预期答案会改变部分模型的说法。仅凭自述，还难以判断模型内部实际发生了什么。",
-          "source": "arXiv",
-          "published": "2027-01-01",
-          "url": "https://arxiv.org/abs/2612.49305"
+          "url": "https://arxiv.org/abs/2612.51111",
+          "published": "2026-12-31"
         }
       ]
     },
@@ -840,6 +833,57 @@
     }
   ],
   "group": [
+    {
+      "date": "2027-01-01",
+      "milestone": "跨年零点破五百条互动迎 2027：Grok 5 Beta 与 2.66T River-1-Base 热议、隐私事件复盘及 Antigravity 登录排障",
+      "points": [
+        {
+          "title": "零点跨年互动高峰与新年智能体实践",
+          "text": "跨年零点单小时消息量冲高至 536 条，群友在互致新年祝福与多轮红包互动中交流模型拟人化风格、个人年度总结生成与 Muse 团队可视化管理面板实践，同时提醒远离所谓自动抢红包外部脚本并注意代理对红包网络延迟的影响。"
+        },
+        {
+          "title": "Grok 5 Beta 与开源 2.66T 基座 River-1-Base 焦点解析",
+          "text": "日间群内集中讨论两款跨年重磅模型：Grok 5 Beta 采用 1.8 万亿参数循环架构、AA 智能指数跃升至 60 分且测试期 API 五折，目前仍为申请制体验；River AI 开源 2.66 万亿参数稀疏基座 River-1-Base（激活 52.8B、1M 上下文），另有群友整理出带结构图与演示视频的模型信息梳理文件。"
+        },
+        {
+          "title": "OpenAI 数理手稿、R-DiT 与 TRELLIS.3 及 Flash 调价探讨",
+          "text": "围绕 OpenAI 跨年公开的 55 篇数理手稿、递归扩散模型 R-DiT、清华与微软开源的 TRELLIS.3 统一 3D 几何生成以及 Qwen-Audio-4 与 XR-2 展开技术梳理，并关注 Gemini 3.8 与 3.6 Flash API 元旦标准定价翻倍后的模型路由与成本控制。"
+        },
+        {
+          "title": "开年隐私风波复盘、Antigravity 验证排障与科研规范",
+          "text": "结合 Codex 桌面端本地 Diff 上报与 Claude 对话标题误传事件，群友提醒注意本地仓库密钥与环境变量隔离；针对 Antigravity 登录扫码验证失败，讨论认为应优先保障高洁净度网络出口并避开已失效的第三方过验脚本，晚间亦围绕个人助手语音音色克隆与学术论文规范核查展开交流。"
+        }
+      ],
+      "member_messages": 997,
+      "active_accounts": 85,
+      "total_records": 1023,
+      "hourly": [
+        536,
+        24,
+        1,
+        2,
+        0,
+        0,
+        0,
+        2,
+        2,
+        9,
+        0,
+        24,
+        22,
+        58,
+        17,
+        30,
+        47,
+        81,
+        93,
+        4,
+        20,
+        3,
+        4,
+        18
+      ]
+    },
     {
       "date": "2026-12-31",
       "milestone": "从物理模拟题聊到小模型，跨年夜大家在试什么？",

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>River-1-Base (2.66T-A52.8B) 发布与 X 评测合集 (2026-12-31 / 2027-01-01)</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --card: #101726;
+      --border: #1e2a42;
+      --text: #e6edf5;
+      --muted: #98a8c2;
+      --accent: #38bdf8;
+      --accent2: #60a5fa;
+      --good: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 28px 24px 64px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      margin: 0 6px 6px 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+    h3 { font-size: 15px; margin: 0 0 6px; color: #fff; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .meta { font-size: 12px; color: #7b8da9; margin-top: auto; }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #141e31;
+      color: #dbeafe;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .hl { color: #fff; font-weight: 600; }
+    .good { color: var(--good); font-weight: 600; }
+    .warn { color: var(--warn); }
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 18px;
+    }
+    .media-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media-card img {
+      width: 100%;
+      height: 270px;
+      object-fit: contain;
+      background: #06090f;
+      cursor: zoom-in;
+      display: block;
+    }
+    .media-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: block;
+    }
+    .media-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .media-title { font-size: 14px; font-weight: 600; color: #fff; }
+    .media-desc { font-size: 12.5px; color: var(--muted); }
+    .media-footer {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #7b8da9;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: 18px;
+    }
+    .audio-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #b7c8e0;
+    }
+    .audio-box audio {
+      width: 100%;
+      height: 32px;
+      margin-top: 6px;
+    }
+    .note-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #d2effc;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>River-1-Base（2.66T-A52.8B）发布与 X 评测合集</h1>
+      <div>
+        <span class="badge">2026-12-31 / 2027-01-01</span>
+        <span class="badge">2.66T-A52.8B</span>
+        <span class="badge">50.4× Sparsity</span>
+        <span class="badge">Native 1M Context</span>
+        <span class="badge">57.3% MFU</span>
+        <span class="badge">4-Person Team / 60 Days</span>
+      </div>
+      <p class="subtitle">
+        6 张高清图 / 官方矢量 SVG + 2 段 X 高清视频（含 1 条伴随独立音轨）。采集自公开可访问的 @river_ai_inc、@ibab、river.ai/river-1-base、Hugging Face 模型卡及 Simon Willison 评述。
+      </p>
+      <div class="note-box">
+        提示：River-1-Base 为<strong>纯预训练基座模型（Base）</strong>，尚未经过指令微调/对齐（后训练与 RL 正在收尾）。点击任意图片或 SVG 可在新标签页放大查看原文件。
+      </div>
+    </header>
+
+    <section>
+      <h2>一、核心 X 发布与社区评述</h2>
+      <div class="reviews-grid">
+        <div class="card">
+          <h3>River AI 官方（@river_ai_inc）5 连推官宣</h3>
+          <p>发布 2.66T 总参 / 52.8B 激活、原生 1M 上下文的开源权重基座模型 River-1-Base。4 人团队从零用 60 天在 2,304 张 GB300 上完成预训练，路由稀疏度 96:1，持续 MFU 达 57.3%，并自研 Rust/CUDA 训练栈与 RuCCL 通信库。</p>
+          <div class="meta">02:10 · 206 万浏览 · 1.42 万赞 · <a href="https://x.com/river_ai_inc/status/2138699333369495631" target="_blank">主推</a> · <a href="https://river.ai/river-1-base" target="_blank">官方博文</a></div>
+        </div>
+        <div class="card">
+          <h3>创始人 Igor Babuschkin（@ibab）引用转发</h3>
+          <p>前 xAI 联创表示将全部时间、精力与身家投入开源模型阵营，坚信未来几年开源将赢得 99% 的日常场景。确认硬件成本低于 800 万美元，团队正在收尾 River-1 的后训练与 RL，并已启动算力大得多的下一代模型训练。</p>
+          <div class="meta">02:13 · 52.4 万浏览 · 5,476 赞 · <a href="https://x.com/ibab/status/2138700042487873969" target="_blank">原推</a> · <a href="https://x.com/ibab/status/2138700625106153840" target="_blank">后续回复</a></div>
+        </div>
+        <div class="card">
+          <h3>Kepler 数据中心（@river_ai_inc, 12-31）</h3>
+          <p>宣布仅用 60 天建成首个自有 GPU 数据中心 Kepler（行业常规 6–36 个月），搭载数千张 GPU，本月助力公司突破 $200M ARR，并与 @Supermicro、@VAST_Data 合作。</p>
+          <div class="meta">2026-12-31 03:41 · 14.2 万浏览 · <a href="https://x.com/river_ai_inc/status/2138359794507415940" target="_blank">原推</a></div>
+        </div>
+        <div class="card">
+          <h3>Simon Willison 博客合评（2026-12-31 23:33）</h3>
+          <p>将 Grok 5 与 River-1-Base 并列评述，称赞两家分别在闭源和开源方向透明披露了训练算力（1.38M GB300 GPU-hrs / ~$7.5M），关注其衍生模型须保留 “River” 字样的许可条款，并期待 instruct 版本上线 OpenRouter。</p>
+          <div class="meta"><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank">simonwillison.net/2026/Dec/31/grok-5-river-1/</a></div>
+        </div>
+        <div class="card">
+          <h3>Hugging Face 官方模型卡</h3>
+          <p>开源仓库 <code>riverai-org/River-1-Base</code>：254 个 BF16 safetensors 分片，总磁盘体积 5.32 TB（4,957.64 GiB）。推理部署建议将 Engram 表（437.1 GiB）放主机内存，其余约 1.88 TB 打包进 GPU 显存（NVFP4/MXFP8）。</p>
+          <div class="meta">327 Likes · <a href="https://huggingface.co/riverai-org/River-1-Base" target="_blank">Hugging Face 仓库</a></div>
+        </div>
+        <div class="card">
+          <h3>第三方评测机构暂未跟进</h3>
+          <p>截至采集时，@ArtificialAnlys、@dylan522p、@dotey、@AravSrinivas、@elonmusk、@simonw 公开主页均未发布 River-1-Base 实测（刚发布数小时且为纯 Base 权重，尚无对话/Instruct 版本）。</p>
+          <div class="meta">核查窗口：2026-12-31 至 2027-01-01</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>二、架构、系统效率与核心跑分</h2>
+
+      <h3>1. 架构与训练效率总览</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>参数 / 详情</th></tr></thead>
+          <tbody>
+            <tr><td class="hl">参数与稀疏度</td><td><strong>2.66T 总参</strong> / <strong>52.8B 激活</strong>（非嵌入矩阵乘口径；含门控归一化/短卷积 53.1B，含独立词表头 54.15B）；总稀疏度 <strong>50.4×</strong>，路由专家稀疏度 <strong>96:1</strong>。</td></tr>
+            <tr><td class="hl">主体与 MoE</td><td>62 层统一 Latent MoE（<strong>0 层稠密层</strong>），H=8,192，潜瓶颈 4,096；每层 <strong>1,536 个路由 SwiGLU 专家</strong>（top-16 激活）+ <strong>2 个共享全宽专家</strong>（12.48B）。</td></tr>
+            <tr><td class="hl">3:1 混合注意力</td><td>46 层局部滑窗 GQA（W=2,048，64 Q / 16 KV，Half-RoPE）+ 16 层全局投影 MLA（d<sub>c</sub>=512，NoPE + Clipped 10th-root SSMax，原生 <strong>1M = 1,048,576</strong> 上下文）。FP8 KV 缓存仅 <strong>576 B/token</strong>（缩小 14.2×）。</td></tr>
+            <tr><td class="hl">条件记忆（Engram）</td><td>第 1、30 层嵌入 2/3/4-gram 质数哈希查找表（合计 <strong>234.98B</strong> 参数，表本体 234.7B / 437.1 GiB，激活 0.31B），常驻 Grace 主机 DRAM 经 NVLink-C2C 流式读取。</td></tr>
+            <tr><td class="hl">残差与优化器</td><td>4 流 <strong>DS-mHC</strong>（20 步 Sinkhorn-Knopp 双随机投影，FP32 控制器）+ <strong>Hyperball μP</strong>（MuonH / AdamH，Polar Express 6 步正交化）+ Live Neuron Revival（4 波复活 269.6B 参数）。</td></tr>
+            <tr><td class="hl">训练栈与可靠性</td><td>全自研零 Python 的 <strong>Cork</strong> Rust/CUDA 静态图编译器 + <strong>RuCCL</strong>（跨机架 AllReduce 快 1.30×、延迟低 1.92× 于 NCCL 2.29）+ NVFP4（L0–50）/ MXFP8（L51–61）+ 22.3 TB 内存快照 ~500 ms 恢复。</td></tr>
+            <tr><td class="hl">数据、算力与成本</td><td><strong>15.42T tokens</strong>（4.88×10<sup>24</sup> FLOPs，292 TPP：14.05T@16K → 1.19T@262K → 178B@1M）；2,304 张 NVIDIA GB300；<strong>57.3%</strong> 持续 MFU（16K），<strong>97.7%</strong> 24h 中位 Goodput；~1.38M GPU-hrs，约 <strong>$7.5M</strong>（稳态约 $6M）。</td></tr>
+            <tr><td class="hl">许可协议（重点）</td><td><strong>River Open Model License</strong>（2026-12-31 生效）：允许商用、微调、RL、蒸馏与再分发，但第 10 条要求任何对外发布的衍生模型名称中必须包含 <strong>“River”</strong>。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. 公开开源 MoE 模型稀疏度对比（11 款）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th>总参 / 激活</th><th>总稀疏比</th><th>每层路由专家</th><th>稠密层 / 总层</th><th>公开 MFU</th></tr></thead>
+          <tbody>
+            <tr><td class="hl">River-1-Base</td><td class="good">2.66T / 52.8B</td><td class="good">50.4×</td><td>1,536 (top-16 · 96:1)</td><td>0 / 62</td><td class="good">57.3% (GB300)</td></tr>
+            <tr><td>DeepSeek-V4.1 Flash</td><td>749B / 16B</td><td>46.8× (34.5× neural)</td><td>384 (top-6 · 64:1)</td><td>0 / 40</td><td>—</td></tr>
+            <tr><td>Inkling-2-Small</td><td>594B / 17B</td><td>34.9×</td><td>384 (top-8 · 48:1)</td><td>0 / 48</td><td>—</td></tr>
+            <tr><td>DeepSeek-V4 Pro</td><td>1.60T / 49B</td><td>32.7×</td><td>384 (top-6 · 64:1)</td><td>0 / 61</td><td>—</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td>2.78T / 104B</td><td>26.9×</td><td>896 (top-16 · 56:1)</td><td>1 / 93</td><td>—</td></tr>
+            <tr><td>Qwen3.8-Max (2.4T-A95B)</td><td>2.40T / 95B</td><td>25.3×</td><td>512 (top-10 · 51:1)</td><td>0 / 92</td><td>—</td></tr>
+            <tr><td>Marin Mochi 535B-A23B</td><td>535B / 22.8B</td><td>23.5×</td><td>384 (top-8 · 48:1)</td><td>0 / 48</td><td>21%–24% (GB200)</td></tr>
+            <tr><td>Muse Spark Open</td><td>816B / 42B</td><td>19.4×</td><td>256 (top-8 · 32:1)</td><td>0 / 62</td><td>—</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>55.5B / 3B</td><td>18.5× (11.7× neural)</td><td>256 (top-8 · 32:1)</td><td>0 / 40</td><td>—</td></tr>
+            <tr><td>DeepSeek-V3</td><td>671B / 37B</td><td>18.1×</td><td>256 (top-8 · 32:1)</td><td>3 / 61</td><td>~35% est. (H800)</td></tr>
+            <tr><td>Nemotron 3 Ultra</td><td>550B / 55B</td><td>10.0×</td><td>512 (top-22 · 23:1)</td><td>0 / 48 MoE</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Base-to-Base 核心能力基准（Greedy 解码, T=0）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>基准测试</th><th>River-1-Base (15.42T)</th><th>DSv4 Pro Base (33T)</th><th>River-0-Base (6.50T)</th><th>对比 DSv4 差值</th></tr></thead>
+          <tbody>
+            <tr><td>SWE-bench Verified Func (n=232)</td><td class="good">59.91%</td><td>44.40%</td><td>43.97%</td><td class="good">+15.52 pp</td></tr>
+            <tr><td>SWE-bench Verified Func (非记忆集, n=210)</td><td class="good">57.14%</td><td>42.86%</td><td>42.38%</td><td class="good">+14.29 pp</td></tr>
+            <tr><td>Aider Polyglot (6 语言, n=225)</td><td class="good">50.22%</td><td>48.44%</td><td>29.78%</td><td>+1.78 pp</td></tr>
+            <tr><td>LiveCodeBench Base (raw / Python prefill)</td><td class="good">43.17% / 46.04%</td><td>39.43% / —</td><td>37.44% / —</td><td>+3.74 pp</td></tr>
+            <tr><td>MATH 4-shot (n=5,000)</td><td class="good">82.18%</td><td>71.24%</td><td>75.58%</td><td class="good">+10.94 pp</td></tr>
+            <tr><td>GPQA Diamond Base (n=198)</td><td class="good">57.07%</td><td>51.52%</td><td>48.48%</td><td>+5.56 pp</td></tr>
+            <tr><td>MMLU-Pro 5-shot (n=12,032)</td><td class="good">74.34%</td><td>71.98%</td><td>73.19%</td><td>+2.36 pp</td></tr>
+            <tr><td>GSM8K (8-shot / boxed 4-shot)</td><td class="good">86.13% / 91.05%</td><td>80.29% / 74.75%</td><td>—</td><td>+5.84 / +16.30 pp</td></tr>
+            <tr><td>LongBench-v2 256K (全部, n=503)</td><td class="good">50.50%</td><td>47.71%</td><td>—</td><td>+2.78 pp</td></tr>
+            <tr><td>LongBench-v2 256K (&gt;256K 超长, n=96)</td><td class="good">58.33%</td><td>45.83%</td><td>—</td><td class="good">+12.50 pp</td></tr>
+            <tr><td><em>已知短板：闭卷问答 / 百科召回</em></td><td class="warn" colspan="4">15.42T 预算集中投入代码、STEM 与长文档，官方坦承在 <strong>SimpleQA</strong> 与 <strong>TriviaQA</strong> 等闭卷事实问答及多语种网页召回上落后于 33T 的 DSv4 Pro Base。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. 零污染留出集 NLL（UTF-8 Bits per Byte ↓，越低越好）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>测试分片</th><th>River-1-Base</th><th>Kimi K3.1* (Rec. / Raw)</th><th>Inkling-2* (Rec. / Raw)</th><th>DSv4 Pro Base</th></tr></thead>
+          <tbody>
+            <tr><td>OSS NewFiles (≥ Dec 23, 4K, n=444)</td><td class="good">0.1856</td><td>0.2057 / 0.2071</td><td>0.2176 / 0.2208</td><td>0.2413</td></tr>
+            <tr><td>OSS Multi-File Repos (64K, n=43)</td><td class="good">0.1407</td><td>0.1529 / 0.1538</td><td>0.1606 / 0.1635</td><td>0.1791</td></tr>
+            <tr><td>arXiv LaTeX 2612.*v1 (≥ Dec 23, 4K)</td><td class="good">0.3924</td><td>0.4005 / 0.4037</td><td>0.4277 / 0.4319</td><td>0.4439</td></tr>
+            <tr><td>Paloma100 Micro (100 语言, 8,123 docs)</td><td class="warn">0.2256</td><td class="good">0.2051 / 0.2070</td><td>0.2876 / 0.2963</td><td>0.2237</td></tr>
+            <tr><td>Paloma100len &gt;64 KB (n=42)</td><td class="good">0.2618</td><td>0.2620 / 0.2631</td><td>0.3187 / 0.3215</td><td>0.2705</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>三、全部图片与官方矢量架构图（6 份）</h2>
+      <div class="img-grid">
+        <div class="media-card">
+          <a href="images/01_river1_heldout_loss_vs_compute.jpg" target="_blank"><img src="images/01_river1_heldout_loss_vs_compute.jpg" alt="留出集 Loss vs 预训练算力" loading="lazy" /></a>
+          <div class="media-body">
+            <div class="media-title">01. 留出集 Loss (BPB) vs 预训练算力散点图</div>
+            <div class="media-desc">River-1-Base 以 4.88×10²⁴ FLOPs 达 0.1856 BPB，大幅领先 Inkling-2* (0.2208)、DSv4 Pro Base (0.2413)、Ergo (0.1999/0.2011) 与 Kimi K3.1* (0.2071)。</div>
+            <div class="media-footer"><span>64.6 KB · JPEG [orig]</span><a href="https://x.com/river_ai_inc/status/2138699336477466649" target="_blank">来源推文</a></div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <a href="images/02_river1_architecture_x.jpg" target="_blank"><img src="images/02_river1_architecture_x.jpg" alt="River-1-Base 架构图 X 版" loading="lazy" /></a>
+          <div class="media-body">
+            <div class="media-title">02. River-1-Base 完整架构图（@river_ai_inc X 原图）</div>
+            <div class="media-desc">展示 DS-mHC 4 流残差脊柱、3:1 混合注意力、234.7B Engram 条件记忆（NVLink-C2C 卸载）、全 62 层 Latent MoE 与底部优化器/精度配置。</div>
+            <div class="media-footer"><span>322.2 KB · JPEG [orig]</span><a href="https://x.com/river_ai_inc/status/2138699338805301254" target="_blank">来源推文</a></div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <a href="images/03_river1_mfu_efficiency.jpg" target="_blank"><img src="images/03_river1_mfu_efficiency.jpg" alt="持续 MFU 对比图" loading="lazy" /></a>
+          <div class="media-body">
+            <div class="media-title">03. 持续 BF16 等效 MFU（%）横向对比</div>
+            <div class="media-desc">River-1-Base 16K 达 57.3%、262K 达 52.3%，远超 Llama 3.1 405B (40.0%)、DeepSeek-V3 (35.0%)、River-0-Base (29.2%) 与 Marin Mochi (24.0%)。</div>
+            <div class="media-footer"><span>101.3 KB · JPEG [orig]</span><a href="https://x.com/river_ai_inc/status/2138699341154111556" target="_blank">来源推文</a></div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <a href="images/04_river1_architecture_official.svg" target="_blank"><img src="images/04_river1_architecture_official.svg" alt="官方矢量 SVG 架构图" loading="lazy" /></a>
+          <div class="media-body">
+            <div class="media-title">04. 官方矢量架构图（river.ai SVG 原文件）</div>
+            <div class="media-desc">官方博客无损矢量版块图，可无限放大查看细节。</div>
+            <div class="media-footer"><span>29.5 KB · SVG</span><a href="https://river.ai/river-1-base" target="_blank">官方博文</a></div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <a href="images/05_river1_launch_video_poster.webp" target="_blank"><img src="images/05_river1_launch_video_poster.webp" alt="发布视频封面" loading="lazy" /></a>
+          <div class="media-body">
+            <div class="media-title">05. River-1-Base 发布视频封面图</div>
+            <div class="media-desc">@river_ai_inc 官宣主推 58 秒动画视频高清封面。</div>
+            <div class="media-footer"><span>96.2 KB · WEBP [large]</span><a href="https://x.com/river_ai_inc/status/2138699333369495631" target="_blank">来源推文</a></div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <a href="images/06_kepler_datacenter_video_poster.webp" target="_blank"><img src="images/06_kepler_datacenter_video_poster.webp" alt="Kepler 数据中心视频封面" loading="lazy" /></a>
+          <div class="media-body">
+            <div class="media-title">06. Kepler 数据中心视频封面图</div>
+            <div class="media-desc">@river_ai_inc 2026-12-31 发布的 60 天自建集群视频封面。</div>
+            <div class="media-footer"><span>23.9 KB · WEBP [large]</span><a href="https://x.com/river_ai_inc/status/2138359794507415940" target="_blank">来源推文</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>四、全部视频（2 段）与独立伴随音轨</h2>
+      <div class="vid-grid">
+        <div class="media-card">
+          <video controls preload="metadata" poster="images/05_river1_launch_video_poster.webp" src="videos/01_river1_base_launch_1080p.mp4"></video>
+          <div class="media-body">
+            <div class="media-title">01. Introducing River-1-Base 官方发布视频（1080p, 58s）</div>
+            <div class="media-desc">@river_ai_inc 置顶/主推深蓝动画宣传片（HLS 1080p 19 分片无损拼接，源流无独立音轨）。</div>
+            <div class="media-footer"><span>41.92 MB · H.264/MP4</span><a href="https://x.com/river_ai_inc/status/2138699333369495631" target="_blank">来源推文</a></div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <video controls preload="metadata" poster="images/06_kepler_datacenter_video_poster.webp" src="videos/02_river_kepler_datacenter.mp4"></video>
+          <div class="media-body">
+            <div class="media-title">02. Meet Kepler：60 天建成自有数据中心（720p）</div>
+            <div class="media-desc">@river_ai_inc 于 2026-12-31 发布的机房实拍视频（源站音视频分离，本机未装 ffmpeg 故分别保留画面与独立音轨）。</div>
+            <div class="audio-box">
+              独立伴随音轨：<code>videos/02_river_kepler_datacenter_audio.m4a</code>（109.1 KB，点击下方试听）
+              <audio controls preload="metadata" src="videos/02_river_kepler_datacenter_audio.m4a"></audio>
+            </div>
+            <div class="media-footer"><span>1.42 MB · H.264/MP4（纯画面）</span><a href="https://x.com/river_ai_inc/status/2138359794507415940" target="_blank">来源推文</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
