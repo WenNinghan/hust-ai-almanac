@@ -1,6 +1,70 @@
 {
   "frontier": [
     {
+      "date": "2027-01-02",
+      "label": "午间版 · 北京时间 12:08 截稿",
+      "cover": "2027-01-02.webp",
+      "intro": "智能体会做什么？模型编造的参考文献为什么叫「幻觉」？今天从一份 AI 词汇指南说起，再看编程工具的更新和技术发展引出的新问题。",
+      "stories": [
+        {
+          "title": "读懂 AI，先从这 40 个词开始",
+          "text": "让助手按要求整理表格、写好邮件，靠的是「智能体」执行任务的能力。它要是给邮件添了一条查不到的文献，你就碰到了模型「幻觉」。《卫报》元旦推出词汇指南，用日常场景解释了 40 个 AI 热词。",
+          "source": "卫报",
+          "published": "2027-01-01",
+          "url": "https://www.theguardian.com/technology/ng-interactive/2027/jan/01/ai-terms-definition"
+        },
+        {
+          "title": "联通元景算力接入 WorkBuddy",
+          "text": "联通用户可以在 WorkBuddy 里直接选择元景平台的模型，无需另配接口。入门词元包每月 10 元，次月自动续订，当月剩余额度不结转。",
+          "source": "IT之家",
+          "published": "2027-01-01",
+          "url": "https://www.ithome.com/1/050/822.htm"
+        },
+        {
+          "title": "边看文件边修改",
+          "text": "DeepSeek Harness 测试版能在侧栏直接编辑并保存文本，目前支持 UTF-8 编码。网页搜索也可以按文字或已有的图片找图。",
+          "source": "DeepSeek",
+          "published": "2027-01-01",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2"
+        },
+        {
+          "title": "改设置不必换会话",
+          "text": "Qwen Code 0.36.0 支持在网页端重载当前运行环境。已经连上的编辑器会话也能用上新设置，包括工具、权限和审批方式。",
+          "source": "Qwen Code",
+          "published": "2027-01-01",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0"
+        },
+        {
+          "title": "OpenCode 登录不用等额度刷新",
+          "text": "原生终端预览版改进了登录流程。账号连上后，额度信息可以稍后加载。遇到服务已开通却没有可用模型的情况，界面会提示重新选模型。",
+          "source": "OpenCode",
+          "published": "2027-01-01",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12"
+        },
+        {
+          "title": "Hermes Agent 发布 1.1.3 稳定版",
+          "text": "这次补丁汇集了上个版本以来合并的 1,691 个代码变更请求，覆盖桌面端、命令行、容器和云端。团队计划随 1.2.0 再发布分类说明。",
+          "source": "Nous Research",
+          "published": "2027-01-01",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3"
+        },
+        {
+          "title": "AI 普及，律师为什么更忙了？",
+          "text": "据《华尔街日报》报道，美国一些律所接到的 AI 相关业务增加。除了作品版权纠纷，企业收购和数据中心融资也需要律师参与，工作量的变化因岗位而异。",
+          "source": "IT之家",
+          "published": "2027-01-02",
+          "url": "https://www.ithome.com/1/050/866.htm"
+        },
+        {
+          "title": "美国候任众议长呼吁暂停先进模型研发",
+          "text": "美国民主党人杰弗里斯在接受《金融时报》采访时，主张先暂停先进 AI 模型研发，把公众安全放在首位。这是他在采访中表达的立场，尚未成为强制措施。",
+          "source": "IT之家",
+          "published": "2027-01-02",
+          "url": "https://www.ithome.com/1/050/858.htm"
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "cover": "2027-01-01.webp",
       "label": "全日版 · 2027-01-01 全球前沿精选",
