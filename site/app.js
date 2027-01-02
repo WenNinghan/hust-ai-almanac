@@ -2245,7 +2245,13 @@
         }
         if (tab.dataset.view === "qa") {
           setMoreMenuOpen(false);
-          location.hash = "#qa";
+          if (location.hash === "#qa") {
+            state.view = "qa";
+            state.qaPostRef = "";
+            renderWorkspace();
+          } else {
+            location.hash = "#qa";
+          }
           return;
         }
         state.view = tab.dataset.view || "archive";
